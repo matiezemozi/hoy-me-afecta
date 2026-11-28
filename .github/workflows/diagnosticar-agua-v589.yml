@@ -28,28 +28,44 @@ jobs:
       - name: Obtener proyecto
         uses: actions/checkout@v4
       - name: Preparar Python y dependencias existentes
+        id: preparar
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install -r backend/requirements.txt
-      - name: Verificar codigo existente y diagnostico
+      - name: Verificar exclusivamente el diagnostico v5.89
         run: |
           .venv/bin/python -m py_compile backend/diagnosticar_agua_v589.py
-          .venv/bin/python -m unittest discover -s backend/tests -v
+          .venv/bin/python -m unittest discover -s backend/tests -p 'test_water_diagnostic_v589.py' -v
       - name: Diagnosticar fuentes sin publicar avisos
         env:
           BLOQUE: ${{ inputs.bloque }}
         run: .venv/bin/python backend/diagnosticar_agua_v589.py --batch "$BLOQUE"
       - name: Mostrar informe JSON para copiar
-        if: always()
+        if: always() && steps.preparar.outcome == 'success'
         run: |
-          if [ -f water_diagnostic_v589.json ]; then
-            cat water_diagnostic_v589.json
+          if [ ! -s water_diagnostic_v589.json ]; then
+            echo '::error::No se genero el informe. Revisar el paso de diagnostico.'
+            exit 1
           fi
-      - name: Guardar informe de diagnostico
+          cat water_diagnostic_v589.json
+      - name: Control integral de pruebas historicas
+        if: always() && steps.preparar.outcome == 'success'
+        run: |
+          resultado=0
+          .venv/bin/python -m unittest discover -s backend/tests -v > water_diagnostic_tests_v589.log 2>&1 || resultado=$?
+          echo 'Resumen de las pruebas integrales:'
+          grep -E '^(FAIL:|ERROR:|Ran [0-9]+ tests|FAILED|OK$)' water_diagnostic_tests_v589.log || true
+          if [ "$resultado" -ne 0 ]; then
+            echo '::error::El control integral detecto fallos. El diagnostico es de solo lectura; no se publicaron datos. Revisar el registro adjunto.'
+          fi
+          exit "$resultado"
+      - name: Guardar informe de diagnostico y pruebas
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: diagnostico-agua-v589-bloque-${{ inputs.bloque }}
-          path: water_diagnostic_v589.json
+          path: |
+            water_diagnostic_v589.json
+            water_diagnostic_tests_v589.log
           if-no-files-found: warn
           retention-days: 14
