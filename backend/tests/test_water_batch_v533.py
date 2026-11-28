@@ -79,9 +79,13 @@ class WaterV533Tests(unittest.TestCase):
             raise ValueError(url)
         result=w.collect_one('aguas_rionegrinas_arsa',STAMP,fetcher=fetch)
         self.assertEqual(result['status'],'ok')
-        self.assertEqual(len(result['notices']),3)
-        self.assertEqual(result['articles_checked'],3)
-        self.assertEqual(len(calls),4)
+        # v5.50+ deliberately limits ARSA to two rotating candidates.
+        self.assertEqual(len(result['notices']),2)
+        self.assertEqual(result['articles_checked'],2)
+        self.assertEqual(result['articles_deferred_by_budget'],1)
+        self.assertEqual(result['article_fetch_completeness'],'partial')
+        self.assertEqual(calls[1:],result['article_links_selected'])
+        self.assertEqual(len(calls),3)
         self.assertTrue(all('evil' not in url for url in calls))
 
     def test_arsa_timeout_not_success(self):

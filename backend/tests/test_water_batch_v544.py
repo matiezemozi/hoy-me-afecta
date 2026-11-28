@@ -74,9 +74,9 @@ class OsseTests(unittest.TestCase):
             return pages[url]
         result=w.collect_one('osse_mar_del_plata',STAMP,fetcher=fetch)
         self.assertEqual(result['status'],'ok')
-        self.assertEqual(result['parser_revision'],'OSSE-NEWS-v5.44')
+        self.assertEqual(result['parser_revision'],'OSSE-RSS-HTML-v5.45')
         self.assertEqual(len(result['notices']),1)
-        self.assertEqual(calls,[INDEX_URL,ARTICLE_URL,FINISHED_URL])
+        self.assertEqual(calls,[w._OSSE_RSS,INDEX_URL,ARTICLE_URL,FINISHED_URL])
         self.assertEqual(result['article_links_seen'],2)
     def test_old_stale_without_invented_current_status(self):
         old=ARTICLE.replace('Nov 14, 2026','May 27, 2026')

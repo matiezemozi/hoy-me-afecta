@@ -159,9 +159,12 @@ class WaterV532Tests(unittest.TestCase):
             self.assertEqual(result['status'],'unverified')
             self.assertTrue(result['account_lookup_required_for_address'])
 
-    def test_outdated_archive_stale(self):
+    def test_undated_archive_cannot_prove_stale_publication(self):
+        # The date of works alone cannot prove an article's publication date.
         got=w.collect_one('aguas_cordobesas',STAMP,fetcher=lambda _: '<p>Trabajos de agua 04/11/2026 en barrio</p>')
-        self.assertEqual(got['status'],'stale')
+        self.assertEqual(got['status'],'unverified')
+        self.assertEqual(got['notices'],[])
+        self.assertNotIn('latest_published_date',got)
 
     def test_total_aggregate_keeps_water_only(self):
         def fetch(url):
