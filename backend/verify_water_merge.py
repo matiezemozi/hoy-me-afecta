@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+from water_notices import checked_instant, valid_aysam_table_schedule
 
 class WaterMergeError(ValueError):
     """An incomplete/unsafe water-to-electricity merge."""
@@ -33,7 +34,7 @@ def verify(before, after, water):
     sources, notices = water.get('sources'), water.get('notices')
     if not isinstance(sources, dict) or not sources or not isinstance(notices, list):
         raise WaterMergeError('Lista de fuentes o avisos de agua invalida')
-    per_source_ids = set()
+    per_source_items = {}
     for key, src in sources.items():
         if not key or not isinstance(src, dict):
             raise WaterMergeError('Fuente mal identificada')
@@ -47,7 +48,9 @@ def verify(before, after, water):
         for item in entries:
             if not isinstance(item, dict) or not isinstance(item.get('id'), str):
                 raise WaterMergeError('Aviso de fuente mal formado: ' + key)
-            per_source_ids.add(item['id'])
+            if item['id'] in per_source_items:
+                raise WaterMergeError('ID duplicado entre avisos de las fuentes')
+            per_source_items[item['id']] = item
     ids = set()
     for n in notices:
         if not isinstance(n, dict) or not isinstance(n.get('id'), str) or not n['id'].startswith('agua-') or n['id'] in ids:
@@ -57,12 +60,24 @@ def verify(before, after, water):
             raise WaterMergeError('Aviso marcado para notificacion')
         if n.get('category') != 'agua' or n.get('country') != 'Argentina':
             raise WaterMergeError('Aviso fuera de la categoria o pais')
-        if not n.get('locality_hint') or not n.get('published_on'):
-            raise WaterMergeError('Aviso sin localidad o fecha de publicacion')
+        if not n.get('locality_hint'):
+            raise WaterMergeError('Aviso sin localidad')
+        if (not n.get('published_on') or n.get('publication_date_basis')==
+                'not_provided_by_official_schedule_table'):
+            try:
+                valid_table = valid_aysam_table_schedule(n, checked_instant(water['generated_at']))
+            except (TypeError,ValueError):
+                valid_table = False
+            if not valid_table:
+                raise WaterMergeError('Aviso sin fecha de publicacion ni cronograma oficial verificable')
+            aysam = sources.get('aysam_mendoza', {})
+            if (aysam.get('status') != 'ok' or aysam.get('checked_at') != water['generated_at']
+                    or n not in aysam.get('notices', [])):
+                raise WaterMergeError('Cronograma AYSAM no coincide con su fuente oficial')
         parsed = urlsplit(str(n.get('source_url') or ''))
         if parsed.scheme != 'https' or not parsed.hostname:
             raise WaterMergeError('Aviso sin URL oficial HTTPS')
-    if ids != per_source_ids:
+    if ids != set(per_source_items) or any(per_source_items.get(n['id']) != n for n in notices):
         raise WaterMergeError('Avisos agregados no coinciden con avisos de las fuentes')
     return {'electric_alerts_unchanged': len(before['alerts']), 'water_sources': len(sources),
             'water_notices': len(notices), 'water_checked_at': water['generated_at'],

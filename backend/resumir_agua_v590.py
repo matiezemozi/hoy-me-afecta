@@ -1,0 +1,83 @@
+"""Compact read-only summary of the validated production water snapshot.
+
+One line per source, no full HTML, no account data, and no Artifacts needed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from water_notices import SOURCES
+
+REVISION='WATER-SUMMARY-v5.90'
+
+
+def summary_lines(report):
+    if (not isinstance(report,dict) or report.get('category')!='agua'
+            or report.get('schema_version')!=1 or report.get('country')!='Argentina'
+            or report.get('notifications_enabled') is not False
+            or report.get('android_display_enabled') is not False):
+        raise ValueError('Informe de agua invalido o indicadores de seguridad inesperados')
+    sources=report.get('sources')
+    notices=report.get('notices')
+    health=report.get('source_health')
+    if (not isinstance(sources,dict) or set(sources)!=set(SOURCES)
+            or not isinstance(notices,list) or not isinstance(health,dict)):
+        raise ValueError('Faltan fuentes, avisos o diagnostico de agua')
+    flags={
+        'possible_client_rendered_or_interstitial_sources':'posible_pagina_dinamica_o_intermediaria',
+        'rate_limited_sources':'limite_http_429',
+        'all_index_requests_rejected_http_403':'acceso_http_403',
+        'all_index_requests_failed_url_error':'error_conexion',
+        'account_only_sources_without_public_status':'consulta_por_cuenta',
+        'source_query_budget_exhausted':'limite_consultas',
+        'readable_sources_without_accepted_bulletins':'pagina_leida_sin_avisos_aceptados',
+        'unverified_without_readable_index':'sin_indice_verificado',
+    }
+    counts={'ok':0,'stale':0,'unverified':0}
+    rows=[]
+    for key in SOURCES:
+        src=sources[key]
+        if (not isinstance(src,dict) or src.get('notifications_enabled') is not False
+                or src.get('status') not in counts or not isinstance(src.get('notices'),list)):
+            raise ValueError('Fuente invalida: '+key)
+        counts[src['status']]+=1
+        row={'fuente':key,'estado':src['status'],'avisos':len(src['notices'])}
+        for field,alias in (('article_links_seen','enlaces'),('articles_checked','articulos'),
+                            ('records_checked','registros'),('latest_published_date','ultima_publicacion'),
+                            ('latest_scheduled_date','ultima_fecha_programada'),
+                            ('notices_rejected_by_contract','rechazos_contrato')):
+            if field in src:row[alias]=src[field]
+        marks=[label for field,label in flags.items() if key in (health.get(field) or [])]
+        if marks:row['diagnostico']=marks
+        if src['notices']:
+            row['localidades']=[{'lugar':n.get('locality_hint'), 'publicado':n.get('published_on'),
+                                'programado':n.get('scheduled_date'), 'estado':n.get('status')}
+                               for n in src['notices']]
+        if any(n.get('notification_allowed') is not False for n in src['notices']):
+            raise ValueError('Aviso de fuente con notificaciones habilitadas: '+key)
+        rows.append(row)
+    if any(n.get('notification_allowed') is not False for n in notices):
+        raise ValueError('Aviso agregado con notificaciones habilitadas')
+    if sum(row['avisos'] for row in rows)!=len(notices):
+        raise ValueError('Cantidad de avisos agregados inconsistente')
+    header={'revision':REVISION,'generado':report.get('generated_at'),
+            'fuentes':len(rows),'estados':counts,'avisos':len(notices),
+            'notificaciones_agua':False,'solo_comunicados_no_estado_en_vivo':True}
+    return ['HMA AGUA v5.90 - INICIO RESUMEN',
+            json.dumps(header,ensure_ascii=False,separators=(',',':')),
+            *[json.dumps(row,ensure_ascii=False,separators=(',',':')) for row in rows],
+            'HMA AGUA v5.90 - FIN RESUMEN']
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description='Resumen breve de agua; no modifica archivos')
+    parser.add_argument('--feed',default='docs/water_feed.json')
+    args=parser.parse_args(argv)
+    data=json.loads(Path(args.feed).read_text(encoding='utf-8'))
+    print('\n'.join(summary_lines(data)))
+
+
+if __name__=='__main__':
+    main()

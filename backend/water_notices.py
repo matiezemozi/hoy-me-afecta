@@ -1,4 +1,4 @@
-"""Conservative public water-service bulletin collectors for Argentina (v5.88).
+"""Conservative public water-service bulletin collectors for Argentina (v5.90).
 
 No report is a live outage confirmation. No credentials, service identifiers or
 unofficial APIs are used. Completely independent of provincial_electricity.
@@ -43,14 +43,24 @@ def _budgeted_fetcher(fetch, *, max_fetches=MAX_NETWORK_FETCHES_PER_SOURCE,
     """
     started = clock()
     requests = 0
+    rate_limited = False
 
     def limited(url):
-        nonlocal requests
+        nonlocal requests, rate_limited
+        if rate_limited:
+            raise HTTPError(url,429,'Consulta detenida tras HTTP 429',None,None)
         if requests >= max_fetches or clock() - started >= max_seconds:
             raise SourceFetchBudgetExceeded('Limite de consultas/tiempo de la fuente')
         requests += 1
-        return fetch(url)
+        try:
+            return fetch(url)
+        except HTTPError as exc:
+            if exc.code == 429:
+                rate_limited = True
+                limited.rate_limited = True
+            raise
 
+    limited.rate_limited = False
     return limited
 
 SOURCES = {
@@ -669,7 +679,7 @@ def _parse_aysam(html,now,url):
             end=datetime.combine(d2,h2,ART)
         except ValueError:
             continue
-        if not zone or len(zone)<8 or end<=start or end-start>timedelta(days=3):
+        if not department or len(zone)<8 or end<=start or end-start>timedelta(days=3):
             continue
         checked+=1
         newest=max(newest,d1) if newest else d1
@@ -677,12 +687,20 @@ def _parse_aysam(html,now,url):
             continue
         if not now<=start<=now+timedelta(days=HORIZON_DAYS):
             continue
-        found.append(mk_notice('AYSAM','Mendoza',department,url,'planned_water_interruption',
-                               'scheduled_not_confirmed',zone,scheduled_date=d1.isoformat(),
+        # Multiple official rows may affect different streets in the same
+        # department on the same day. Retain distinct zones/time windows.
+        schedule_key='|'.join(['AYSAM',folded(department),folded(zone),
+                               start.isoformat(),end.isoformat()])
+        row_id='agua-'+sha256(schedule_key.encode('utf-8')).hexdigest()[:18]
+        found.append(mk_notice('AYSAM','Mendoza',department,url,'planned_water_service_impact',
+                               'scheduled_not_confirmed',zone,id=row_id,scheduled_date=d1.isoformat(),
+                               publication_date_basis='not_provided_by_official_schedule_table',
+                               schedule_observed_at=now.astimezone(timezone.utc).isoformat().replace('+00:00','Z'),
+                               area_precision='zona_declarada_en_tabla_no_todo_departamento',
                                scheduled_start=start.isoformat(timespec='minutes'),
                                scheduled_end=end.isoformat(timespec='minutes'),
                                time_precision='start_and_end_published',water_service_type=typ))
-    return found,checked,newest
+    return list({n['id']:n for n in found}.values()),checked,newest
 
 
 def _collect_aysam(checked_at,now,fetch):
@@ -699,10 +717,12 @@ def _collect_aysam(checked_at,now,fetch):
             result['source_url']=url
             dom,visible=page(html)
             norm=folded(visible)
-            attempts.append({'url':url,'records_checked':checked,'result':'page_read'})
+            attempts.append({'url':url,'records_checked':checked,'result':'page_read',
+                             'html_anchors_seen':len(dom.anchors),'visible_text_characters':len(visible),
+                             'scripts_present':bool(re.search(r'<script\b',html,re.I))})
             result['records_checked']=checked
             if newest:
-                result['latest_published_date']=newest.isoformat()
+                result['latest_scheduled_date']=newest.isoformat()
             if notes:
                 result.update(status='ok',source_url=url,notices=notes,
                               message='Cortes programados con zona y horarios publicados en tabla oficial.')
@@ -722,9 +742,21 @@ def _collect_aysam(checked_at,now,fetch):
             if url==legacy:
                 result['message']='Página consultada, pero sin filas futuras completas legibles; puede cargar datos dinámicamente.'
         except Exception as exc:
-            attempts.append({'url':url,'result':'fetch_or_parse_error','error_type':type(exc).__name__})
+            failed={'url':url,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+            if isinstance(exc,HTTPError):failed['http_status']=exc.code
+            attempts.append(failed)
+            if isinstance(exc,HTTPError) and exc.code in (403,429):
+                result['http_status']=exc.code
+                result['rate_limited']=exc.code==429
+                result['message']='AYSAM rechazó la consulta HTTP %s; estado desconocido.'%exc.code
+                break
     result['source_attempts']=attempts
-    if result['status']=='unverified' and attempts and all(x['result']=='fetch_or_parse_error' for x in attempts):
+    if (result['status']=='unverified' and attempts and all(
+            a.get('result')=='page_read' and a.get('html_anchors_seen')==0
+            and a.get('visible_text_characters',99999)<=150 and a.get('scripts_present')
+            and not a.get('records_checked') for a in attempts)):
+        result['access_mode']='client_rendered_shell_suspected'
+    if result['status']=='unverified' and 'http_status' not in result and attempts and all(x['result']=='fetch_or_parse_error' for x in attempts):
         result['message']='No se pudieron consultar ambas páginas oficiales de AYSAM.'
     return result
 
@@ -756,11 +788,9 @@ def _collect_diagnostic(key,checked_at,now,fetch):
                 dates.append(date(int(match.group(3)),int(match.group(2)),int(match.group(1))))
             except ValueError:
                 continue
-        result['date_markers_checked']=len(dates)
-        if dates and max(dates)<now.date()-timedelta(days=2):
-            result.update(status='stale',message='Se reconocen fechas solo antiguas; falta validar avisos nuevos.')
-        else:
-            result['message']='Portal accesible, sin aviso futuro completo con localidad y horario verificables.'
+        result.update(date_markers_checked=len(dates), page_read=True,
+                      html_anchors_seen=len(dom.anchors),html_visible_characters=len(text))
+        result['message']='Portal accesible, sin aviso futuro completo con localidad y horario verificables. Las fechas aisladas no prueban la antigüedad de los comunicados.'
         # Some sites require a supply ID; never try to guess or enumerate them.
         if key in ('aguas_cordobesas','aguas_santafesinas'):
             result['account_lookup_required_for_address']=True
@@ -1454,9 +1484,15 @@ def _collect_arsa(checked_at,now,fetch):
         link_dates={}
         def add_links(dom, visible, root, fallback=False):
             for href,label in dom.anchors:
-                link=urljoin(root,href)
-                parsed=urlsplit(link)
-                if parsed.scheme!='https' or parsed.hostname not in ('aguasrionegrinas.com','www.aguasrionegrinas.com'):
+                try:
+                    link=urljoin(root,href)
+                    parsed=urlsplit(link)
+                    port=parsed.port
+                except (ValueError,TypeError):
+                    continue
+                if (parsed.scheme!='https' or parsed.hostname not in ('aguasrionegrinas.com','www.aguasrionegrinas.com')
+                        or parsed.username or parsed.password or parsed.query or parsed.fragment
+                        or port is not None):
                     continue
                 if not re.fullmatch(r'/[a-z0-9-]{20,}/?',parsed.path):
                     continue
@@ -1486,8 +1522,11 @@ def _collect_arsa(checked_at,now,fetch):
                     'html_bytes':len(home_html.encode('utf-8'))})
                 result['index_mode']='homepage_fallback'
             except Exception as exc:
-                result['index_attempts'].append({
-                    'url':home,'result':'fetch_or_parse_error','error_type':type(exc).__name__})
+                failed={'url':home,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+                if isinstance(exc,HTTPError):
+                    failed['http_status']=exc.code
+                    if exc.code==429:result['rate_limited']=True
+                result['index_attempts'].append(failed)
         if not links:
             result['index_warning']='Ni el indice de interrupciones ni la portada ofrecieron enlaces reconocibles. Lectura sin verificar; no significa suministro normal.'
         result['article_links_seen']=len(links)
@@ -1500,6 +1539,7 @@ def _collect_arsa(checked_at,now,fetch):
             day=link_dates.get(link)
             if day and day < now.date()-timedelta(days=2):
                 result['article_links_skipped_old']+=1
+                newest=max(newest,day) if newest else day
             else:
                 candidates.append(link)
         # Prefer a secondary article with the newest reliable index date.
@@ -1571,6 +1611,7 @@ def _collect_arsa(checked_at,now,fetch):
             attempt['http_status']=exc.code
             if exc.code==429:result['rate_limited']=True
         attempts.append(attempt)
+        result['index_attempts'].append(dict(attempt))
     result['source_attempts']=attempts
     result['articles_checked']=checked
     result['records_checked']=checked
@@ -2121,12 +2162,15 @@ def _osse_html_index(html):
     seen = set()
     for href, label in dom.anchors:
         link = urljoin(SOURCES['osse_mar_del_plata'][2], href)
-        if (not _osse_valid_article_url(link) or link in seen or
-                len(label) < 18 or folded(label) not in headings):
+        if (not _osse_valid_article_url(link) or link in seen or len(label) < 18):
             continue
-        # Article-list date follows its heading on OSSE's public news page.
+        headed = folded(label) in headings
+        if not headed and not _OSSE_RELEVANT_HEADLINE.search(folded(label)):
+            continue
+        # Plain links are eligible only as candidates: no date can be borrowed
+        # from navigation or a neighboring news item. The article must prove it.
         nearby = None
-        positions = [m.end() for m in re.finditer(re.escape(label), visible, re.I)]
+        positions = [m.end() for m in re.finditer(re.escape(label), visible, re.I)] if headed else []
         for pos in positions:
             nearby = _osse_article_date(visible[pos:pos + 125])
             if nearby:
@@ -2220,8 +2264,14 @@ def _collect_osse(checked_at, now, fetch):
                 result['index_mode'] = mode
                 break
         except Exception as exc:
-            result['index_attempts'].append({'url':url, 'result':'fetch_or_parse_error',
-                                             'error_type':type(exc).__name__})
+            failed={'url':url, 'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+            if isinstance(exc,HTTPError):failed['http_status']=exc.code
+            result['index_attempts'].append(failed)
+            if isinstance(exc,HTTPError) and exc.code in (403,429):
+                result['http_status']=exc.code
+                result['rate_limited']=exc.code==429
+                result['message']='OSSE rechazó la consulta HTTP %s; estado desconocido.'%exc.code
+                return result
     if result['index_mode'] == 'unavailable':
         result['message'] = ('OSSE: no se pudieron identificar artículos en el índice oficial. '
                              'La cobertura es desconocida; no confirma normalidad del servicio.')
@@ -2558,7 +2608,7 @@ def _jujuy_article(html, url, now, index_title=None):
         main = main[:footer.start()]
     if not published:
         return None, None, 'publication_date_not_verified'
-    if published > now.date() or published < now.date()-timedelta(days=4):
+    if published > now.date() or published < now.date()-timedelta(days=3):
         return None, published, 'outside_publication_window'
     if _WATER_FINISHED.search(folded(title)):
         return None, published, 'completed_article_title'
@@ -2640,7 +2690,8 @@ def _jujuy_article(html, url, now, index_title=None):
 
 def _collect_jujuy(checked_at, now, fetch):
     result = _result('agua_potable_jujuy_prensa', checked_at)
-    result.update(parser_revision='JUJUY-PARAGRAPHS-NO-RELATED-NEWS-v5.85', coverage_kind='dated_official_government_water_bulletins_only',
+    result.update(parser_revision='JUJUY-PARAGRAPHS-NO-RELATED-NEWS-v5.85',
+                  freshness_policy_revision='JUJUY-ANDROID-THREE-DAY-WINDOW-v5.90', coverage_kind='dated_official_government_water_bulletins_only',
                   article_links_seen=0, articles_checked=0, source_attempts=[])
     newest = None
     try:
@@ -2691,7 +2742,7 @@ def _collect_jujuy(checked_at, now, fetch):
         result['latest_published_date'] = newest.isoformat()
     if result['notices']:
         result.update(status='ok', message='Comunicados oficiales fechados; no confirman el corte actual ni un domicilio afectado.')
-    elif newest and newest < now.date() - timedelta(days=4):
+    elif newest and newest < now.date() - timedelta(days=3):
         result.update(status='stale', message='Solo publicaciones antiguas; estado actual del suministro desconocido.')
     elif result['article_links_seen'] == 0:
         result['message'] = 'Página oficial accesible sin enlaces de noticias reconocibles; revisar estructura.'
@@ -4115,6 +4166,7 @@ def _collect_public_news(key,checked_at,now,fetch):
             r['index_attempts'].append({'url':index_url,
                  'result':'recent_water_links_found' if candidates else 'no_recent_water_headlines',
                  'html_anchors_seen':anchors,
+                 'visible_text_characters':len(visible),
                  'valid_article_links_seen':stats['valid_article_links_seen'],
                  'relevant_titles_seen':stats['relevant_titles_seen'],
                  'older_headlines_skipped':stats['older_headlines_skipped']})
@@ -5535,6 +5587,41 @@ _ALLOWED_WATER_STATUSES = frozenset((
 ))
 
 
+def valid_aysam_table_schedule(item, now):
+    """A dated, prospective row of the official schedule is not a news article.
+
+    Accept a missing article publication date only for this exact public source,
+    with explicit local area, start/end, and a collection timestamp matching
+    the current snapshot. Never manufacture a publication date.
+    """
+    if (not isinstance(item,dict) or item.get('company')!='AYSAM'
+            or item.get('province')!='Mendoza' or item.get('category')!='agua'
+            or item.get('country')!='Argentina' or item.get('notification_allowed') is not False
+            or item.get('source_url') not in (SOURCES['aysam_mendoza'][2],
+                'https://www.aysam.com.ar/cortes/index.html')
+            or item.get('kind')!='planned_water_service_impact'
+            or item.get('status')!='scheduled_not_confirmed'
+            or item.get('publication_date_basis')!='not_provided_by_official_schedule_table'
+            or item.get('published_on') is not None
+            or not isinstance(item.get('water_service_type'),str)
+            or folded(item['water_service_type']).strip()!='programado'
+            or item.get('time_precision')!='start_and_end_published'
+            or not isinstance(item.get('locality_hint'),str) or not item['locality_hint'].strip()
+            or not isinstance(item.get('zone_detail'),str) or len(item['zone_detail'].strip())<8):
+        return False
+    try:
+        observed=checked_instant(item['schedule_observed_at'])
+        start=datetime.fromisoformat(item['scheduled_start'])
+        end=datetime.fromisoformat(item['scheduled_end'])
+        day=date.fromisoformat(item['scheduled_date'])
+    except (KeyError,TypeError,ValueError):
+        return False
+    return (observed==now and start.tzinfo is not None and end.tzinfo is not None
+            and now<=start<=now+timedelta(days=HORIZON_DAYS)
+            and start<end<=start+timedelta(days=3)
+            and start.astimezone(ART).date()==day)
+
+
 def _validate_water_notice(item, now):
     """Fail closed on unsafe output, keeping ordinary valid notices unchanged.
 
@@ -5554,7 +5641,9 @@ def _validate_water_notice(item, now):
         return None, 'invalid_notice_id'
     if not isinstance(item.get('locality_hint'),str) or not item['locality_hint'].strip():
         return None, 'location_not_verified'
-    if not isinstance(item.get('zone_detail'),str) or len(item['zone_detail'].strip())<30:
+    if (not isinstance(item.get('zone_detail'),str) or
+            len(item['zone_detail'].strip()) < (8 if item.get('publication_date_basis')==
+                'not_provided_by_official_schedule_table' else 30)):
         return None, 'impact_detail_not_verified'
     source=item.get('source_url')
     try:
@@ -5564,12 +5653,16 @@ def _validate_water_notice(item, now):
         safe_source = False
     if not safe_source:
         return None, 'unsafe_or_missing_official_url'
-    try:
-        published=date.fromisoformat(item['published_on'])
-    except (KeyError,TypeError,ValueError):
-        return None, 'invalid_publication_date'
-    if published > now.date()+timedelta(days=1):
-        return None, 'future_publication_date'
+    if item.get('publication_date_basis')=='not_provided_by_official_schedule_table':
+        if not valid_aysam_table_schedule(item,now):
+            return None, 'invalid_official_table_schedule'
+    else:
+        try:
+            published=date.fromisoformat(item['published_on'])
+        except (KeyError,TypeError,ValueError):
+            return None, 'invalid_publication_date'
+        if published > now.date()+timedelta(days=1):
+            return None, 'future_publication_date'
     try:
         event_date=(date.fromisoformat(item['scheduled_date'])
                     if item.get('scheduled_date') else None)
@@ -5616,6 +5709,9 @@ def _safe_source_result(key, result, checked_at):
     good=[];reasons=[];seen=set()
     for item in result['notices']:
         notice,reason=_validate_water_notice(item,now)
+        if (not reason and notice.get('publication_date_basis')==
+                'not_provided_by_official_schedule_table' and key!='aysam_mendoza'):
+            reason='official_table_schedule_wrong_source'
         if reason:
             reasons.append(reason)
         elif notice['id'] in seen:
@@ -5691,6 +5787,8 @@ def source_health_summary(results):
     all_url_errors=[]
     account_only=[]
     unresolved=[]
+    possible_shell=[]
+    rate_limited_sources=[]
     budget_exhausted=[]
     contract_rejections={}
     for key,r in results.items():
@@ -5720,11 +5818,24 @@ def source_health_summary(results):
         if ('SourceFetchBudgetExceeded' in str(r.get('message','')) or
             any(a.get('error_type') == 'SourceFetchBudgetExceeded' for a in attempts)):
             budget_exhausted.append(key)
-        readable=(not private_lookup and (status in ('ok','stale') or
+        shell=(status=='unverified' and not news and (
+            r.get('access_mode')=='client_rendered_shell_suspected' or
+            r.get('index_mode')=='client_rendered_shell_suspected' or
+            (bool(index_attempts) and all(a.get('html_anchors_seen')==0 and
+               a.get('visible_text_characters',99999)<=150 and
+               a.get('result') in ('no_recognizable_links','no_recent_water_headlines') for a in index_attempts))))
+        if shell:possible_shell.append(key)
+        if r.get('rate_limited') or any(a.get('http_status')==429 for a in attempts):
+            rate_limited_sources.append(key)
+        def readable_attempt(a):
+            return (a.get('result') in _INDEX_READ_RESULTS and not (
+                a.get('result')=='no_recent_water_headlines' and
+                a.get('html_anchors_seen')==0 and a.get('valid_article_links_seen')==0))
+        readable=(not private_lookup and not shell and (status in ('ok','stale') or
             r.get('page_read') is True or
             (isinstance(r.get('article_links_seen'),int) and r['article_links_seen']>0) or
             (isinstance(r.get('articles_checked'),int) and r['articles_checked']>0) or
-            any(a.get('result') in _INDEX_READ_RESULTS for a in index_attempts) or
+            any(readable_attempt(a) for a in index_attempts) or
             any(a.get('result')=='page_read' for a in attempts)))
         if readable and not news:readable_no_notices.append(key)
         if status=='unverified' and not readable and not private_lookup and not news:
@@ -5740,6 +5851,8 @@ def source_health_summary(results):
         'all_index_requests_failed_url_error':all_url_errors,
         'account_only_sources_without_public_status':account_only,
         'source_query_budget_exhausted':budget_exhausted,
+        'possible_client_rendered_or_interstitial_sources':possible_shell,
+        'rate_limited_sources':rate_limited_sources,
         'source_notice_contract_rejections':contract_rejections,
         'unverified_without_readable_index':unresolved,
         'interpretation':'Public official bulletins only. Reachability, status OK, or absence of notices does not confirm live water service or comprehensive geographic coverage.'
@@ -5768,7 +5881,9 @@ def collect_water(checked_at,fetcher=None):
             limited = _budgeted_fetcher(fetch_html)
             # ARSA keeps its inter-request pause despite the budget wrapper.
             limited._production_network_fetch = True
-            return safe_one(key, limited)
+            result=safe_one(key, limited)
+            if limited.rate_limited:result['rate_limited']=True
+            return result
 
         with ThreadPoolExecutor(max_workers=MAX_PARALLEL_SOURCES,
                                 thread_name_prefix='water-source') as executor:
