@@ -4,14 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       bloque:
-        description: Bloque de fuentes (1 = prioritarias)
+        description: Bloque a revisar (restantes = 2, 3 y 4)
         type: choice
         options:
+          - restantes
           - '1'
           - '2'
           - '3'
           - '4'
-        default: '1'
+        default: restantes
 
 permissions:
   contents: read
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   diagnostic:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - name: Obtener proyecto
         uses: actions/checkout@v4
@@ -39,33 +40,99 @@ jobs:
       - name: Diagnosticar fuentes sin publicar avisos
         env:
           BLOQUE: ${{ inputs.bloque }}
-        run: .venv/bin/python backend/diagnosticar_agua_v589.py --batch "$BLOQUE"
+        run: |
+          case "$BLOQUE" in
+            restantes) bloques='2 3 4' ;;
+            1|2|3|4) bloques="$BLOQUE" ;;
+            *) echo '::error::Bloque no valido'; exit 2 ;;
+          esac
+          raiz=water_diagnostic_v589_informe
+          mkdir -p "$raiz"
+          printf '%s\n' "$bloques" > "$raiz/bloques_solicitados.txt"
+          resultado=0
+          for bloque in $bloques; do
+            echo "::group::Bloque $bloque"
+            mkdir -p "$raiz/bloque-$bloque"
+            if ! .venv/bin/python backend/diagnosticar_agua_v589.py --batch "$bloque" --output "$raiz/bloque-$bloque/water_diagnostic_v589.json"; then
+              resultado=1
+              echo "::error::Fallo el diagnostico del bloque $bloque; se continuara con los demas."
+            fi
+            echo '::endgroup::'
+          done
+          exit "$resultado"
       - name: Mostrar informe JSON para copiar
         if: always() && steps.preparar.outcome == 'success'
         run: |
-          if [ ! -s water_diagnostic_v589.json ]; then
-            echo '::error::No se genero el informe. Revisar el paso de diagnostico.'
-            exit 1
-          fi
-          cat water_diagnostic_v589.json
+          .venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('water_diagnostic_v589_informe')
+          root.mkdir(exist_ok=True)
+          selection = root / 'bloques_solicitados.txt'
+          expected = [int(x) for x in selection.read_text().split()] if selection.is_file() else []
+          reports, missing, invalid = [], [], []
+          for block in expected:
+              path = root / f'bloque-{block}' / 'water_diagnostic_v589.json'
+              if not path.is_file():
+                  missing.append(block)
+                  continue
+              try:
+                  report = json.loads(path.read_text(encoding='utf-8'))
+                  expected_count = 6 if block == 4 else 8
+                  if (report.get('batch') != block or report.get('sources_checked') != expected_count
+                      or len(report.get('results', [])) != expected_count
+                      or report.get('configured_sources') != 30
+                      or report.get('production_feed_changed') is not False
+                      or report.get('notifications_enabled') is not False):
+                      raise ValueError('Informe incompleto o incompatible')
+                  reports.append(report)
+              except (ValueError, OSError, TypeError, AttributeError):
+                  invalid.append(block)
+          sources = [item.get('source') for report in reports for item in report['results']]
+          combined = {
+              'revision': 'WATER-DIAGNOSTIC-WORKFLOW-v5.89.2',
+              'requested_batches': expected,
+              'missing_batches': missing,
+              'invalid_batches': invalid,
+              'sources_checked': len(sources),
+              'duplicate_source_keys': len(sources) != len(set(sources)),
+              'reports': reports,
+          }
+          output = json.dumps(combined, ensure_ascii=False, indent=2) + '\n'
+          (root / 'water_diagnostic_combined_v5892.json').write_text(output, encoding='utf-8')
+          print(output)
+          if (not expected or missing or invalid or combined['duplicate_source_keys']
+              or any(item.get('safety_errors') for report in reports for item in report['results'])):
+              raise SystemExit(1)
+          PY
       - name: Control integral de pruebas historicas
         if: always() && steps.preparar.outcome == 'success'
         run: |
+          mkdir -p water_diagnostic_v589_informe
           resultado=0
-          .venv/bin/python -m unittest discover -s backend/tests -v > water_diagnostic_tests_v589.log 2>&1 || resultado=$?
+          .venv/bin/python -m unittest discover -s backend/tests -v > water_diagnostic_v589_informe/water_diagnostic_tests_v589.log 2>&1 || resultado=$?
           echo 'Resumen de las pruebas integrales:'
-          grep -E '^(FAIL:|ERROR:|Ran [0-9]+ tests|FAILED|OK$)' water_diagnostic_tests_v589.log || true
+          grep -E '^(FAIL:|ERROR:|Ran [0-9]+ tests|FAILED|OK$)' water_diagnostic_v589_informe/water_diagnostic_tests_v589.log || true
           if [ "$resultado" -ne 0 ]; then
-            echo '::error::El control integral detecto fallos. El diagnostico es de solo lectura; no se publicaron datos. Revisar el registro adjunto.'
+            echo '::error::El control integral detecto fallos. No se publicaron datos. Revisar el registro adjunto.'
           fi
           exit "$resultado"
+      - name: Guardar codigo de agua y pruebas para revision
+        if: always()
+        run: |
+          raiz=water_diagnostic_v589_informe
+          mkdir -p "$raiz/revision/backend/tests"
+          git rev-parse HEAD > "$raiz/revision/commit.txt"
+          cp backend/water_notices.py "$raiz/revision/backend/"
+          cp backend/tests/test_water_batch*.py "$raiz/revision/backend/tests/"
+          if [ -f backend/requirements.txt ]; then
+            cp backend/requirements.txt "$raiz/revision/backend/"
+          fi
       - name: Guardar informe de diagnostico y pruebas
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: diagnostico-agua-v589-bloque-${{ inputs.bloque }}
-          path: |
-            water_diagnostic_v589.json
-            water_diagnostic_tests_v589.log
-          if-no-files-found: warn
+          name: diagnostico-agua-v5892-${{ inputs.bloque }}
+          path: water_diagnostic_v589_informe/
+          if-no-files-found: error
           retention-days: 14
