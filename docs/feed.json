@@ -1,49 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T01:16:18Z",
+  "generated_at": "2026-11-29T10:24:26Z",
   "alerts": [
-    {
-      "category": "electricidad",
-      "title": "Interrupción de media tensión",
-      "company": "Edenor",
-      "partido": "JOSE C PAZ",
-      "localidad": "JOSE C PAZ",
-      "users_affected": "30",
-      "expected_restoration": "2026-11-28 23:00",
-      "zone_detail": null,
-      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html",
-      "observed_at": "2026-11-29T01:16:18Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "370120b0c637bc82"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de media tensión",
-      "company": "Edenor",
-      "partido": "LA MATANZA",
-      "localidad": "ISIDRO CASANOVA",
-      "users_affected": "818",
-      "expected_restoration": "2026-11-29 01:00",
-      "zone_detail": null,
-      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html",
-      "observed_at": "2026-11-29T01:16:18Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "0e5e629cb1c9fe9c"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edenor",
-      "partido": "LA MATANZA",
-      "localidad": "VILLA MADERO",
-      "users_affected": "6",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html",
-      "observed_at": "2026-11-29T01:16:18Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "94c33dd6524a2cd3"
-    },
     {
       "category": "electricidad",
       "title": "Corte programado",
@@ -54,7 +12,7 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
       "id": "6bf6af0d9469a612"
     },
@@ -62,15 +20,29 @@
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
-      "partido": "AVELLANEDA",
-      "localidad": "AVELLANEDA",
-      "users_affected": "28",
+      "partido": "ALMIRANTE BROWN",
+      "localidad": "CLAYPOLE",
+      "users_affected": "15",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
-      "id": "7b62252c4e60ebde"
+      "id": "f3fe367807f4d19e"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "AVELLANEDA",
+      "localidad": "PIÑEYRO",
+      "users_affected": "17",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
+      "observed_at": "2026-11-29T10:24:26Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "f0cde1ce69aec02b"
     },
     {
       "category": "electricidad",
@@ -78,13 +50,27 @@
       "company": "Edesur",
       "partido": "AVELLANEDA",
       "localidad": "SARANDI",
-      "users_affected": "23",
+      "users_affected": "17",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
-      "id": "069d6dd2bc7be42c"
+      "id": "151406b51195c5d5"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL",
+      "localidad": "ALMAGRO",
+      "users_affected": "11",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
+      "observed_at": "2026-11-29T10:24:26Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "402362b14ec747e5"
     },
     {
       "category": "electricidad",
@@ -96,7 +82,7 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
       "id": "1ad517b64c01a710"
     },
@@ -110,7 +96,7 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
       "id": "ae0b2576dff3f477"
     },
@@ -119,14 +105,28 @@
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
       "partido": "CAPITAL",
-      "localidad": "NUEVA POMPEYA",
-      "users_affected": "1",
+      "localidad": "LINIERS",
+      "users_affected": "6",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
-      "id": "267d4463953e5916"
+      "id": "5c08ee102d7c8327"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL",
+      "localidad": "NUEVA POMPEYA",
+      "users_affected": "5",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
+      "observed_at": "2026-11-29T10:24:26Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "f55dcdf617705652"
     },
     {
       "category": "electricidad",
@@ -138,7 +138,7 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
       "id": "16c760dd3338fd39"
     },
@@ -146,29 +146,29 @@
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
-      "partido": "FLORENCIO VARELA",
-      "localidad": "FLORENCIO VARELA",
-      "users_affected": "6",
+      "partido": "CAPITAL",
+      "localidad": "VILLA REAL",
+      "users_affected": "12",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
-      "id": "217c76af60f363ac"
+      "id": "3599f4e9b8280d8d"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
-      "partido": "LANUS",
-      "localidad": "LANUS",
-      "users_affected": "20",
+      "partido": "FLORENCIO VARELA",
+      "localidad": "FLORENCIO VARELA",
+      "users_affected": "5",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
-      "id": "74e96d7dea652638"
+      "id": "abd5548d46699cf1"
     },
     {
       "category": "electricidad",
@@ -176,27 +176,13 @@
       "company": "Edesur",
       "partido": "LOMAS DE ZAMORA",
       "localidad": "INGENIERO BUDGE",
-      "users_affected": "7",
+      "users_affected": "12",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
-      "id": "3eab2f4d171f0336"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "LOMAS DE ZAMORA",
-      "localidad": "TEMPERLEY",
-      "users_affected": "42",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "38af0e0f49f665ae"
+      "id": "2a36b871b5831aa6"
     },
     {
       "category": "electricidad",
@@ -208,23 +194,37 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-      "observed_at": "2026-11-29T01:16:18Z",
+      "observed_at": "2026-11-29T10:24:26Z",
       "confirmation": "Publicado por ENRE",
       "id": "4b296d0edf8bad87"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "QUILMES",
+      "localidad": "BERNAL",
+      "users_affected": "3",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
+      "observed_at": "2026-11-29T10:24:26Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "b75fcdd00b697446"
     }
   ],
   "sources": {
     "edenor": {
       "status": "ok",
       "url": "https://www.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "checked_at": "2026-11-29T01:16:18Z",
-      "event_count": 3
+      "checked_at": "2026-11-29T10:24:26Z",
+      "event_count": 0
     },
     "edesur": {
       "status": "ok",
       "url": "https://www.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "checked_at": "2026-11-29T01:16:18Z",
-      "event_count": 12
+      "checked_at": "2026-11-29T10:24:26Z",
+      "event_count": 15
     }
   },
   "banking": {
@@ -232,7 +232,7 @@
     "year": 2026,
     "country": "Argentina",
     "source_url": "https://www.bcra.gob.ar/consulta-feriados-bancarios-2026/",
-    "source_reviewed_at": "2026-11-28",
+    "source_reviewed_at": "2026-11-29",
     "message": "Calendario del BCRA consultado y verificado automáticamente; no indica el estado en vivo de sucursales.",
     "upcoming": [
       {
@@ -249,7 +249,7 @@
       }
     ],
     "source_retrieval": "ok",
-    "checked_at": "2026-11-29T01:16:18Z"
+    "checked_at": "2026-11-29T10:24:26Z"
   },
   "coverage": {
     "trains": "manual_notices_only",
@@ -265,7 +265,7 @@
       "status": "not_connected",
       "message": "No hay conexión verificada con una fuente automática de estado de la línea 57.",
       "reference_url": "https://www.argentina.gob.ar/sube/cuandosubo",
-      "checked_at": "2026-11-29T01:16:18Z"
+      "checked_at": "2026-11-29T10:24:26Z"
     }
   },
   "edesa_salta": {
@@ -274,7 +274,7 @@
     "country": "Argentina",
     "company": "EDESA",
     "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
-    "checked_at": "2026-11-29T01:16:18Z",
+    "checked_at": "2026-11-29T10:24:26Z",
     "coverage_kind": "planned_outages_only",
     "notices": [],
     "message": "No se pudieron verificar cortes programados de EDESA: ValueError"
@@ -286,7 +286,7 @@
       "country": "Argentina",
       "company": "EPEC",
       "source_url": "https://www.epec.com.ar/actualidad/trabajos-mejoras",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records, no_complete_records",
@@ -331,7 +331,7 @@
       "country": "Argentina",
       "company": "EPE",
       "source_url": "https://www.epe.santafe.gov.ar/institucional/trabajos-programados",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: dynamic_shell, HTTPError, URLError",
@@ -369,14 +369,14 @@
       "country": "Argentina",
       "company": "EDERSA",
       "source_url": "https://www.edersa.com.ar/cortes-programados/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
       "source_attempts": [
         {
           "url": "https://www.edersa.com.ar/cortes-programados/",
-          "html_bytes": 12119,
+          "html_bytes": 12135,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
@@ -395,14 +395,14 @@
       "country": "Argentina",
       "company": "EDESE",
       "source_url": "https://www.enrese.com.ar/CortesProgramados.html",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records, no_complete_records",
       "source_attempts": [
         {
           "url": "https://www.enrese.com.ar/CortesProgramados.html",
-          "html_bytes": 12110,
+          "html_bytes": 12085,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
@@ -413,7 +413,7 @@
         },
         {
           "url": "https://enrese.com.ar/CortesProgramados.html",
-          "html_bytes": 12106,
+          "html_bytes": 12120,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
@@ -432,7 +432,7 @@
       "country": "Argentina",
       "company": "EPEN",
       "source_url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "EPEN-RSS-ARCHIVE-v5.22.2",
@@ -459,24 +459,9 @@
       "country": "Argentina",
       "company": "EJESA",
       "source_url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [
-        {
-          "id": "plan-f58ebe425bb1ff8f8e",
-          "province": "Jujuy",
-          "company": "EJESA",
-          "country": "Argentina",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "S.S. DE JUJUY",
-          "scheduled_start": "2026-11-29T01:00-03:00",
-          "scheduled_end": "2026-11-29T07:00-03:00",
-          "zone_detail": "Interrupcion Programada en zona de B° Centro (entre Calles Salta, Lamadrid, Guemes, Necochea) y aledaños",
-          "task": "291126 01:00 a 07:00 - Dist. Monoblock \"H\"",
-          "source_url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
-        },
         {
           "id": "plan-828d7a00de8beb3cb5",
           "province": "Jujuy",
@@ -572,8 +557,8 @@
       "source_attempts": [
         {
           "url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-          "html_bytes": 418225,
-          "date_markers": 47,
+          "html_bytes": 405215,
+          "date_markers": 45,
           "has_locality": true,
           "has_zone": true,
           "dynamic_shell": false,
@@ -587,13 +572,13 @@
             "/gestion/pwa/Scripts/LayoutScript",
             "/gestion/pwa/Scripts/amp-analytics-0.1.js"
           ],
-          "records_checked": 47,
+          "records_checked": 45,
           "latest_published_date": "2026-12-01",
           "result": "verified"
         }
       ],
       "parser_revision": "EJESA-WEB-v5.23",
-      "records_checked": 47,
+      "records_checked": 45,
       "latest_published_date": "2026-12-01"
     },
     "edet_tucuman": {
@@ -602,7 +587,7 @@
       "country": "Argentina",
       "company": "EDET",
       "source_url": "https://www.edetsa.com/gestion/pwa/tareasprogramadas/cortes-de-luz",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -635,28 +620,74 @@
       "country": "Argentina",
       "company": "EDEMSA",
       "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
-      "notices": [],
-      "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
+      "notices": [
+        {
+          "id": "plan-fe0f68f77dea758735",
+          "province": "Mendoza",
+          "company": "EDEMSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "CIUDAD",
+          "scheduled_start": "2026-11-29T08:00-03:00",
+          "scheduled_end": "2026-11-29T12:00-03:00",
+          "zone_detail": "Distrito CP-CIUDAD; departamento CAPITAL; Mendoza",
+          "task": "Mantenimiento Preventivo; Trabajos en Subestaciones Transformadoras. Usuarios publicados como afectados: 256",
+          "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-d439cc82f83be413c9",
+          "province": "Mendoza",
+          "company": "EDEMSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "CORONEL DORREGO",
+          "scheduled_start": "2026-11-29T08:30-03:00",
+          "scheduled_end": "2026-11-29T12:30-03:00",
+          "zone_detail": "Distrito GY-CORONEL DORREGO; departamento GUAYMALLEN; Mendoza",
+          "task": "Mantenimiento Preventivo; Trabajos en Cables Subterraneos. Trabajos en Subestaciones Transformadoras. Usuarios publicados como afectados: 290",
+          "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-437af58dde5d4f010d",
+          "province": "Mendoza",
+          "company": "EDEMSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "VILLA SECA",
+          "scheduled_start": "2026-11-29T09:00-03:00",
+          "scheduled_end": "2026-11-29T13:00-03:00",
+          "zone_detail": "Distrito TY-VILLA SECA; departamento TUNUYAN; Mendoza",
+          "task": "Mantenimiento Preventivo; Trabajos en Subestaciones Transformadoras. Usuarios publicados como afectados: 3",
+          "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        }
+      ],
+      "message": "Trabajos programados, NO confirmación de corte en curso.",
       "source_attempts": [
         {
           "url": "https://www.epremendoza.gob.ar/mantenimientos.php",
-          "html_bytes": 3631,
-          "date_markers": 2,
+          "html_bytes": 59356,
+          "date_markers": 4,
           "has_locality": false,
           "has_zone": false,
           "dynamic_shell": false,
           "same_origin_script_paths": [],
-          "records_checked": 2,
-          "latest_published_date": "2026-11-28",
+          "records_checked": 3,
+          "latest_published_date": "2026-11-29",
           "result": "verified"
         }
       ],
       "parser_revision": "EDEMSA-EPRE-v5.25",
       "published_by": "EPRE Mendoza (regulador provincial)",
-      "records_checked": 2,
-      "latest_published_date": "2026-11-28"
+      "records_checked": 3,
+      "latest_published_date": "2026-11-29"
     },
     "copelco_neuquen": {
       "status": "ok",
@@ -664,7 +695,7 @@
       "country": "Argentina",
       "company": "COPELCO",
       "source_url": "https://www.copelnet.com.ar/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [
         {
@@ -714,14 +745,14 @@
       "country": "Argentina",
       "company": "CPE",
       "source_url": "https://cpe.coop.ar/estado-servicios",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
       "source_attempts": [
         {
           "url": "https://cpe.coop.ar/estado-servicios",
-          "html_bytes": 36330,
+          "html_bytes": 35105,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": true,
@@ -737,14 +768,14 @@
             "/js/busqueda-interop.fssltsst3m.js"
           ],
           "records_checked": 1,
-          "latest_published_date": "2026-11-28",
+          "latest_published_date": "2026-11-29",
           "result": "verified"
         }
       ],
       "parser_revision": "CPE-WEB-v5.26.1",
       "coverage_area": "Zona atendida por CPE, Santa Rosa",
       "records_checked": 1,
-      "latest_published_date": "2026-11-28"
+      "latest_published_date": "2026-11-29"
     },
     "edelap_la_plata": {
       "status": "unverified",
@@ -752,14 +783,14 @@
       "country": "Argentina",
       "company": "EDELAP",
       "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
       "source_attempts": [
         {
           "url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-          "html_bytes": 12087,
+          "html_bytes": 12070,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
@@ -778,7 +809,7 @@
       "country": "Argentina",
       "company": "COOPELEC",
       "source_url": "https://www.coopelec.com.ar/cortes-programados/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
@@ -816,26 +847,10 @@
       "country": "Argentina",
       "company": "CORPICO",
       "source_url": "https://www.corpico.com.ar/cortesprogramados",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
-      "notices": [
-        {
-          "id": "plan-375493789af6cbe8c7",
-          "province": "La Pampa",
-          "company": "CORPICO",
-          "country": "Argentina",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "General Pico",
-          "scheduled_start": "2026-11-29T06:30-03:00",
-          "scheduled_end": "2026-11-29T11:00-03:00",
-          "zone_detail": "6:30 a 8:30 hs Ver Mapa",
-          "task": "Corte programado publicado por CORPICO",
-          "source_url": "https://www.corpico.com.ar/cortesprogramados",
-          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
-        }
-      ],
-      "message": "Trabajos programados, NO confirmación de corte en curso.",
+      "notices": [],
+      "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
       "source_attempts": [
         {
           "url": "https://www.corpico.com.ar/cortesprogramados",
@@ -866,7 +881,7 @@
       "country": "Argentina",
       "company": "CALF",
       "source_url": "https://www.cooperativacalf.com.ar/category/cortes-programados/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "ARTICLES-SAFE-v5.29",
@@ -921,7 +936,7 @@
       "country": "Argentina",
       "company": "Energía de Misiones",
       "source_url": "https://www.energiademisiones.com.ar/fuera-de-servicio/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -956,7 +971,7 @@
       "country": "Argentina",
       "company": "EDELAR",
       "source_url": "https://www.edelar.com.ar/cortes-programados",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -991,7 +1006,7 @@
       "country": "Argentina",
       "company": "SCPL",
       "source_url": "https://scpl.coop/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "SCPL-ARTICLES-v5.31",
@@ -1003,7 +1018,7 @@
         },
         {
           "url": "https://scpl.coop/",
-          "html_bytes": 37271,
+          "html_bytes": 37274,
           "date_markers": 11,
           "has_locality": false,
           "has_zone": true,
@@ -1038,7 +1053,7 @@
       "country": "Argentina",
       "company": "CEB",
       "source_url": "https://www.ceb.coop/category/cortes-programados/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "CEB-ARTICLES-v5.30",
@@ -1106,7 +1121,7 @@
       "country": "Argentina",
       "company": "CEPA",
       "source_url": "https://www.cepa.com.ar/cortes/Cortes.aspx",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "OFFICIAL-STATUS-v5.30",
@@ -1127,7 +1142,7 @@
       "country": "Argentina",
       "company": "SPSE",
       "source_url": "https://spse.ar/suspension-servicios",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "OFFICIAL-STATUS-v5.30",
@@ -1147,7 +1162,7 @@
       "country": "Argentina",
       "company": "Servicoop",
       "source_url": "https://web.servicoop.com/category/cortes-programados/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "SERVICOOP-ARTICLES-v5.30",
@@ -1202,7 +1217,7 @@
       "country": "Argentina",
       "company": "Usina de Tandil",
       "source_url": "https://www.usinatandil.com.ar/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "USINA-PUBLIC-v5.30",
@@ -1228,14 +1243,14 @@
       "country": "Argentina",
       "company": "EDEN",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=3&i=123",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=3&i=123",
-          "html_bytes": 35076,
+          "html_bytes": 29229,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -1250,14 +1265,14 @@
       "country": "Argentina",
       "company": "EDEA",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=2&i=123",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=2&i=123",
-          "html_bytes": 26751,
+          "html_bytes": 29263,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -1272,14 +1287,14 @@
       "country": "Argentina",
       "company": "EDES",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=4&i=123",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=4&i=123",
-          "html_bytes": 25900,
+          "html_bytes": 25151,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -1294,14 +1309,14 @@
       "country": "Argentina",
       "company": "EDELAP",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=1&i=123",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=1&i=123",
-          "html_bytes": 37410,
+          "html_bytes": 39158,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -1316,7 +1331,7 @@
       "country": "Argentina",
       "company": "UPC Necochea",
       "source_url": "https://www.upcnecochea.com.ar/cortes-y-avisos/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "UPC-NECOCHEA-v5.31.1",
@@ -1342,22 +1357,9 @@
     "province": "Neuquén",
     "company": "EPEN",
     "source_url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-    "checked_at": "2026-11-29T01:16:18Z",
+    "checked_at": "2026-11-29T10:24:26Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [
-      {
-        "id": "epen-6719f0bd72e5005929",
-        "country": "Argentina",
-        "province": "Neuquén",
-        "company": "EPEN",
-        "kind": "dated_official_planned_work_bulletin",
-        "status": "publication_only_not_current_outage",
-        "title": "Corte Programado en Bajada del Agrio y Quili Malal el 28/11/2026",
-        "published_on": "2026-11-25",
-        "scheduled_last_day": "2026-11-28",
-        "source_url": "https://www.epen.gov.ar/index.php/2026/11/25/corte-programado-en-bajada-del-agrio-y-quili-malal-el-28-11-2026/",
-        "message": "Comunicado oficial fechado; el estado y las zonas afectadas deben comprobarse en la fuente. No confirma un corte actual."
-      },
       {
         "id": "epen-3af5d29e2f4ec37d19",
         "country": "Argentina",
@@ -1383,7 +1385,7 @@
     "province": "Corrientes",
     "company": "DPEC",
     "source_url": "https://www.dpec.com.ar/comercial/cortes-programados/",
-    "checked_at": "2026-11-29T01:16:18Z",
+    "checked_at": "2026-11-29T10:24:26Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [],
     "message": "La pagina consultada no proporciono comunicados completos con enlace, fecha y horario.",
@@ -1396,7 +1398,7 @@
     "province": "Entre Rios",
     "company": "ENERSA",
     "source_url": "https://www.enersa.com.ar/tag/cortes/",
-    "checked_at": "2026-11-29T01:16:18Z",
+    "checked_at": "2026-11-29T10:24:26Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [],
     "message": "Sin comunicados futuros verificables. No significa servicio normal.",
@@ -1421,7 +1423,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edensa.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -1435,7 +1437,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -1449,7 +1451,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.infoedes.com/obras-en-tu-barrio/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -1463,7 +1465,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-11-29T01:16:18Z",
+      "checked_at": "2026-11-29T10:24:26Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -1700,7 +1702,7 @@
   },
   "rail_official": {
     "status": "ok",
-    "checked_at": "2026-11-29T01:16:18Z",
+    "checked_at": "2026-11-29T10:24:26Z",
     "source_url": "https://www.argentina.gob.ar/transporte/trenes-argentinos",
     "message": "Comunicados fechados, NO estado en tiempo real. Confirmá antes de viajar.",
     "notices": [
@@ -1727,133 +1729,19 @@
   "subte": {
     "status": "unverified",
     "message": "La página no publica una fecha de actualización verificable.",
-    "checked_at": "2026-11-29T01:16:18Z",
+    "checked_at": "2026-11-29T10:24:26Z",
     "url": "https://buenosaires.gob.ar/inicio/mis-documentos",
     "lines": []
   },
   "public_notice_count": 0,
   "change_tracking": {
-    "status": "ok",
+    "status": "no_recent_baseline",
     "meaning": "Las novedades indican cambios respecto del informe anterior; no prueban cuándo comenzó un corte ni que uno ausente esté resuelto.",
-    "compared_to": "2026-11-28T20:03:19Z",
-    "new_in_publication_count": 11,
-    "new_in_publication": [
-      {
-        "id": "370120b0c637bc82",
-        "company": "Edenor",
-        "title": "Interrupción de media tensión",
-        "partido": "JOSE C PAZ",
-        "localidad": "JOSE C PAZ",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "0e5e629cb1c9fe9c",
-        "company": "Edenor",
-        "title": "Interrupción de media tensión",
-        "partido": "LA MATANZA",
-        "localidad": "ISIDRO CASANOVA",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "94c33dd6524a2cd3",
-        "company": "Edenor",
-        "title": "Interrupción de baja tensión",
-        "partido": "LA MATANZA",
-        "localidad": "VILLA MADERO",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "7b62252c4e60ebde",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "AVELLANEDA",
-        "localidad": "AVELLANEDA",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "069d6dd2bc7be42c",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "AVELLANEDA",
-        "localidad": "SARANDI",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "ae0b2576dff3f477",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "CAPITAL",
-        "localidad": "CABALLITO",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "267d4463953e5916",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "CAPITAL",
-        "localidad": "NUEVA POMPEYA",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "217c76af60f363ac",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "FLORENCIO VARELA",
-        "localidad": "FLORENCIO VARELA",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "74e96d7dea652638",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "LANUS",
-        "localidad": "LANUS",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "3eab2f4d171f0336",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "LOMAS DE ZAMORA",
-        "localidad": "INGENIERO BUDGE",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      },
-      {
-        "id": "4b296d0edf8bad87",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "PTE PERON",
-        "localidad": "GUERNICA",
-        "observed_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html",
-        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
-      }
-    ],
-    "no_longer_listed_count": 12,
-    "providers_compared": [
-      "edenor",
-      "edesur"
-    ],
+    "compared_to": null,
+    "new_in_publication_count": 0,
+    "new_in_publication": [],
+    "no_longer_listed_count": 0,
+    "providers_compared": [],
     "providers_skipped": [],
     "past_estimated_restoration_count": 0,
     "past_estimated_restoration": []
@@ -1862,1259 +1750,6 @@
     "status": "ready",
     "retention_hours": 3,
     "meaning": "Apareció en una publicación nueva; no prueba inicio del corte.",
-    "events": [
-      {
-        "event_id": "be42e0fe24989dee234e9a8e",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edenor",
-        "title": "Interrupción de media tensión",
-        "partido": "JOSE C PAZ",
-        "localidad": "JOSE C PAZ",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html"
-      },
-      {
-        "event_id": "e46e23206423dba12d49bcc9",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edenor",
-        "title": "Interrupción de media tensión",
-        "partido": "LA MATANZA",
-        "localidad": "ISIDRO CASANOVA",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html"
-      },
-      {
-        "event_id": "1919e883d4821a7ed668a821",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edenor",
-        "title": "Interrupción de baja tensión",
-        "partido": "LA MATANZA",
-        "localidad": "VILLA MADERO",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edenor.html"
-      },
-      {
-        "event_id": "27e0910efff8547e5fd1ae8e",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "AVELLANEDA",
-        "localidad": "AVELLANEDA",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "a12ed33825ab6f934f8c753a",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "AVELLANEDA",
-        "localidad": "SARANDI",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "b745075fb716b2c55ce84e35",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "CAPITAL",
-        "localidad": "CABALLITO",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "4c17fe52a0214d5d056a77c0",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "CAPITAL",
-        "localidad": "NUEVA POMPEYA",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "7148eb306340ca465a0a8ad0",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "FLORENCIO VARELA",
-        "localidad": "FLORENCIO VARELA",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "fc3c50bf073749af707d6b62",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "LANUS",
-        "localidad": "LANUS",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "73dd506b1fd69d1b38c579f6",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "LOMAS DE ZAMORA",
-        "localidad": "INGENIERO BUDGE",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      },
-      {
-        "event_id": "31da43e53450ebf27d7989f3",
-        "kind": "electricity_publication_added",
-        "country": "Argentina",
-        "company": "Edesur",
-        "title": "Interrupción de baja tensión",
-        "partido": "PTE PERON",
-        "localidad": "GUERNICA",
-        "first_seen_at": "2026-11-29T01:16:18Z",
-        "source_url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
-      }
-    ]
-  },
-  "water_services": {
-    "schema_version": 1,
-    "generated_at": "2026-11-29T01:18:27Z",
-    "status": "pilot_read_only_in_android",
-    "category": "agua",
-    "country": "Argentina",
-    "coverage_kind": "public_official_notices_not_live_state",
-    "notifications_enabled": false,
-    "android_display_enabled": false,
-    "android_read_only_pilot_available": true,
-    "message": "Comunicados públicos disponibles en Android v5.39+ como lectura piloto. Notificaciones automáticas de agua desactivadas.",
-    "sources": {
-      "absa_buenos_aires": {
-        "status": "ok",
-        "company": "ABSA",
-        "province": "Buenos Aires",
-        "country": "Argentina",
-        "source_url": "https://www.aguasbonaerenses.com.ar/noticias/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "ABSA-CROSSREF-TIMES-v5.60",
-        "notices": [
-          {
-            "id": "agua-eb45412749c58d8664",
-            "category": "agua",
-            "country": "Argentina",
-            "province": "Buenos Aires",
-            "company": "ABSA",
-            "kind": "water_service_bulletin",
-            "status": "publication_only_not_live",
-            "locality_hint": "Ensenada",
-            "zone_detail": "Se trabaja en la reparación de una cañería de agua en Echeverría esquina Betinoti, en Ensenada. Durante la ejecución de las tareas se afecta con baja presión y posible falta de agua el sector comprendido entre las calles Moreno a 127; y de Avenida Horacio Cestino hasta Garay. Por lo expuesto, se solicita a las personas usuarias utilizar el agua de red disponible únicamente para cubrir las necesidades esenciales hasta la normalización del servicio. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con los siguientes canales de contacto: línea telefónica de Asistencia Técnica 0800-999-2272.",
-            "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5137",
-            "notification_allowed": false,
-            "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-            "published_on": "2026-11-28",
-            "scheduled_start": null,
-            "scheduled_end": null
-          },
-          {
-            "id": "agua-9ea4a88af1402c20ea",
-            "category": "agua",
-            "country": "Argentina",
-            "province": "Buenos Aires",
-            "company": "ABSA",
-            "kind": "water_service_bulletin",
-            "status": "publication_only_not_live",
-            "locality_hint": "Bahía Blanca",
-            "zone_detail": "Terceros ajenos a la empresa, generaron la rotura de una cañería de agua en la intersección de Fortaleza Protectora y Tres Sargentos, afectando el suministro de la zona alta del barrio Palihue. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se normalice el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-            "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5135",
-            "notification_allowed": false,
-            "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-            "published_on": "2026-11-26",
-            "scheduled_start": null,
-            "scheduled_end": null
-          },
-          {
-            "id": "agua-9bd2e9c5170f53674f",
-            "category": "agua",
-            "country": "Argentina",
-            "province": "Buenos Aires",
-            "company": "ABSA",
-            "kind": "water_service_bulletin",
-            "status": "publication_only_not_live",
-            "locality_hint": "Campana",
-            "zone_detail": "Durante la jornada de hoy una cuadrilla trabaja sobre una perforación de agua en la intersección de las calles J. Fernández y Viola, lo que puede ocasionar baja presión en la red de distribución de agua en los barrios Albizola y San Jacinto, en Campana. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el normal suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-            "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5134",
-            "notification_allowed": false,
-            "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-            "published_on": "2026-11-26",
-            "scheduled_start": null,
-            "scheduled_end": null
-          },
-          {
-            "id": "agua-71c31a1adfaf785cee",
-            "category": "agua",
-            "country": "Argentina",
-            "province": "Buenos Aires",
-            "company": "ABSA",
-            "kind": "water_service_bulletin",
-            "status": "publication_only_not_live",
-            "locality_hint": "General Belgrano",
-            "zone_detail": "Esta mañana, como consecuencia de un corte en el suministro de energía eléctrica sobre perforaciones, se registra baja presión en toda la localidad de General Belgrano hasta aproximadamente las 13:30. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-            "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5133",
-            "notification_allowed": false,
-            "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-            "published_on": "2026-11-26",
-            "scheduled_start": null,
-            "scheduled_end": null,
-            "reported_low_pressure_end_estimate": "2026-11-26T13:30-03:00",
-            "reported_estimate_does_not_confirm_water_recovery": true
-          }
-        ],
-        "message": "Noticias oficiales fechadas; no garantizan que la afectación continúe.",
-        "time_metadata_revision": "ABSA-WORK-DURATION-v5.86",
-        "pressure_metadata_revision": "ABSA-SAME-DAY-PRESSURE-ESTIMATE-v5.87",
-        "article_links_seen": 10,
-        "articles_checked": 10,
-        "records_checked": 10,
-        "latest_published_date": "2026-11-28"
-      },
-      "aguas_del_norte_salta": {
-        "status": "ok",
-        "company": "Aguas del Norte",
-        "province": "Salta",
-        "country": "Argentina",
-        "source_url": "https://www.aguasdelnortesalta.com.ar/cortes.php",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "WATER-v5.35",
-        "notices": [],
-        "message": "La página oficial indica que los trabajos en desarrollo no afectan el servicio. No implica ausencia de cortes imprevistos ni servicio normal.",
-        "records_checked": 0,
-        "coverage_horizon": "works_in_progress_only"
-      },
-      "aysam_mendoza": {
-        "status": "unverified",
-        "company": "AYSAM",
-        "province": "Mendoza",
-        "country": "Argentina",
-        "source_url": "https://www.aysam.com.ar/cortes/index.html",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "WATER-v5.35",
-        "notices": [],
-        "message": "Página consultada, pero sin filas futuras completas legibles; puede cargar datos dinámicamente.",
-        "records_checked": 0,
-        "source_attempts": [
-          {
-            "url": "https://aysam.com.ar/cortes/",
-            "records_checked": 0,
-            "result": "page_read",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 85,
-            "scripts_present": true
-          },
-          {
-            "url": "https://www.aysam.com.ar/cortes/index.html",
-            "records_checked": 0,
-            "result": "page_read",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 85,
-            "scripts_present": true
-          }
-        ],
-        "access_mode": "client_rendered_shell_suspected"
-      },
-      "aguas_cordobesas": {
-        "status": "unverified",
-        "company": "Aguas Cordobesas",
-        "province": "Córdoba",
-        "country": "Argentina",
-        "source_url": "https://www.aguascordobesas.com.ar/CanalSaladePrensa/HomeSalaPrensa/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_public_water_bulletins_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "CBA-ARTICLE-HEADER-PUBLISHED-DATE-v5.78",
-        "notices": [],
-        "message": "Índice oficial consultado sin afectación reciente y verificada del agua; no implica suministro normal.",
-        "article_links_seen": 14,
-        "articles_checked": 1,
-        "source_attempts": [
-          {
-            "url": "https://www.aguascordobesas.com.ar/CanalNoticias/DetalleNoticia/902/repotenciacion-de-la-estacion-elevadora-de-argello-mas-caudal-y-mejor-presion-para-mas-de-70-mil-vecinos",
-            "result": "outside_publication_window"
-          }
-        ],
-        "index_attempts": [
-          {
-            "url": "https://www.aguascordobesas.com.ar/CanalSaladePrensa/HomeSalaPrensa/",
-            "result": "official_index_read",
-            "valid_article_links_seen": 7
-          },
-          {
-            "url": "https://www.aguascordobesas.com.ar/CanalNoticias/HomeNoticias",
-            "result": "official_index_read",
-            "valid_article_links_seen": 7
-          }
-        ],
-        "articles_deferred_by_budget": 0,
-        "account_lookup_required_for_address": true,
-        "html_anchors_seen": 184,
-        "press_article_links_seen": 4,
-        "news_article_links_seen": 10,
-        "relative_article_links_fixed": 12,
-        "html_visible_characters": 7123,
-        "valid_article_links_seen": 14,
-        "article_candidates_before_budget": 1,
-        "articles_skipped_dated_slug": 2,
-        "articles_skipped_completed_title": 2,
-        "latest_published_date": "2026-08-21"
-      },
-      "aguas_santafesinas": {
-        "status": "unverified",
-        "company": "Aguas Santafesinas",
-        "province": "Santa Fe",
-        "country": "Argentina",
-        "source_url": "https://www.aguassantafesinas.com.ar/portal/noticias",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "WATER-v5.35",
-        "notices": [],
-        "message": "Portal accesible, sin aviso futuro completo con localidad y horario verificables. Las fechas aisladas no prueban la antigüedad de los comunicados.",
-        "date_markers_checked": 0,
-        "page_read": true,
-        "html_anchors_seen": 68,
-        "html_visible_characters": 1580,
-        "account_lookup_required_for_address": true
-      },
-      "aguas_rionegrinas_arsa": {
-        "status": "unverified",
-        "company": "Aguas Rionegrinas",
-        "province": "Río Negro",
-        "country": "Argentina",
-        "source_url": "https://aguasrionegrinas.com/category/interrupciones/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "ARSA-STARTED-WORK-ESTIMATES-v5.70",
-        "notices": [],
-        "message": "No se recuperaron artículos recientes con localidad y afectación verificables. Ni el indice de interrupciones ni la portada ofrecieron enlaces reconocibles. Lectura sin verificar; no significa suministro normal.",
-        "time_metadata_revision": "ARSA-ELECTRIC-WINDOW-v5.86",
-        "multi_window_metadata_revision": "ARSA-TWO-DAY-IMPACT-WINDOWS-v5.87",
-        "rate_limited": false,
-        "article_links_skipped_after_rate_limit": 0,
-        "article_links_skipped_old": 0,
-        "articles_deferred_by_budget": 0,
-        "max_article_requests_per_run": 2,
-        "sampling_strategy": "newest_plus_fresh_hourly_rotating_secondary",
-        "sampling_rotation_utc_hour": 498865,
-        "article_links_selected": [],
-        "index_attempts": [
-          {
-            "url": "https://aguasrionegrinas.com/category/interrupciones/",
-            "result": "no_recognizable_links",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 73,
-            "html_bytes": 12796
-          },
-          {
-            "url": "https://aguasrionegrinas.com/",
-            "result": "no_recognizable_links",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 73,
-            "html_bytes": 12826
-          }
-        ],
-        "index_mode": "homepage_fallback",
-        "index_warning": "Ni el indice de interrupciones ni la portada ofrecieron enlaces reconocibles. Lectura sin verificar; no significa suministro normal.",
-        "article_links_seen": 0,
-        "sampling_secondary_index": null,
-        "sampling_secondary_pool_size": 0,
-        "sampling_older_secondary_deprioritized": 0,
-        "source_attempts": [],
-        "articles_checked": 0,
-        "records_checked": 0,
-        "article_fetch_completeness": "unverified"
-      },
-      "aguas_catamarca": {
-        "status": "unverified",
-        "company": "Aguas de Catamarca SAPEM",
-        "province": "Catamarca",
-        "country": "Argentina",
-        "source_url": "https://www.adcsapem.com.ar/?page_id=240",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "CATAMARCA-STATUS-v5.33",
-        "notices": [],
-        "message": "Página pública de suspensiones consultada; no hay registros con fecha, localidad y estado suficientes. No confirma servicio normal.",
-        "page_read": true,
-        "records_checked": 0
-      },
-      "aysa_amba": {
-        "status": "unverified",
-        "company": "AySA",
-        "province": "Buenos Aires / CABA",
-        "country": "Argentina",
-        "source_url": "https://www.aysa.com.ar/usuarios/interrupcion_servicio",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "address_account_lookup_only",
-        "notifications_enabled": false,
-        "parser_revision": "AYSA-ACCOUNT-ONLY-v5.41",
-        "notices": [],
-        "message": "AySA exige consulta por cuenta de servicio para verificar un domicilio. No se consultan datos personales ni se infiere un corte por localidad.",
-        "account_lookup_required": true,
-        "subscription_url": "https://cortes.web.aysa.com.ar/",
-        "access_mode": "account_required",
-        "portal_reachable": true
-      },
-      "aysa_public_bulletins_amba": {
-        "status": "unverified",
-        "company": "AySA",
-        "province": "Buenos Aires / CABA",
-        "country": "Argentina",
-        "source_url": "https://www.aysa.com.ar/usuarios/Novedades",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "public_dated_articles_only_not_account_status",
-        "notifications_enabled": false,
-        "parser_revision": "AYSA-NEWS-v5.42",
-        "notices": [],
-        "message": "Sin avisos recientes con afectacion y localidad verificables. Para domicilios, usar consulta por cuenta de AySA.",
-        "coverage_limitation": "Las noticias publicas de AySA pueden no incluir todos sus comunicados de emergencia ni verificar domicilios.",
-        "account_lookup_required_for_address": true,
-        "article_links_seen": 2,
-        "articles_checked": 2,
-        "source_attempts": [
-          {
-            "url": "https://www.aysa.com.ar/usuarios/Novedades/2026/11/cuidado_agua_ante_altas_temperaturas",
-            "result": "no_precise_recent_impact"
-          },
-          {
-            "url": "https://www.aysa.com.ar/usuarios/Novedades/2026/11/reparacion_caneria_Quilmes",
-            "result": "no_precise_recent_impact"
-          }
-        ],
-        "latest_published_date": "2026-11-27"
-      },
-      "sameep_chaco": {
-        "status": "stale",
-        "company": "SAMEEP",
-        "province": "Chaco",
-        "country": "Argentina",
-        "source_url": "https://sameep.gob.ar/noticias/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_public_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "SAMEEP-ARTICLES-v5.41",
-        "notices": [],
-        "message": "Solo se encontraron publicaciones antiguas o sin afectacion verificable; no significa suministro normal.",
-        "article_links_seen": 3,
-        "articles_checked": 3,
-        "source_attempts": [
-          {
-            "url": "https://sameep.gob.ar/noticias/detalle/161/",
-            "result": "no_recent_service_notice"
-          },
-          {
-            "url": "https://sameep.gob.ar/noticias/detalle/160/",
-            "result": "no_recent_service_notice"
-          },
-          {
-            "url": "https://sameep.gob.ar/noticias/detalle/159/",
-            "result": "no_recent_service_notice"
-          }
-        ],
-        "latest_published_date": "2026-10-20"
-      },
-      "edos_concordia": {
-        "status": "unverified",
-        "company": "EDOS Concordia",
-        "province": "Entre Ríos",
-        "country": "Argentina",
-        "source_url": "https://www.concordia.gob.ar/noticias?area=obras-sanitarias",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_municipal_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "EDOS-MUNICIPIO-v5.43",
-        "notices": [],
-        "message": "No hay comunicados recientes suficientemente precisos. No acredita suministro normal.",
-        "article_links_seen": 3,
-        "articles_checked": 3,
-        "source_attempts": [
-          {
-            "url": "https://www.concordia.gob.ar/noticias/cortes-programados-de-agua-potable",
-            "result": "no_recent_service_notice"
-          },
-          {
-            "url": "https://www.concordia.gob.ar/noticias/finalizaron-los-trabajos-programados-por-edos-y-se-normaliza-de-forma-progresiva-el-servicio-de-agua",
-            "result": "no_recent_service_notice"
-          },
-          {
-            "url": "https://www.concordia.gob.ar/noticias/este-sabado-se-realiza-una-parada-programada-de-la-planta-potabilizadora",
-            "result": "no_recent_service_notice"
-          }
-        ]
-      },
-      "osse_mar_del_plata": {
-        "status": "stale",
-        "company": "OSSE Mar del Plata",
-        "province": "Buenos Aires",
-        "country": "Argentina",
-        "source_url": "https://www.osmgp.gov.ar/osse/noticias/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_municipal_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "OSSE-RSS-HTML-v5.45",
-        "notices": [],
-        "message": "OSSE publica noticias, pero las recuperadas son antiguas. No significa suministro normal.",
-        "index_mode": "html",
-        "index_attempts": [
-          {
-            "url": "https://www.osmgp.gov.ar/osse/feed/",
-            "result": "fetch_or_parse_error",
-            "error_type": "ParseError"
-          },
-          {
-            "url": "https://www.osmgp.gov.ar/osse/noticias/",
-            "result": "article_links_found"
-          }
-        ],
-        "html_news_headings_seen": 7,
-        "index_warning": null,
-        "article_links_seen": 6,
-        "candidate_links_selected": 0,
-        "articles_skipped_old": 6,
-        "articles_checked": 0,
-        "source_attempts": [],
-        "latest_published_date": "2026-11-18"
-      },
-      "samsa_misiones": {
-        "status": "stale",
-        "company": "SAMSA",
-        "province": "Misiones",
-        "country": "Argentina",
-        "source_url": "https://samsa.com.ar/noticias/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_company_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "SAMSA-INDEX-v5.47",
-        "notices": [],
-        "message": "Noticias institucionales antiguas; estado actual del servicio desconocido.",
-        "article_links_seen": 11,
-        "articles_checked": 0,
-        "articles_skipped_old": 10,
-        "source_attempts": [],
-        "latest_published_date": "2026-11-16"
-      },
-      "agua_potable_jujuy_prensa": {
-        "status": "unverified",
-        "company": "Agua Potable de Jujuy",
-        "province": "Jujuy",
-        "country": "Argentina",
-        "source_url": "https://prensa.jujuy.gob.ar/agua-potable-a48",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_government_water_bulletins_only",
-        "notifications_enabled": false,
-        "parser_revision": "JUJUY-PARAGRAPHS-NO-RELATED-NEWS-v5.85",
-        "notices": [],
-        "message": "Sin comunicado reciente con afectación explícita y localidad identificada. No implica suministro normal.",
-        "freshness_policy_revision": "JUJUY-ANDROID-THREE-DAY-WINDOW-v5.90",
-        "article_links_seen": 10,
-        "articles_checked": 6,
-        "source_attempts": [
-          {
-            "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-finalizo-la-obra-del-acueducto-y-da-respuesta-mas-15-anos-problemas-alto-comedero-n126111",
-            "result": "completed_article_title"
-          },
-          {
-            "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-jujuy-informo-que-se-prolongaran-las-reparaciones-debido-las-inclemencias-climaticas-n126097",
-            "result": "no_explicit_water_service_impact"
-          },
-          {
-            "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-informa-corte-emergencia-y-puesta-marcha-obra-definitiva-alto-comedero-y-los-alisos-n126093",
-            "result": "outside_publication_window"
-          },
-          {
-            "url": "https://prensa.jujuy.gob.ar/agua-potable/gestion-integral-garantizar-el-abastecimiento-agua-potable-la-escuela-coraya-n126018",
-            "result": "outside_publication_window"
-          },
-          {
-            "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-se-reunio-vecinos-del-asentamiento-4-agosto-avanzar-soluciones-acceso-al-servicio-n125732",
-            "result": "outside_publication_window"
-          },
-          {
-            "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-concluyo-la-reparacion-del-acueducto-e-investiga-un-hecho-vandalismo-n125401",
-            "result": "outside_publication_window"
-          }
-        ],
-        "latest_published_date": "2026-11-25"
-      },
-      "scpl_comodoro_chubut": {
-        "status": "unverified",
-        "company": "SCPL Comodoro Rivadavia",
-        "province": "Chubut",
-        "country": "Argentina",
-        "source_url": "https://scpl.coop/index.php/site/ver-seccion?id=2",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_public_scpl_bulletins_only_not_recurring_schedule",
-        "notifications_enabled": false,
-        "parser_revision": "SCPL-DATED-SCHEDULES-v5.81",
-        "notices": [],
-        "message": "Sin afectaciones recientes vigentes verificables; los anuncios de suspension no se convierten en cortes. Se revisó solo la ventana reciente del índice; no el archivo histórico completo.",
-        "article_links_seen": 969,
-        "articles_checked": 1,
-        "articles_skipped_old": 11,
-        "articles_skipped_cancelled": 0,
-        "index_window_considered": 12,
-        "article_links_outside_window": 957,
-        "source_attempts": [
-          {
-            "url": "https://scpl.coop/index.php/site/ver-nota?id=2937",
-            "result": "event_date_already_passed"
-          }
-        ],
-        "index_attempts": [
-          {
-            "url": "https://scpl.coop/index.php/site/ver-seccion?id=2",
-            "result": "article_links_found"
-          }
-        ],
-        "index_mode": "official_communications",
-        "latest_published_date": "2026-11-27"
-      },
-      "epas_neuquen_noticias": {
-        "status": "unverified",
-        "company": "EPAS Neuquen",
-        "province": "Neuquen",
-        "country": "Argentina",
-        "source_url": "https://www.epas.gov.ar/comunidad/noticias/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_epas_public_news_only",
-        "notifications_enabled": false,
-        "parser_revision": "EPAS-INDEX-FALLBACK-v5.53",
-        "notices": [],
-        "message": "Portal accesible sin articulos EPAS reconocibles. No se detectaron enlaces en los dos indices oficiales. No confirma ausencia de avisos.",
-        "article_links_seen": 0,
-        "articles_checked": 0,
-        "articles_skipped_old": 0,
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://www.epas.gov.ar/comunidad/noticias/",
-            "result": "no_recognizable_links",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 73,
-            "html_bytes": 12083
-          },
-          {
-            "url": "https://www.epas.gov.ar/category/noticias/",
-            "result": "no_recognizable_links",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 73,
-            "html_bytes": 12108
-          }
-        ],
-        "index_mode": "official_category_fallback",
-        "index_warning": "No se detectaron enlaces en los dos indices oficiales. No confirma ausencia de avisos."
-      },
-      "sat_tucuman_noticias": {
-        "status": "unverified",
-        "company": "Sociedad Aguas del Tucumán",
-        "province": "Tucumán",
-        "country": "Argentina",
-        "source_url": "https://aguasdeltucuman.com.ar/noticias",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_company_news_only_not_live_state",
-        "notifications_enabled": false,
-        "parser_revision": "SAT-ROUTE-DIAGNOSTIC-v5.52",
-        "notices": [],
-        "message": "Índice accesible, sin enlaces de noticias reconocibles; requiere revisar su estructura.",
-        "article_links_seen": 0,
-        "articles_checked": 0,
-        "articles_skipped_old": 0,
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://aguasdeltucuman.com.ar/noticias",
-            "result": "no_recognizable_links",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 32,
-            "html_bytes": 1517
-          },
-          {
-            "url": "https://aguasdeltucuman.com.ar/",
-            "result": "no_recognizable_links",
-            "html_anchors_seen": 0,
-            "visible_text_characters": 32,
-            "html_bytes": 1517
-          }
-        ],
-        "index_mode": "homepage_fallback",
-        "access_mode": "client_rendered_shell_suspected",
-        "index_warning": "SAT no expone rutas de noticias reconocibles. Las dos rutas oficiales entregaron HTML minimo sin noticias ni enlaces. El contenido probablemente se carga con JavaScript; sin datos publicos verificables no se generan avisos."
-      },
-      "aguas_santiago_novedades": {
-        "status": "stale",
-        "company": "Aguas de Santiago",
-        "province": "Santiago del Estero",
-        "country": "Argentina",
-        "source_url": "https://aguasdesantiago.com.ar/categoria/4/novedades",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_company_news_only_not_live_state",
-        "notifications_enabled": false,
-        "parser_revision": "REGIONAL-NEWS-v5.51",
-        "notices": [],
-        "message": "Las publicaciones verificadas son antiguas; no implica servicio normal.",
-        "article_links_seen": 8,
-        "articles_checked": 2,
-        "articles_skipped_old": 6,
-        "source_attempts": [
-          {
-            "url": "https://aguasdesantiago.com.ar/nota/1/quienes-somos-y-que-hacemos",
-            "result": "publication_date_not_verified"
-          },
-          {
-            "url": "https://aguasdesantiago.com.ar/nota/4/tu-cuenta-mas-cerca-gestiones-disponibles-en-la-oficina-virtual",
-            "result": "publication_date_not_verified"
-          }
-        ],
-        "index_attempts": [
-          {
-            "url": "https://aguasdesantiago.com.ar/categoria/4/novedades",
-            "result": "article_links_found",
-            "html_anchors_seen": 39,
-            "visible_text_characters": 1968,
-            "html_bytes": 29577
-          }
-        ],
-        "latest_published_date": "2026-11-02"
-      },
-      "san_luis_serba_municipal": {
-        "status": "unverified",
-        "company": "SerBa / Municipio de San Luis",
-        "province": "San Luis",
-        "country": "Argentina",
-        "source_url": "https://sanluislaciudad.gob.ar/feed/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "municipal_official_dated_water_bulletins_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "MUNICIPAL-RSS-DIAGNOSTIC-v5.58",
-        "notices": [],
-        "message": "RSS consultado sin impacto reciente, localizado y verificable; no confirma servicio normal.",
-        "rss_items_seen": 10,
-        "article_links_seen": 10,
-        "relevant_titles_seen": 0,
-        "articles_checked": 0,
-        "articles_skipped_old": 8,
-        "articles_undated": 0,
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://sanluislaciudad.gob.ar/feed/",
-            "result": "rss_parsed",
-            "rss_items_seen": 10
-          }
-        ],
-        "index_mode": "primary_rss",
-        "latest_published_date": "2026-11-27"
-      },
-      "santa_rosa_municipal_lp": {
-        "status": "unverified",
-        "company": "Municipalidad de Santa Rosa",
-        "province": "La Pampa",
-        "country": "Argentina",
-        "source_url": "https://www.santarosa.gob.ar/rss.xml",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "municipal_official_dated_water_bulletins_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "MUNICIPAL-RSS-DIAGNOSTIC-v5.58",
-        "notices": [],
-        "message": "Los cuatro endpoints oficiales rechazaron la consulta (HTTP 403); suministro desconocido.",
-        "rss_items_seen": 0,
-        "article_links_seen": 0,
-        "relevant_titles_seen": 0,
-        "articles_checked": 0,
-        "articles_skipped_old": 0,
-        "articles_undated": 0,
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://www.santarosa.gob.ar/rss.xml",
-            "result": "fetch_or_parse_error",
-            "error_type": "HTTPError",
-            "http_status": 403
-          },
-          {
-            "url": "https://santarosa.gob.ar/rss.xml",
-            "result": "fetch_or_parse_error",
-            "error_type": "HTTPError",
-            "http_status": 403
-          }
-        ],
-        "index_status": "fetch_or_parse_error",
-        "fallback_index_attempts": [
-          {
-            "url": "https://www.santarosa.gob.ar/noticias/",
-            "result": "fetch_or_parse_error",
-            "error_type": "HTTPError",
-            "http_status": 403
-          },
-          {
-            "url": "https://www.santarosa.gob.ar/",
-            "result": "fetch_or_parse_error",
-            "error_type": "HTTPError",
-            "http_status": 403
-          }
-        ],
-        "access_mode": "official_site_rejected_automated_request",
-        "http_status": 403,
-        "index_warning": "RSS y HTML rechazados por el servidor (HTTP 403). No implica servicio normal."
-      },
-      "dposs_tierra_del_fuego_reparaciones": {
-        "status": "stale",
-        "company": "DPOSS Tierra del Fuego",
-        "province": "Tierra del Fuego",
-        "country": "Argentina",
-        "source_url": "https://dposs.gob.ar/reparaciones/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_public_repair_records_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "DPOSS-REPAIRS-v5.59",
-        "notices": [],
-        "message": "La página contiene reparaciones finalizadas o históricas. No implica suministro normal.",
-        "records_seen": 15,
-        "records_checked": 0,
-        "source_attempts": [
-          {
-            "url": "https://dposs.gob.ar/reparaciones/",
-            "result": "structured_records_read",
-            "records_seen": 15
-          }
-        ],
-        "records_skipped_old": 15,
-        "records_skipped_invalid": 0,
-        "records_skipped_without_water_impact": 0,
-        "records_completed_today": 0
-      },
-      "aosc_corrientes_regulador": {
-        "status": "unverified",
-        "company": "AOSC / Ente Regulador",
-        "province": "Corrientes",
-        "country": "Argentina",
-        "source_url": "https://aosc.gob.ar/noticias",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_public_news_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "PUBLIC-OFFICIAL-NEWS-v5.63",
-        "notices": [],
-        "message": "El sitio oficial rechazó la consulta (HTTP 403). No se pudieron verificar avisos.",
-        "article_links_seen": 0,
-        "articles_checked": 0,
-        "source_attempts": [],
-        "articles_deferred_by_budget": 0,
-        "index_attempts": [
-          {
-            "url": "https://aosc.gob.ar/noticias",
-            "result": "fetch_or_parse_error",
-            "error_type": "HTTPError",
-            "http_status": 403
-          }
-        ],
-        "index_status": "fetch_or_parse_error",
-        "http_status": 403,
-        "access_mode": "official_site_rejected_automated_request"
-      },
-      "parana_radio_municipal_agua": {
-        "status": "unverified",
-        "company": "Radio Costa Parana / Municipalidad",
-        "province": "Entre Rios",
-        "country": "Argentina",
-        "source_url": "https://costa.parana.gob.ar/noticias/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_public_news_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "PUBLIC-OFFICIAL-NEWS-v5.63",
-        "notices": [],
-        "message": "No se pudo verificar el portal oficial: URLError",
-        "article_links_seen": 0,
-        "articles_checked": 0,
-        "source_attempts": [],
-        "articles_deferred_by_budget": 0,
-        "index_attempts": [
-          {
-            "url": "https://costa.parana.gob.ar/noticias/",
-            "result": "fetch_or_parse_error",
-            "error_type": "URLError"
-          },
-          {
-            "url": "https://costa.parana.gob.ar/category/locales/",
-            "result": "fetch_or_parse_error",
-            "error_type": "URLError"
-          }
-        ],
-        "index_status": "fetch_or_parse_error"
-      },
-      "aguas_corrientes_prestador": {
-        "status": "unverified",
-        "company": "Aguas de Corrientes S.A.",
-        "province": "Corrientes",
-        "country": "Argentina",
-        "source_url": "https://www.aguasdecorrientes.com/noticias",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "dated_official_company_news_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "ADC-HEADING-PUBLISHED-DATE-v5.67",
-        "notices": [],
-        "message": "No se verificó afectación reciente, fechada y localizada en el portal de la prestadora; estado desconocido.",
-        "article_links_seen": 40,
-        "articles_checked": 1,
-        "source_attempts": [
-          {
-            "url": "https://www.aguasdecorrientes.com/5470",
-            "result": "publication_date_not_verified",
-            "publication_date_check": "no_explicit_date_in_article_metadata_or_heading"
-          }
-        ],
-        "index_attempts": [
-          {
-            "url": "https://www.aguasdecorrientes.com/noticias",
-            "result": "official_news_index_read",
-            "valid_article_links_seen": 40
-          }
-        ],
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 104,
-        "html_visible_characters": 4730,
-        "same_site_anchors_seen": 69,
-        "same_site_unmatched_paths_seen": 29,
-        "same_site_unmatched_path_samples": [],
-        "same_site_impact_headlines_seen": 1,
-        "valid_article_links_seen": 40,
-        "impact_title_candidates_seen": 1
-      },
-      "osse_san_juan_prensa": {
-        "status": "unverified",
-        "company": "OSSE Obras Sanitarias San Juan",
-        "province": "San Juan",
-        "country": "Argentina",
-        "source_url": "https://www.ossesanjuan.com.ar/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_public_company_news_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "OSSE-SANJUAN-PUBLIC-NEWS-v5.68",
-        "notices": [],
-        "message": "La portada oficial no expuso enlaces de noticias utilizables en el HTML recibido. Si el contenido se carga mediante JavaScript, el estado del servicio sigue sin verificar.",
-        "article_links_seen": 0,
-        "articles_checked": 0,
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://www.ossesanjuan.com.ar/",
-            "result": "index_read",
-            "valid_article_links_seen": 0
-          }
-        ],
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 0,
-        "valid_article_links_seen": 0,
-        "impact_title_candidates_seen": 0,
-        "unmatched_news_route_samples": [],
-        "html_visible_characters": 16,
-        "index_mode": "client_rendered_shell_suspected"
-      },
-      "spse_santa_cruz_prensa": {
-        "status": "unverified",
-        "company": "SPSE / Prensa Santa Cruz",
-        "province": "Santa Cruz",
-        "country": "Argentina",
-        "source_url": "https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_provincial_spse_bulletins_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "SPSE-PROVINCIAL-PRESS-v5.69",
-        "notices": [],
-        "message": "Índice oficial leído sin titulares recientes de afectación de agua; no implica servicio normal.",
-        "article_links_seen": 6,
-        "articles_checked": 0,
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos",
-            "result": "official_index_read",
-            "valid_article_links_seen": 6
-          }
-        ],
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 69,
-        "valid_article_links_seen": 6,
-        "dated_headlines_seen": 6,
-        "headlines_skipped_outside_window": 4,
-        "impact_title_candidates_seen": 0
-      },
-      "la_rioja_ministerio_agua": {
-        "status": "unverified",
-        "company": "Ministerio de Agua y Energia / La Rioja",
-        "province": "La Rioja",
-        "country": "Argentina",
-        "source_url": "https://aguayenergia.larioja.gob.ar/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_ministry_public_news_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "LA-RIOJA-OFFICIAL-PUBLIC-NEWS-v5.71",
-        "notices": [],
-        "message": "Portada consultada, sin afectaciones recientes confirmadas por articulos; no implica servicio normal.",
-        "article_links_seen": 3,
-        "articles_checked": 0,
-        "index_attempts": [
-          {
-            "url": "https://aguayenergia.larioja.gob.ar/",
-            "result": "official_index_read",
-            "valid_article_links_seen": 3
-          }
-        ],
-        "source_attempts": [],
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 42,
-        "html_visible_characters": 1045,
-        "valid_article_links_seen": 3,
-        "impact_title_candidates_seen": 0
-      },
-      "sameep_chaco_prensa_gobierno": {
-        "status": "unverified",
-        "company": "SAMEEP / Gobierno del Chaco",
-        "province": "Chaco",
-        "country": "Argentina",
-        "source_url": "https://chaco.gob.ar/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_public_news_only_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "THREE-REGIONAL-PUBLIC-NEWS-CHACO-INDEX-v5.73",
-        "notices": [],
-        "message": "Sin comunicados recientes de agua suficientemente verificados; servicio desconocido.",
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://chaco.gob.ar/",
-            "result": "official_index_read",
-            "valid_article_links_seen": 6
-          }
-        ],
-        "article_links_seen": 6,
-        "articles_checked": 0,
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 95,
-        "html_visible_characters": 4066,
-        "valid_article_links_seen": 6,
-        "impact_title_candidates_seen": 0,
-        "headlines_skipped_outside_window": 0
-      },
-      "gualeguaychu_obras_sanitarias": {
-        "status": "unverified",
-        "company": "Obras Sanitarias / Municipalidad de Gualeguaychú",
-        "province": "Entre Ríos",
-        "country": "Argentina",
-        "source_url": "https://gualeguaychu.gov.ar/",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_public_news_only_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "THREE-REGIONAL-PUBLIC-NEWS-CHACO-INDEX-v5.73",
-        "notices": [],
-        "message": "Sin comunicados recientes de agua suficientemente verificados; servicio desconocido.",
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://gualeguaychu.gov.ar/",
-            "result": "official_index_read",
-            "valid_article_links_seen": 15
-          }
-        ],
-        "article_links_seen": 15,
-        "articles_checked": 0,
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 148,
-        "html_visible_characters": 7476,
-        "valid_article_links_seen": 15,
-        "impact_title_candidates_seen": 0,
-        "headlines_skipped_outside_window": 0
-      },
-      "corpico_general_pico_agua": {
-        "status": "unverified",
-        "company": "CORPICO / General Pico",
-        "province": "La Pampa",
-        "country": "Argentina",
-        "source_url": "https://www.corpico.com.ar/novedades",
-        "checked_at": "2026-11-29T01:18:27Z",
-        "coverage_kind": "official_dated_public_news_only_not_live",
-        "notifications_enabled": false,
-        "parser_revision": "THREE-REGIONAL-PUBLIC-NEWS-CHACO-INDEX-v5.73",
-        "notices": [],
-        "message": "Noticias oficiales sin afectación reciente verificable de agua. Los cortes eléctricos publicados por CORPICO se excluyen; servicio de agua desconocido.",
-        "source_attempts": [],
-        "index_attempts": [
-          {
-            "url": "https://www.corpico.com.ar/novedades",
-            "result": "official_index_read",
-            "valid_article_links_seen": 40
-          }
-        ],
-        "article_links_seen": 40,
-        "articles_checked": 0,
-        "articles_deferred_by_budget": 0,
-        "html_anchors_seen": 130,
-        "html_visible_characters": 3399,
-        "valid_article_links_seen": 40,
-        "impact_title_candidates_seen": 0,
-        "headlines_skipped_outside_window": 0
-      }
-    },
-    "notices": [
-      {
-        "id": "agua-71c31a1adfaf785cee",
-        "category": "agua",
-        "country": "Argentina",
-        "province": "Buenos Aires",
-        "company": "ABSA",
-        "kind": "water_service_bulletin",
-        "status": "publication_only_not_live",
-        "locality_hint": "General Belgrano",
-        "zone_detail": "Esta mañana, como consecuencia de un corte en el suministro de energía eléctrica sobre perforaciones, se registra baja presión en toda la localidad de General Belgrano hasta aproximadamente las 13:30. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-        "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5133",
-        "notification_allowed": false,
-        "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-        "published_on": "2026-11-26",
-        "scheduled_start": null,
-        "scheduled_end": null,
-        "reported_low_pressure_end_estimate": "2026-11-26T13:30-03:00",
-        "reported_estimate_does_not_confirm_water_recovery": true
-      },
-      {
-        "id": "agua-9bd2e9c5170f53674f",
-        "category": "agua",
-        "country": "Argentina",
-        "province": "Buenos Aires",
-        "company": "ABSA",
-        "kind": "water_service_bulletin",
-        "status": "publication_only_not_live",
-        "locality_hint": "Campana",
-        "zone_detail": "Durante la jornada de hoy una cuadrilla trabaja sobre una perforación de agua en la intersección de las calles J. Fernández y Viola, lo que puede ocasionar baja presión en la red de distribución de agua en los barrios Albizola y San Jacinto, en Campana. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el normal suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-        "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5134",
-        "notification_allowed": false,
-        "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-        "published_on": "2026-11-26",
-        "scheduled_start": null,
-        "scheduled_end": null
-      },
-      {
-        "id": "agua-9ea4a88af1402c20ea",
-        "category": "agua",
-        "country": "Argentina",
-        "province": "Buenos Aires",
-        "company": "ABSA",
-        "kind": "water_service_bulletin",
-        "status": "publication_only_not_live",
-        "locality_hint": "Bahía Blanca",
-        "zone_detail": "Terceros ajenos a la empresa, generaron la rotura de una cañería de agua en la intersección de Fortaleza Protectora y Tres Sargentos, afectando el suministro de la zona alta del barrio Palihue. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se normalice el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-        "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5135",
-        "notification_allowed": false,
-        "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-        "published_on": "2026-11-26",
-        "scheduled_start": null,
-        "scheduled_end": null
-      },
-      {
-        "id": "agua-eb45412749c58d8664",
-        "category": "agua",
-        "country": "Argentina",
-        "province": "Buenos Aires",
-        "company": "ABSA",
-        "kind": "water_service_bulletin",
-        "status": "publication_only_not_live",
-        "locality_hint": "Ensenada",
-        "zone_detail": "Se trabaja en la reparación de una cañería de agua en Echeverría esquina Betinoti, en Ensenada. Durante la ejecución de las tareas se afecta con baja presión y posible falta de agua el sector comprendido entre las calles Moreno a 127; y de Avenida Horacio Cestino hasta Garay. Por lo expuesto, se solicita a las personas usuarias utilizar el agua de red disponible únicamente para cubrir las necesidades esenciales hasta la normalización del servicio. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con los siguientes canales de contacto: línea telefónica de Asistencia Técnica 0800-999-2272.",
-        "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5137",
-        "notification_allowed": false,
-        "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-        "published_on": "2026-11-28",
-        "scheduled_start": null,
-        "scheduled_end": null
-      }
-    ],
-    "source_health": {
-      "configured_sources": 30,
-      "status_counts": {
-        "ok": 2,
-        "stale": 5,
-        "unverified": 23
-      },
-      "sources_with_accepted_bulletins": [
-        "absa_buenos_aires"
-      ],
-      "accepted_public_bulletins": 4,
-      "readable_sources_without_accepted_bulletins": [
-        "aguas_del_norte_salta",
-        "aguas_cordobesas",
-        "aguas_santafesinas",
-        "aguas_catamarca",
-        "aysa_public_bulletins_amba",
-        "sameep_chaco",
-        "edos_concordia",
-        "osse_mar_del_plata",
-        "samsa_misiones",
-        "agua_potable_jujuy_prensa",
-        "scpl_comodoro_chubut",
-        "aguas_santiago_novedades",
-        "san_luis_serba_municipal",
-        "dposs_tierra_del_fuego_reparaciones",
-        "aguas_corrientes_prestador",
-        "spse_santa_cruz_prensa",
-        "la_rioja_ministerio_agua",
-        "sameep_chaco_prensa_gobierno",
-        "gualeguaychu_obras_sanitarias",
-        "corpico_general_pico_agua"
-      ],
-      "all_index_requests_rejected_http_403": [
-        "santa_rosa_municipal_lp",
-        "aosc_corrientes_regulador"
-      ],
-      "all_index_requests_failed_url_error": [
-        "parana_radio_municipal_agua"
-      ],
-      "account_only_sources_without_public_status": [
-        "aysa_amba"
-      ],
-      "source_query_budget_exhausted": [],
-      "possible_client_rendered_or_interstitial_sources": [
-        "aysam_mendoza",
-        "aguas_rionegrinas_arsa",
-        "epas_neuquen_noticias",
-        "sat_tucuman_noticias",
-        "osse_san_juan_prensa"
-      ],
-      "rate_limited_sources": [],
-      "source_notice_contract_rejections": {},
-      "unverified_without_readable_index": [
-        "aysam_mendoza",
-        "aguas_rionegrinas_arsa",
-        "epas_neuquen_noticias",
-        "sat_tucuman_noticias",
-        "santa_rosa_municipal_lp",
-        "aosc_corrientes_regulador",
-        "parana_radio_municipal_agua",
-        "osse_san_juan_prensa"
-      ],
-      "interpretation": "Public official bulletins only. Reachability, status OK, or absence of notices does not confirm live water service or comprehensive geographic coverage."
-    }
+    "events": []
   }
 }
