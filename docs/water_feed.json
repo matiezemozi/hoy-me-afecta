@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T01:18:27Z",
+  "generated_at": "2026-11-29T10:26:15Z",
   "status": "pilot_read_only_in_android",
   "category": "agua",
   "country": "Argentina",
@@ -16,7 +16,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.aguasbonaerenses.com.ar/noticias/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "ABSA-CROSSREF-TIMES-v5.60",
@@ -37,59 +37,6 @@
           "published_on": "2026-11-28",
           "scheduled_start": null,
           "scheduled_end": null
-        },
-        {
-          "id": "agua-9ea4a88af1402c20ea",
-          "category": "agua",
-          "country": "Argentina",
-          "province": "Buenos Aires",
-          "company": "ABSA",
-          "kind": "water_service_bulletin",
-          "status": "publication_only_not_live",
-          "locality_hint": "Bahía Blanca",
-          "zone_detail": "Terceros ajenos a la empresa, generaron la rotura de una cañería de agua en la intersección de Fortaleza Protectora y Tres Sargentos, afectando el suministro de la zona alta del barrio Palihue. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se normalice el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-          "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5135",
-          "notification_allowed": false,
-          "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-          "published_on": "2026-11-26",
-          "scheduled_start": null,
-          "scheduled_end": null
-        },
-        {
-          "id": "agua-9bd2e9c5170f53674f",
-          "category": "agua",
-          "country": "Argentina",
-          "province": "Buenos Aires",
-          "company": "ABSA",
-          "kind": "water_service_bulletin",
-          "status": "publication_only_not_live",
-          "locality_hint": "Campana",
-          "zone_detail": "Durante la jornada de hoy una cuadrilla trabaja sobre una perforación de agua en la intersección de las calles J. Fernández y Viola, lo que puede ocasionar baja presión en la red de distribución de agua en los barrios Albizola y San Jacinto, en Campana. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el normal suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-          "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5134",
-          "notification_allowed": false,
-          "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-          "published_on": "2026-11-26",
-          "scheduled_start": null,
-          "scheduled_end": null
-        },
-        {
-          "id": "agua-71c31a1adfaf785cee",
-          "category": "agua",
-          "country": "Argentina",
-          "province": "Buenos Aires",
-          "company": "ABSA",
-          "kind": "water_service_bulletin",
-          "status": "publication_only_not_live",
-          "locality_hint": "General Belgrano",
-          "zone_detail": "Esta mañana, como consecuencia de un corte en el suministro de energía eléctrica sobre perforaciones, se registra baja presión en toda la localidad de General Belgrano hasta aproximadamente las 13:30. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-          "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5133",
-          "notification_allowed": false,
-          "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-          "published_on": "2026-11-26",
-          "scheduled_start": null,
-          "scheduled_end": null,
-          "reported_low_pressure_end_estimate": "2026-11-26T13:30-03:00",
-          "reported_estimate_does_not_confirm_water_recovery": true
         }
       ],
       "message": "Noticias oficiales fechadas; no garantizan que la afectación continúe.",
@@ -106,7 +53,7 @@
       "province": "Salta",
       "country": "Argentina",
       "source_url": "https://www.aguasdelnortesalta.com.ar/cortes.php",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "WATER-v5.35",
@@ -121,7 +68,7 @@
       "province": "Mendoza",
       "country": "Argentina",
       "source_url": "https://www.aysam.com.ar/cortes/index.html",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "WATER-v5.35",
@@ -154,7 +101,7 @@
       "province": "Córdoba",
       "country": "Argentina",
       "source_url": "https://www.aguascordobesas.com.ar/CanalSaladePrensa/HomeSalaPrensa/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_public_water_bulletins_not_live",
       "notifications_enabled": false,
       "parser_revision": "CBA-ARTICLE-HEADER-PUBLISHED-DATE-v5.78",
@@ -199,7 +146,7 @@
       "province": "Santa Fe",
       "country": "Argentina",
       "source_url": "https://www.aguassantafesinas.com.ar/portal/noticias",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "WATER-v5.35",
@@ -217,7 +164,7 @@
       "province": "Río Negro",
       "country": "Argentina",
       "source_url": "https://aguasrionegrinas.com/category/interrupciones/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "ARSA-STARTED-WORK-ESTIMATES-v5.70",
@@ -231,7 +178,7 @@
       "articles_deferred_by_budget": 0,
       "max_article_requests_per_run": 2,
       "sampling_strategy": "newest_plus_fresh_hourly_rotating_secondary",
-      "sampling_rotation_utc_hour": 498865,
+      "sampling_rotation_utc_hour": 498874,
       "article_links_selected": [],
       "index_attempts": [
         {
@@ -239,14 +186,14 @@
           "result": "no_recognizable_links",
           "html_anchors_seen": 0,
           "visible_text_characters": 73,
-          "html_bytes": 12796
+          "html_bytes": 12677
         },
         {
           "url": "https://aguasrionegrinas.com/",
           "result": "no_recognizable_links",
           "html_anchors_seen": 0,
           "visible_text_characters": 73,
-          "html_bytes": 12826
+          "html_bytes": 12827
         }
       ],
       "index_mode": "homepage_fallback",
@@ -266,7 +213,7 @@
       "province": "Catamarca",
       "country": "Argentina",
       "source_url": "https://www.adcsapem.com.ar/?page_id=240",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "CATAMARCA-STATUS-v5.33",
@@ -281,7 +228,7 @@
       "province": "Buenos Aires / CABA",
       "country": "Argentina",
       "source_url": "https://www.aysa.com.ar/usuarios/interrupcion_servicio",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "address_account_lookup_only",
       "notifications_enabled": false,
       "parser_revision": "AYSA-ACCOUNT-ONLY-v5.41",
@@ -298,7 +245,7 @@
       "province": "Buenos Aires / CABA",
       "country": "Argentina",
       "source_url": "https://www.aysa.com.ar/usuarios/Novedades",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "public_dated_articles_only_not_account_status",
       "notifications_enabled": false,
       "parser_revision": "AYSA-NEWS-v5.42",
@@ -326,7 +273,7 @@
       "province": "Chaco",
       "country": "Argentina",
       "source_url": "https://sameep.gob.ar/noticias/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_public_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "SAMEEP-ARTICLES-v5.41",
@@ -356,7 +303,7 @@
       "province": "Entre Ríos",
       "country": "Argentina",
       "source_url": "https://www.concordia.gob.ar/noticias?area=obras-sanitarias",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_municipal_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "EDOS-MUNICIPIO-v5.43",
@@ -385,7 +332,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.osmgp.gov.ar/osse/noticias/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_municipal_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "OSSE-RSS-HTML-v5.45",
@@ -418,7 +365,7 @@
       "province": "Misiones",
       "country": "Argentina",
       "source_url": "https://samsa.com.ar/noticias/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_company_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "SAMSA-INDEX-v5.47",
@@ -431,28 +378,28 @@
       "latest_published_date": "2026-11-16"
     },
     "agua_potable_jujuy_prensa": {
-      "status": "unverified",
+      "status": "stale",
       "company": "Agua Potable de Jujuy",
       "province": "Jujuy",
       "country": "Argentina",
       "source_url": "https://prensa.jujuy.gob.ar/agua-potable-a48",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_government_water_bulletins_only",
       "notifications_enabled": false,
       "parser_revision": "JUJUY-PARAGRAPHS-NO-RELATED-NEWS-v5.85",
       "notices": [],
-      "message": "Sin comunicado reciente con afectación explícita y localidad identificada. No implica suministro normal.",
+      "message": "Solo publicaciones antiguas; estado actual del suministro desconocido.",
       "freshness_policy_revision": "JUJUY-ANDROID-THREE-DAY-WINDOW-v5.90",
       "article_links_seen": 10,
       "articles_checked": 6,
       "source_attempts": [
         {
           "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-finalizo-la-obra-del-acueducto-y-da-respuesta-mas-15-anos-problemas-alto-comedero-n126111",
-          "result": "completed_article_title"
+          "result": "outside_publication_window"
         },
         {
           "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-jujuy-informo-que-se-prolongaran-las-reparaciones-debido-las-inclemencias-climaticas-n126097",
-          "result": "no_explicit_water_service_impact"
+          "result": "outside_publication_window"
         },
         {
           "url": "https://prensa.jujuy.gob.ar/agua-potable/agua-potable-informa-corte-emergencia-y-puesta-marcha-obra-definitiva-alto-comedero-y-los-alisos-n126093",
@@ -479,7 +426,7 @@
       "province": "Chubut",
       "country": "Argentina",
       "source_url": "https://scpl.coop/index.php/site/ver-seccion?id=2",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_public_scpl_bulletins_only_not_recurring_schedule",
       "notifications_enabled": false,
       "parser_revision": "SCPL-DATED-SCHEDULES-v5.81",
@@ -512,7 +459,7 @@
       "province": "Neuquen",
       "country": "Argentina",
       "source_url": "https://www.epas.gov.ar/comunidad/noticias/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_epas_public_news_only",
       "notifications_enabled": false,
       "parser_revision": "EPAS-INDEX-FALLBACK-v5.53",
@@ -528,14 +475,14 @@
           "result": "no_recognizable_links",
           "html_anchors_seen": 0,
           "visible_text_characters": 73,
-          "html_bytes": 12083
+          "html_bytes": 12111
         },
         {
           "url": "https://www.epas.gov.ar/category/noticias/",
           "result": "no_recognizable_links",
           "html_anchors_seen": 0,
           "visible_text_characters": 73,
-          "html_bytes": 12108
+          "html_bytes": 12110
         }
       ],
       "index_mode": "official_category_fallback",
@@ -547,7 +494,7 @@
       "province": "Tucumán",
       "country": "Argentina",
       "source_url": "https://aguasdeltucuman.com.ar/noticias",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_company_news_only_not_live_state",
       "notifications_enabled": false,
       "parser_revision": "SAT-ROUTE-DIAGNOSTIC-v5.52",
@@ -583,7 +530,7 @@
       "province": "Santiago del Estero",
       "country": "Argentina",
       "source_url": "https://aguasdesantiago.com.ar/categoria/4/novedades",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_company_news_only_not_live_state",
       "notifications_enabled": false,
       "parser_revision": "REGIONAL-NEWS-v5.51",
@@ -619,7 +566,7 @@
       "province": "San Luis",
       "country": "Argentina",
       "source_url": "https://sanluislaciudad.gob.ar/feed/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "municipal_official_dated_water_bulletins_not_live",
       "notifications_enabled": false,
       "parser_revision": "MUNICIPAL-RSS-DIAGNOSTIC-v5.58",
@@ -629,7 +576,7 @@
       "article_links_seen": 10,
       "relevant_titles_seen": 0,
       "articles_checked": 0,
-      "articles_skipped_old": 8,
+      "articles_skipped_old": 9,
       "articles_undated": 0,
       "source_attempts": [],
       "index_attempts": [
@@ -648,7 +595,7 @@
       "province": "La Pampa",
       "country": "Argentina",
       "source_url": "https://www.santarosa.gob.ar/rss.xml",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "municipal_official_dated_water_bulletins_not_live",
       "notifications_enabled": false,
       "parser_revision": "MUNICIPAL-RSS-DIAGNOSTIC-v5.58",
@@ -700,7 +647,7 @@
       "province": "Tierra del Fuego",
       "country": "Argentina",
       "source_url": "https://dposs.gob.ar/reparaciones/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_public_repair_records_not_live",
       "notifications_enabled": false,
       "parser_revision": "DPOSS-REPAIRS-v5.59",
@@ -726,7 +673,7 @@
       "province": "Corrientes",
       "country": "Argentina",
       "source_url": "https://aosc.gob.ar/noticias",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_public_news_not_live",
       "notifications_enabled": false,
       "parser_revision": "PUBLIC-OFFICIAL-NEWS-v5.63",
@@ -754,12 +701,12 @@
       "province": "Entre Rios",
       "country": "Argentina",
       "source_url": "https://costa.parana.gob.ar/noticias/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_public_news_not_live",
       "notifications_enabled": false,
       "parser_revision": "PUBLIC-OFFICIAL-NEWS-v5.63",
       "notices": [],
-      "message": "No se pudo verificar el portal oficial: URLError",
+      "message": "No se verificaron avisos recientes con localidad e impacto concreto. Estado desconocido.",
       "article_links_seen": 0,
       "articles_checked": 0,
       "source_attempts": [],
@@ -767,16 +714,31 @@
       "index_attempts": [
         {
           "url": "https://costa.parana.gob.ar/noticias/",
-          "result": "fetch_or_parse_error",
-          "error_type": "URLError"
+          "result": "no_recent_water_headlines",
+          "html_anchors_seen": 0,
+          "visible_text_characters": 73,
+          "valid_article_links_seen": 0,
+          "relevant_titles_seen": 0,
+          "older_headlines_skipped": 0
         },
         {
           "url": "https://costa.parana.gob.ar/category/locales/",
-          "result": "fetch_or_parse_error",
-          "error_type": "URLError"
+          "result": "no_recent_water_headlines",
+          "html_anchors_seen": 0,
+          "visible_text_characters": 73,
+          "valid_article_links_seen": 0,
+          "relevant_titles_seen": 0,
+          "older_headlines_skipped": 0
         }
       ],
-      "index_status": "fetch_or_parse_error"
+      "html_anchors_seen": 0,
+      "valid_article_links_seen": 0,
+      "relevant_titles_seen": 0,
+      "older_headlines_skipped": 0,
+      "future_headlines_skipped": 0,
+      "index_dated_headlines_seen": 0,
+      "index_mode": "official_category_fallback",
+      "index_status": "no_recent_water_headlines"
     },
     "aguas_corrientes_prestador": {
       "status": "unverified",
@@ -784,7 +746,7 @@
       "province": "Corrientes",
       "country": "Argentina",
       "source_url": "https://www.aguasdecorrientes.com/noticias",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "dated_official_company_news_not_live",
       "notifications_enabled": false,
       "parser_revision": "ADC-HEADING-PUBLISHED-DATE-v5.67",
@@ -822,7 +784,7 @@
       "province": "San Juan",
       "country": "Argentina",
       "source_url": "https://www.ossesanjuan.com.ar/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_public_company_news_not_live",
       "notifications_enabled": false,
       "parser_revision": "OSSE-SANJUAN-PUBLIC-NEWS-v5.68",
@@ -852,28 +814,23 @@
       "province": "Santa Cruz",
       "country": "Argentina",
       "source_url": "https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_provincial_spse_bulletins_not_live",
       "notifications_enabled": false,
       "parser_revision": "SPSE-PROVINCIAL-PRESS-v5.69",
       "notices": [],
-      "message": "Índice oficial leído sin titulares recientes de afectación de agua; no implica servicio normal.",
-      "article_links_seen": 6,
+      "message": "No se pudo verificar el índice provincial de SPSE: URLError",
+      "article_links_seen": 0,
       "articles_checked": 0,
       "source_attempts": [],
       "index_attempts": [
         {
           "url": "https://noticias.santacruz.gob.ar/organismos/entes-publicos/servicios-publicos",
-          "result": "official_index_read",
-          "valid_article_links_seen": 6
+          "result": "fetch_or_parse_error",
+          "error_type": "URLError"
         }
       ],
-      "articles_deferred_by_budget": 0,
-      "html_anchors_seen": 69,
-      "valid_article_links_seen": 6,
-      "dated_headlines_seen": 6,
-      "headlines_skipped_outside_window": 4,
-      "impact_title_candidates_seen": 0
+      "articles_deferred_by_budget": 0
     },
     "la_rioja_ministerio_agua": {
       "status": "unverified",
@@ -881,7 +838,7 @@
       "province": "La Rioja",
       "country": "Argentina",
       "source_url": "https://aguayenergia.larioja.gob.ar/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_ministry_public_news_not_live",
       "notifications_enabled": false,
       "parser_revision": "LA-RIOJA-OFFICIAL-PUBLIC-NEWS-v5.71",
@@ -909,7 +866,7 @@
       "province": "Chaco",
       "country": "Argentina",
       "source_url": "https://chaco.gob.ar/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_public_news_only_not_live",
       "notifications_enabled": false,
       "parser_revision": "THREE-REGIONAL-PUBLIC-NEWS-CHACO-INDEX-v5.73",
@@ -938,7 +895,7 @@
       "province": "Entre Ríos",
       "country": "Argentina",
       "source_url": "https://gualeguaychu.gov.ar/",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_public_news_only_not_live",
       "notifications_enabled": false,
       "parser_revision": "THREE-REGIONAL-PUBLIC-NEWS-CHACO-INDEX-v5.73",
@@ -967,7 +924,7 @@
       "province": "La Pampa",
       "country": "Argentina",
       "source_url": "https://www.corpico.com.ar/novedades",
-      "checked_at": "2026-11-29T01:18:27Z",
+      "checked_at": "2026-11-29T10:26:15Z",
       "coverage_kind": "official_dated_public_news_only_not_live",
       "notifications_enabled": false,
       "parser_revision": "THREE-REGIONAL-PUBLIC-NEWS-CHACO-INDEX-v5.73",
@@ -993,59 +950,6 @@
   },
   "notices": [
     {
-      "id": "agua-71c31a1adfaf785cee",
-      "category": "agua",
-      "country": "Argentina",
-      "province": "Buenos Aires",
-      "company": "ABSA",
-      "kind": "water_service_bulletin",
-      "status": "publication_only_not_live",
-      "locality_hint": "General Belgrano",
-      "zone_detail": "Esta mañana, como consecuencia de un corte en el suministro de energía eléctrica sobre perforaciones, se registra baja presión en toda la localidad de General Belgrano hasta aproximadamente las 13:30. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-      "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5133",
-      "notification_allowed": false,
-      "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-      "published_on": "2026-11-26",
-      "scheduled_start": null,
-      "scheduled_end": null,
-      "reported_low_pressure_end_estimate": "2026-11-26T13:30-03:00",
-      "reported_estimate_does_not_confirm_water_recovery": true
-    },
-    {
-      "id": "agua-9bd2e9c5170f53674f",
-      "category": "agua",
-      "country": "Argentina",
-      "province": "Buenos Aires",
-      "company": "ABSA",
-      "kind": "water_service_bulletin",
-      "status": "publication_only_not_live",
-      "locality_hint": "Campana",
-      "zone_detail": "Durante la jornada de hoy una cuadrilla trabaja sobre una perforación de agua en la intersección de las calles J. Fernández y Viola, lo que puede ocasionar baja presión en la red de distribución de agua en los barrios Albizola y San Jacinto, en Campana. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se restablezca el normal suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-      "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5134",
-      "notification_allowed": false,
-      "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-      "published_on": "2026-11-26",
-      "scheduled_start": null,
-      "scheduled_end": null
-    },
-    {
-      "id": "agua-9ea4a88af1402c20ea",
-      "category": "agua",
-      "country": "Argentina",
-      "province": "Buenos Aires",
-      "company": "ABSA",
-      "kind": "water_service_bulletin",
-      "status": "publication_only_not_live",
-      "locality_hint": "Bahía Blanca",
-      "zone_detail": "Terceros ajenos a la empresa, generaron la rotura de una cañería de agua en la intersección de Fortaleza Protectora y Tres Sargentos, afectando el suministro de la zona alta del barrio Palihue. Por esta razón, se solicita a las personas usuarias del sector que cuiden las reservas domiciliarias y utilicen el recurso únicamente para aquellos usos que sean impostergables, hasta tanto se normalice el suministro. Se recuerda que, ante dificultades en el servicio, la empresa cuenta con la línea telefónica de Asistencia Técnica 0800-999-2272.",
-      "source_url": "https://www.aguasbonaerenses.com.ar/noticias/5135",
-      "notification_allowed": false,
-      "message": "Comunicado oficial; no acredita el estado del suministro en tiempo real.",
-      "published_on": "2026-11-26",
-      "scheduled_start": null,
-      "scheduled_end": null
-    },
-    {
       "id": "agua-eb45412749c58d8664",
       "category": "agua",
       "country": "Argentina",
@@ -1067,13 +971,13 @@
     "configured_sources": 30,
     "status_counts": {
       "ok": 2,
-      "stale": 5,
-      "unverified": 23
+      "stale": 6,
+      "unverified": 22
     },
     "sources_with_accepted_bulletins": [
       "absa_buenos_aires"
     ],
-    "accepted_public_bulletins": 4,
+    "accepted_public_bulletins": 1,
     "readable_sources_without_accepted_bulletins": [
       "aguas_del_norte_salta",
       "aguas_cordobesas",
@@ -1090,7 +994,6 @@
       "san_luis_serba_municipal",
       "dposs_tierra_del_fuego_reparaciones",
       "aguas_corrientes_prestador",
-      "spse_santa_cruz_prensa",
       "la_rioja_ministerio_agua",
       "sameep_chaco_prensa_gobierno",
       "gualeguaychu_obras_sanitarias",
@@ -1101,7 +1004,7 @@
       "aosc_corrientes_regulador"
     ],
     "all_index_requests_failed_url_error": [
-      "parana_radio_municipal_agua"
+      "spse_santa_cruz_prensa"
     ],
     "account_only_sources_without_public_status": [
       "aysa_amba"
@@ -1112,6 +1015,7 @@
       "aguas_rionegrinas_arsa",
       "epas_neuquen_noticias",
       "sat_tucuman_noticias",
+      "parana_radio_municipal_agua",
       "osse_san_juan_prensa"
     ],
     "rate_limited_sources": [],
@@ -1124,7 +1028,8 @@
       "santa_rosa_municipal_lp",
       "aosc_corrientes_regulador",
       "parana_radio_municipal_agua",
-      "osse_san_juan_prensa"
+      "osse_san_juan_prensa",
+      "spse_santa_cruz_prensa"
     ],
     "interpretation": "Public official bulletins only. Reachability, status OK, or absence of notices does not confirm live water service or comprehensive geographic coverage."
   }
