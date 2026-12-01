@@ -1,4 +1,4 @@
-"""Conservative public water-service bulletin collectors for Argentina (v5.90).
+"""Conservative public water-service bulletin collectors for Argentina (v5.91).
 
 No report is a live outage confirmation. No credentials, service identifiers or
 unofficial APIs are used. Completely independent of provincial_electricity.
@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
@@ -123,7 +123,24 @@ def fetch_html(url):
         raise ValueError('Solo HTTPS')
     req = Request(url, headers={'User-Agent':'HoyMeAfecta/5.37 (public notice reader)',
                                 'Accept':'text/html,application/xhtml+xml,application/rss+xml,application/xml;q=0.9'})
-    with urlopen(req, timeout=13) as response:
+    # New public press endpoints have narrowly scoped redirects, not an
+    # authentication or browser-challenge bypass.
+    press_key = next((key for key, cfg in _PRESS_FALLBACKS.items()
+                      if urlsplit(url).hostname in cfg['hosts']), None)
+    if press_key:
+        if not _press_allowed_url(press_key,url,allow_index=True):
+            raise ValueError('Ruta de prensa no autorizada')
+        class PressRedirect(HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                if not _press_same_resource(press_key,url,newurl):
+                    raise HTTPError(req.full_url,code,'Redireccion de prensa no autorizada',headers,fp)
+                return super().redirect_request(req,fp,code,msg,headers,newurl)
+        opened=build_opener(PressRedirect()).open(req,timeout=13)
+    else:
+        opened=urlopen(req,timeout=13)
+    with opened as response:
+        if press_key and not _press_same_resource(press_key,url,response.geturl()):
+            raise ValueError('Redireccion de prensa no autorizada')
         if urlsplit(response.geturl()).scheme != 'https':
             raise ValueError('Redireccion fuera de HTTPS')
         raw = response.read(MAX_PAGE_BYTES + 1)
@@ -5730,7 +5747,236 @@ def _safe_source_result(key, result, checked_at):
     return result
 
 
-def collect_one(key,checked_at,fetcher=None):
+
+# v5.91: two publicly accessible official press indexes, supplementary only.
+# The original provider remains the primary source. No private lookup, JS
+# execution, or attempts to defeat HTTP access restrictions.
+_PRESS_FALLBACKS={
+    'aguas_rionegrinas_arsa': {
+        'index':'https://rionegro.gov.ar/busqueda/articulo?t=219',
+        'hosts':('rionegro.gov.ar','www.rionegro.gov.ar'),
+        'path':r'/articulo/\d+/[a-zA-Z0-9_-]+/?',
+        'provider':r'\b(?:aguas rionegrinas|arsa)\b',
+        'days':2,
+        'places':('San Carlos de Bariloche','Bariloche','El Bolsón','General Roca',
+                  'Cipolletti','Viedma','Allen','Villa Regina','Cinco Saltos',
+                  'Catriel','Choele Choel','Río Colorado','San Antonio Oeste',
+                  'Las Grutas','Playas Doradas','Sierra Grande','Fernández Oro',
+                  'General Conesa','Ingeniero Jacobacci','Comallo','Luis Beltrán',
+                  'Lamarque','Chichinales','Belisle','Los Menucos','Valcheta'),
+    },
+    'sat_tucuman_noticias': {
+        'index':'https://www.comunicaciontucuman.gob.ar/tags/131/sociedad-aguas-del-tucuman',
+        'hosts':('comunicaciontucuman.gob.ar','www.comunicaciontucuman.gob.ar'),
+        'path':r'/noticia/[a-zA-Z0-9_-]+/\d+/[a-zA-Z0-9_-]+/?',
+        'provider':r'\b(?:sociedad aguas del tucuman|sat)\b',
+        'days':3,
+        'places':_REGIONAL_LOCATIONS['sat_tucuman_noticias'],
+    },
+}
+_PRESS_HEADLINE=re.compile(r'\b(?:cortes?|interrupcion(?:es)?|suspension(?:es)?|'
+    r'sin agua|falta de agua|baja presion|bajar la presion|disminucion (?:de la )?presion|'
+    r'afectar(?:a|an)? el (?:servicio|suministro)|afectacion del (?:servicio|suministro))\b')
+_PRESS_WATER=re.compile(r'\b(?:agua potable|servicio de agua|suministro de agua|'
+    r'red de agua|falta de agua|corte de agua|sin agua)\b')
+_PRESS_REJECT=re.compile(r'\b(?:cancelad[oa]s?|suspendid[oa]s? los trabajos|'
+    r'no (?:habra|hay|se preve[n]?|se registran|se registraran|se produciran|se esperan) (?:cortes?|interrupciones?|falta de agua|baja presion|disminucion)|'
+    r'no (?:se )?afectar[aa]n?|sin afectar|sin interrumpir|sin (?:problemas|inconvenientes|afectacion)|'
+    r'cortes? de (?:calle|transito|energia|luz)|falta de pago|'
+    r'horario restringido|uso restringido|restriccion de uso|ante eventuales|en caso de|prevencion de|evitar cortes)\b')
+_PRESS_IMPACT=re.compile(r'\b(?:cortes? (?:programad[oa]s? )?(?:de agua|del (?:suministro|servicio) de agua)|'
+    r'interrupcion(?:es)? (?:del |de )?(?:servicio|suministro) de agua|'
+    r'interrupcion(?:es)? de agua|sin agua|falta de agua|baja presion|bajar la presion|'
+    r'disminucion (?:de|en) (?:la )?presion|'
+    r'afectar(?:a|an)? el (?:servicio|suministro) de agua|'
+    r'interrumpir(?:a|an)? (?:el )?(?:servicio|suministro) de agua|'
+    r'(?:servicio|suministro) de agua(?: potable)? (?:se vera |esta |estara )?(?:afectado|interrumpido))\b')
+
+
+def _press_allowed_url(key,url,allow_index=False):
+    cfg=_PRESS_FALLBACKS[key]
+    try:
+        u=urlsplit(url)
+        if (u.scheme!='https' or u.hostname not in cfg['hosts'] or u.username
+                or u.password or u.port is not None or u.fragment):return False
+        if allow_index:
+            i=urlsplit(cfg['index'])
+            if u.path.rstrip('/')==i.path.rstrip('/') and u.query==i.query:return True
+        return not u.query and bool(re.fullmatch(cfg['path'],u.path))
+    except (TypeError,ValueError):return False
+
+
+def _press_same_resource(key,original,target):
+    if not _press_allowed_url(key,original,allow_index=True) or not _press_allowed_url(key,target,allow_index=True):
+        return False
+    a,b=urlsplit(original),urlsplit(target)
+    return a.path.rstrip('/')==b.path.rstrip('/') and a.query==b.query
+
+
+def _press_candidate(label):
+    f=folded(label)
+    return (len(label)>=20 and bool(_PRESS_HEADLINE.search(f)) and
+            bool(re.search(r'\bagua\b|\bpresion\b|\bacueducto\b',f)) and
+            not (_REGIONAL_FINISHED.search(f) or _REGIONAL_NEGATIVE.search(f) or _PRESS_REJECT.search(f)))
+
+
+def _press_index(key,html):
+    cfg=_PRESS_FALLBACKS[key]
+    dom,visible=page(html)
+    links={}
+    for href,label in dom.anchors:
+        try:url=urljoin(cfg['index'],href)
+        except (TypeError,ValueError):continue
+        if not _press_allowed_url(key,url):continue
+        links.setdefault(url,'')
+        if _press_candidate(label):links[url]=label
+    return len(links),[(u,t) for u,t in links.items() if t]
+
+
+class _PressArticlePage(VisiblePage):
+    """Keep the matched heading and subsequent paragraphs in document order."""
+    def __init__(self):
+        super().__init__();self.press_headings=[];self.press_paragraphs=[]
+    def handle_endtag(self,tag):
+        if not self.ignored:
+            if tag in ('h1','h2','h3') and self._heading is not None:
+                self.press_headings.append((clean(' '.join(self._heading),250),len(self.bits)))
+            if tag=='p' and self._p is not None:
+                self.press_paragraphs.append((clean(' '.join(self._p),1600),len(self.bits)))
+        super().handle_endtag(tag)
+
+
+def _press_places(key,text):
+    f=folded(text)
+    found=[p for p in _PRESS_FALLBACKS[key]['places']
+           if re.search(r'(?<![a-z])'+re.escape(folded(p))+r'(?![a-z])',f)]
+    # The full name San Carlos de Bariloche contains the shorter alias.
+    if 'San Carlos de Bariloche' in found and 'Bariloche' in found:found.remove('Bariloche')
+    return found
+
+
+def _press_article(key,html,url,label,now):
+    if not _press_allowed_url(key,url) or not _press_candidate(label):
+        return None,None,'invalid_article_candidate'
+    if not isinstance(html,str) or not html.strip() or len(html.encode('utf-8'))>MAX_PAGE_BYTES:
+        return None,None,'invalid_html'
+    parser=_PressArticlePage();parser.feed(html)
+    matches=[i for i,(title,pos) in enumerate(parser.press_headings)
+             if folded(title)==folded(label)]
+    if len(matches)!=1:return None,None,'article_title_missing_or_mismatch'
+    i=matches[0];title,start=parser.press_headings[i]
+    end=parser.press_headings[i+1][1] if i+1<len(parser.press_headings) else len(parser.bits)+1
+    section=clean(' '.join(parser.bits[start:end]),MAX_PAGE_BYTES)
+    # Explicit visible publication marker, never an unrelated date in the
+    # navigation, body schedule, URL, or latest-news sidebar.
+    if key=='aguas_rionegrinas_arsa':
+        raw=re.findall(r'\bfecha\s*:\s*(\d{1,2}\s+de\s+[a-z]+\s+de\s+20\d{2})\b',folded(section[:950]))
+        days=[_parse_official_day(x) for x in raw]
+    else:
+        m=re.match(r'^\s*(\d{1,2}\s+[a-z]{3}\.?\s+20\d{2})\s+\d{1,2}:\d{2}\b',folded(section))
+        days=[_regional_index_date(m.group(1))] if m else []
+    if not days or None in days or len(set(days))!=1:
+        return None,None,'publication_date_not_verified'
+    published=days[0]
+    if published>now.date() or published<now.date()-timedelta(days=_PRESS_FALLBACKS[key]['days']):
+        return None,published,'outside_publication_window'
+    paragraphs=[p for p,pos in parser.press_paragraphs if start<pos<end and len(p)>30][:24]
+    text=' '.join(paragraphs)
+    if not re.search(_PRESS_FALLBACKS[key]['provider'],folded(title+' '+text)):
+        return None,published,'provider_not_identified'
+    # Be conservative: require the SAME sentence to explicitly state the
+    # water effect and affected locality. Reject mixed/ambiguous locations,
+    # negations, restoration and unrelated electricity/road/sewer cuts.
+    relevant=[];locations=set()
+    for p in paragraphs:
+        for sentence in re.split(r'(?<=[.!?])\s+',p):
+            f=folded(sentence)
+            if (_REGIONAL_NEGATIVE.search(f) or _REGIONAL_FINISHED.search(f) or _PRESS_REJECT.search(f)
+                    or re.search(r'\bno\b|\b(?:finalizo|concluyo|normalidad|normalizacion|restablecimiento)\b',f)):
+                continue
+            if not (_PRESS_WATER.search(f) and _PRESS_IMPACT.search(f)):
+                continue
+            found=_press_places(key,sentence)
+            if len(found)>1:return None,published,'ambiguous_locality'
+            if len(found)==1:
+                relevant.append(sentence);locations.update(found)
+    if len(locations)!=1 or not relevant:return None,published,'no_unambiguous_local_water_impact'
+    locality=next(iter(locations))
+    title_places=_press_places(key,title)
+    if title_places and title_places!=[locality]:return None,published,'headline_locality_conflict'
+    # Do not report any restoration or active state; use only the exact
+    # impact sentences to avoid attaching unrelated locations or dates.
+    company,province,_=SOURCES[key]
+    note=mk_notice(company,province,locality,url,'water_service_bulletin',
+        'publication_only_not_live',' '.join(relevant),published_on=published.isoformat(),
+        scheduled_start=None,scheduled_end=None,
+        area_precision='zonas_segun_comunicado_no_toda_la_localidad',
+        coverage_kind='official_provincial_press_not_live',
+        publication_channel='official_provincial_press')
+    return note,published,'parsed'
+
+
+def _with_public_press_fallback(key,result,now,fetch):
+    if (key not in _PRESS_FALLBACKS or result.get('status')!='unverified'
+            or result.get('notices') or result.get('article_links_seen',0)
+            or result.get('rate_limited') or getattr(fetch,'rate_limited',False) is True):
+        return result
+    attempts=result.get('index_attempts',[])+result.get('source_attempts',[])
+    if any(a.get('http_status')==429 or a.get('error_type')=='SourceFetchBudgetExceeded' for a in attempts):
+        return result
+    cfg=_PRESS_FALLBACKS[key]
+    diag={'revision':'OFFICIAL-PUBLIC-PRESS-v5.91','url':cfg['index'],
+          'result':'unverified','article_links_seen':0,'articles_checked':0,
+          'accepted_bulletins':0,'article_attempts':[]}
+    result['public_press_fallback']=diag
+    try:
+        n,candidates=_press_index(key,fetch(cfg['index']))
+        diag.update(article_links_seen=n,impact_candidates=len(candidates),
+                    result='official_index_read' if n else 'no_recognizable_links',
+                    articles_deferred_by_budget=max(0,len(candidates)-2))
+    except Exception as exc:
+        diag.update(result='fetch_or_parse_error',error_type=type(exc).__name__)
+        if isinstance(exc,HTTPError):
+            diag['http_status']=exc.code
+            if exc.code==429:result['rate_limited']=True
+        return result
+    dates=[]
+    for url,title in candidates[:2]:
+        try:
+            diag['articles_checked']+=1
+            note,day,why=_press_article(key,fetch(url),url,title,now)
+            diag['article_attempts'].append({'url':url,'result':why})
+            if day:dates.append(day)
+            if note:result['notices'].append(note)
+        except Exception as exc:
+            failure={'url':url,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+            if isinstance(exc,HTTPError):failure['http_status']=exc.code
+            diag['article_attempts'].append(failure)
+            if isinstance(exc,HTTPError) and exc.code==429:result['rate_limited']=True
+            if isinstance(exc,HTTPError) and exc.code in (403,429):break
+            if isinstance(exc,SourceFetchBudgetExceeded):break
+    if dates:diag['latest_published_date']=max(dates).isoformat()
+    diag['accepted_bulletins']=len(result['notices'])
+    if result['notices']:
+        result['status']='ok'
+        result['message']+=' Respaldo de prensa provincial: comunicado oficial fechado, no estado actual.'
+    elif n:
+        result['message']+=' Respaldo de prensa provincial consultado sin aviso reciente validado; suministro desconocido.'
+    return result
+
+
+def collect_one(key,checked_at,fetcher=None,*,public_press_fallback=None):
+    result=_collect_primary(key,checked_at,fetcher)
+    # Preserve deterministic existing mock/test contracts unless explicitly
+    # opted in. Normal production and the ordinary direct network collector
+    # both use the same bounded fallback.
+    enable=(fetcher is None or getattr(fetcher,'_production_network_fetch',False) is True) if public_press_fallback is None else public_press_fallback
+    if enable:
+        result=_with_public_press_fallback(key,result,checked_instant(checked_at),fetcher or fetch_html)
+    return result
+
+
+def _collect_primary(key,checked_at,fetcher=None):
     if key not in SOURCES:
         raise KeyError(key)
     now=checked_instant(checked_at)
@@ -5788,6 +6034,7 @@ def source_health_summary(results):
     account_only=[]
     unresolved=[]
     possible_shell=[]
+    press_readable=[]
     rate_limited_sources=[]
     budget_exhausted=[]
     contract_rejections={}
@@ -5815,8 +6062,10 @@ def source_health_summary(results):
         private_lookup=(r.get('access_mode')=='account_required' or
             r.get('coverage_kind')=='address_account_lookup_only')
         if private_lookup:account_only.append(key)
+        backup=r.get('public_press_fallback') or {}
+        backup_attempts=[backup]+backup.get('article_attempts',[])
         if ('SourceFetchBudgetExceeded' in str(r.get('message','')) or
-            any(a.get('error_type') == 'SourceFetchBudgetExceeded' for a in attempts)):
+            any(a.get('error_type') == 'SourceFetchBudgetExceeded' for a in attempts+backup_attempts)):
             budget_exhausted.append(key)
         shell=(status=='unverified' and not news and (
             r.get('access_mode')=='client_rendered_shell_suspected' or
@@ -5837,8 +6086,10 @@ def source_health_summary(results):
             (isinstance(r.get('articles_checked'),int) and r['articles_checked']>0) or
             any(readable_attempt(a) for a in index_attempts) or
             any(a.get('result')=='page_read' for a in attempts)))
-        if readable and not news:readable_no_notices.append(key)
-        if status=='unverified' and not readable and not private_lookup and not news:
+        backup_readable=(backup.get('result')=='official_index_read' and backup.get('article_links_seen',0)>0)
+        if backup_readable:press_readable.append(key)
+        if (readable or backup_readable) and not news:readable_no_notices.append(key)
+        if status=='unverified' and not readable and not backup_readable and not private_lookup and not news:
             unresolved.append(key)
     accepted=sum(len(r.get('notices') or []) for r in results.values())
     return {
@@ -5852,6 +6103,7 @@ def source_health_summary(results):
         'account_only_sources_without_public_status':account_only,
         'source_query_budget_exhausted':budget_exhausted,
         'possible_client_rendered_or_interstitial_sources':possible_shell,
+        'official_public_press_fallback_readable':press_readable,
         'rate_limited_sources':rate_limited_sources,
         'source_notice_contract_rejections':contract_rejections,
         'unverified_without_readable_index':unresolved,

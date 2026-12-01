@@ -10,7 +10,7 @@ from pathlib import Path
 
 from water_notices import SOURCES
 
-REVISION='WATER-SUMMARY-v5.90'
+REVISION='WATER-SUMMARY-v5.91'
 
 
 def summary_lines(report):
@@ -34,6 +34,7 @@ def summary_lines(report):
         'source_query_budget_exhausted':'limite_consultas',
         'readable_sources_without_accepted_bulletins':'pagina_leida_sin_avisos_aceptados',
         'unverified_without_readable_index':'sin_indice_verificado',
+        'official_public_press_fallback_readable':'respaldo_prensa_legible',
     }
     counts={'ok':0,'stale':0,'unverified':0}
     rows=[]
@@ -50,6 +51,11 @@ def summary_lines(report):
                             ('notices_rejected_by_contract','rechazos_contrato')):
             if field in src:row[alias]=src[field]
         marks=[label for field,label in flags.items() if key in (health.get(field) or [])]
+        if src.get('account_lookup_required_for_address'):
+            row['consulta_domicilio_por_cuenta']=True
+        backup=src.get('public_press_fallback')
+        if isinstance(backup,dict):
+            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type') if k in backup}
         if marks:row['diagnostico']=marks
         if src['notices']:
             row['localidades']=[{'lugar':n.get('locality_hint'), 'publicado':n.get('published_on'),
@@ -65,10 +71,10 @@ def summary_lines(report):
     header={'revision':REVISION,'generado':report.get('generated_at'),
             'fuentes':len(rows),'estados':counts,'avisos':len(notices),
             'notificaciones_agua':False,'solo_comunicados_no_estado_en_vivo':True}
-    return ['HMA AGUA v5.90 - INICIO RESUMEN',
+    return ['HMA AGUA v5.91 - INICIO RESUMEN',
             json.dumps(header,ensure_ascii=False,separators=(',',':')),
             *[json.dumps(row,ensure_ascii=False,separators=(',',':')) for row in rows],
-            'HMA AGUA v5.90 - FIN RESUMEN']
+            'HMA AGUA v5.91 - FIN RESUMEN']
 
 
 def main(argv=None):
