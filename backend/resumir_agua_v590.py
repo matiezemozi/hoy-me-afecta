@@ -59,7 +59,8 @@ def summary_lines(report):
         if marks:row['diagnostico']=marks
         if src['notices']:
             row['localidades']=[{'lugar':n.get('locality_hint'), 'publicado':n.get('published_on'),
-                                'programado':n.get('scheduled_date'), 'estado':n.get('status')}
+                                'programado':n.get('scheduled_date'), 'estado':n.get('status'),
+                                **({'calendario_inconsistente':True} if n.get('reported_calendar_conflict') is True else {})}
                                for n in src['notices']]
         if any(n.get('notification_allowed') is not False for n in src['notices']):
             raise ValueError('Aviso de fuente con notificaciones habilitadas: '+key)

@@ -1385,6 +1385,33 @@ def _arsa_same_day_recovery_forecasts(paragraphs, published):
     }
 
 
+def _arsa_impact_day_conflict(paragraphs, scheduled):
+    """A valid work date cannot validate a contradictory impact date.
+
+    E.g. work is announced for Wednesday 2 December, but the paragraph
+    describing water pressure calls the same day Thursday 2. Preserve
+    the dated bulletin, without assigning a schedule or guessing which
+    part of the official notice is wrong. Scope the check to explicit
+    positive water impacts, not office hours or unrelated works.
+    """
+    pattern = re.compile(
+        r'\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+'
+        r'(\d{1,2})(?:\s+de\s+([a-z]+))?\b')
+    for paragraph in paragraphs:
+        for sentence in re.split(r'(?<=[.!?;])\s+', folded(paragraph)):
+            if re.search(r'\boficina\b|atencion al publico|horario de atencion', sentence):
+                continue
+            if not _arsa_explicit_service_impact(sentence):
+                continue
+            for m in pattern.finditer(sentence):
+                weekday, day, month = m.groups()
+                if (int(day) == scheduled.day
+                        and (not month or MONTH.get(month) == scheduled.month)
+                        and WEEKDAY[weekday] != scheduled.weekday()):
+                    return True
+    return False
+
+
 def _arsa_article(html,url,now,index_published=None):
     dom,visible=page(html)
     title=_arsa_article_title(dom,html,url)
@@ -1448,6 +1475,14 @@ def _arsa_article(html,url,now,index_published=None):
     # Started-work metadata is parsed above, strictly on publication day.
     # Past-tense completed/same-day works are publication-only, not plans.
     if scheduled and future_verb and not re.search(r'inicio trabajos|iniciaron los trabajos|tareas comenzaron',title_fold):
+        if _arsa_impact_day_conflict(paragraphs, scheduled):
+            return [mk_notice('Aguas Rionegrinas','Río Negro',locality,url,
+                    'water_service_bulletin','publication_only_not_live',content,
+                    published_on=published.isoformat(),scheduled_start=None,scheduled_end=None,
+                    reported_calendar_conflict=True,
+                    time_precision='conflicting_calendar_not_scheduled',
+                    message='Comunicado oficial con fecha de afectación contradictoria; '
+                            'no permite confirmar cronograma ni estado actual.')],published
         times=_arsa_times_from_dated_paragraphs(paragraphs,published,scheduled)
         return [mk_notice('Aguas Rionegrinas','Río Negro',locality,url,
                   'planned_water_service_impact','scheduled_not_confirmed',content,
