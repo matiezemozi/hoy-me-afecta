@@ -1,4 +1,4 @@
-"""Conservative public water-service bulletin collectors for Argentina (v5.91).
+"""Conservative public water-service bulletin collectors for Argentina (v5.92).
 
 No report is a live outage confirmation. No credentials, service identifiers or
 unofficial APIs are used. Completely independent of provincial_electricity.
@@ -17,6 +17,8 @@ from time import sleep, monotonic
 from concurrent.futures import ThreadPoolExecutor
 import calendar
 import re
+
+WATER_COLLECTOR_REVISION = "WATER-COLLECTOR-v5.92"
 
 ART = timezone(timedelta(hours=-3))
 HORIZON_DAYS = 14
@@ -780,8 +782,17 @@ def _collect_aysam(checked_at,now,fetch):
 
 def _collect_salta(checked_at,now,fetch):
     result=_result('aguas_del_norte_salta',checked_at)
+    result.update(parser_revision='SALTA-PRIMARY-DIAGNOSTICS-v5.92',index_attempts=[])
+    url=result['source_url']
     try:
-        _,text=page(fetch(result['source_url']))
+        html=fetch(url)
+        dom,text=page(html)
+        minimal=(not dom.anchors and len(text)<=150)
+        shell=(minimal and bool(re.search(r'<script\b',html,re.I)))
+        result['index_attempts'].append({'url':url,
+            'result':'no_recognizable_links' if minimal else 'index_read',
+            'html_anchors_seen':len(dom.anchors),'visible_text_characters':len(text)})
+        if shell:result['access_mode']='client_rendered_shell_suspected'
         if ('cortes programados' in folded(text) and
                 'los trabajos en desarrollo no afectan el servicio' in folded(text)):
             result.update(status='ok',records_checked=0,coverage_horizon='works_in_progress_only',
@@ -790,6 +801,11 @@ def _collect_salta(checked_at,now,fetch):
         else:
             result['message']='Sin declaración inequívoca o cronograma completo en la página.'
     except Exception as exc:
+        failure={'url':url,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+        if isinstance(exc,HTTPError):
+            failure['http_status']=exc.code
+            if exc.code==429:result['rate_limited']=True
+        result['index_attempts'].append(failure)
         result['message']='Error consultando sitio: '+type(exc).__name__
     return result
 
@@ -1954,19 +1970,24 @@ def _sameep_article(html,url,now):
 
 def _collect_sameep(checked_at,now,fetch):
     result=_result('sameep_chaco',checked_at)
-    result['parser_revision']='SAMEEP-ARTICLES-v5.41'
+    result['parser_revision']='SAMEEP-ACCESS-DIAGNOSTICS-v5.92'
     result['coverage_kind']='dated_official_public_bulletins_only'
     result['article_links_seen']=0
     result['articles_checked']=0
     result['source_attempts']=[]
+    result['index_attempts']=[]
     last=None
     try:
-        dom,_=page(fetch(result['source_url']))
+        dom,visible=page(fetch(result['source_url']))
         urls=[]
         for href,label in dom.anchors:
-            link=urljoin(result['source_url'],href)
-            parsed=urlsplit(link)
-            if parsed.hostname not in ('sameep.gob.ar','www.sameep.gob.ar'):
+            try:
+                link=urljoin(result['source_url'],href)
+                parsed=urlsplit(link)
+                if (parsed.scheme!='https' or parsed.hostname not in ('sameep.gob.ar','www.sameep.gob.ar')
+                        or parsed.username or parsed.password or parsed.port is not None or parsed.query or parsed.fragment):
+                    continue
+            except (TypeError,ValueError):
                 continue
             if not re.fullmatch(r'/noticias/detalle/\d+/?',parsed.path):
                 continue
@@ -1974,6 +1995,9 @@ def _collect_sameep(checked_at,now,fetch):
                 continue
             urls.append(link)
         result['article_links_seen']=len(urls)
+        result['index_attempts'].append({'url':result['source_url'],
+            'result':'article_links_found' if urls else 'no_recognizable_links',
+            'html_anchors_seen':len(dom.anchors),'visible_text_characters':len(visible)})
         for link in urls[:6]:
             try:
                 notice,published=_sameep_article(fetch(link),link,now)
@@ -1985,7 +2009,13 @@ def _collect_sameep(checked_at,now,fetch):
                 else:
                     result['source_attempts'].append({'url':link,'result':'no_recent_service_notice'})
             except Exception as exc:
-                result['source_attempts'].append({'url':link,'result':'fetch_or_parse_error','error_type':type(exc).__name__})
+                failure={'url':link,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+                if isinstance(exc,HTTPError):failure['http_status']=exc.code
+                result['source_attempts'].append(failure)
+                if isinstance(exc,HTTPError) and exc.code in (403,429):
+                    if exc.code==429:result['rate_limited']=True
+                    break
+                if isinstance(exc,SourceFetchBudgetExceeded):break
         if last is not None:
             result['latest_published_date']=last.isoformat()
         if result['notices']:
@@ -1997,6 +2027,11 @@ def _collect_sameep(checked_at,now,fetch):
         else:
             result['message']='No se recuperaron comunicados recientes con localidad y afectacion verificables; no significa servicio normal.'
     except Exception as exc:
+        failure={'url':result['source_url'],'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+        if isinstance(exc,HTTPError):
+            failure['http_status']=exc.code
+            if exc.code==429:result['rate_limited']=True
+        result['index_attempts'].append(failure)
         result['message']='No se pudo consultar SAMEEP: '+type(exc).__name__
     return result
 
@@ -5345,6 +5380,10 @@ def _water3_collect(key,checked_at,now,fetch):
             err={'url':index_url,'result':'fetch_or_parse_error','error_type':type(e).__name__}
             if isinstance(e,HTTPError):err['http_status']=e.code
             result['index_attempts'].append(err)
+            if isinstance(e,HTTPError) and e.code==429:
+                result['rate_limited']=True
+                break
+            if isinstance(e,SourceFetchBudgetExceeded):break
     if not any(a['result']=='official_index_read' for a in result['index_attempts']):
         result['message']='No se pudo leer índice oficial; suministro desconocido.'
         return result
@@ -5356,8 +5395,13 @@ def _water3_collect(key,checked_at,now,fetch):
             if pub and (newest is None or pub>newest):newest=pub
             if notice:result['notices'].append(notice)
         except Exception as e:
-            result['source_attempts'].append({'url':article_url,'result':'fetch_or_parse_error',
-                                              'error_type':type(e).__name__})
+            failure={'url':article_url,'result':'fetch_or_parse_error','error_type':type(e).__name__}
+            if isinstance(e,HTTPError):failure['http_status']=e.code
+            result['source_attempts'].append(failure)
+            if isinstance(e,HTTPError) and e.code in (403,429):
+                if e.code==429:result['rate_limited']=True
+                break
+            if isinstance(e,SourceFetchBudgetExceeded):break
     if newest:result['latest_published_date']=newest.isoformat()
     if result['notices']:
         result['status']='ok'
@@ -5783,7 +5827,7 @@ def _safe_source_result(key, result, checked_at):
 
 
 
-# v5.91: two publicly accessible official press indexes, supplementary only.
+# v5.92: bounded official public backup indexes, supplementary only.
 # The original provider remains the primary source. No private lookup, JS
 # execution, or attempts to defeat HTTP access restrictions.
 _PRESS_FALLBACKS={
@@ -5807,6 +5851,30 @@ _PRESS_FALLBACKS={
         'provider':r'\b(?:sociedad aguas del tucuman|sat)\b',
         'days':3,
         'places':_REGIONAL_LOCATIONS['sat_tucuman_noticias'],
+    },
+    'aguas_del_norte_salta': {
+        'index':'https://www.salta.gob.ar/prensa/noticias/tema-aguas-del-norte-104/pagina-1',
+        'hosts':('www.salta.gob.ar','salta.gob.ar'),
+        'path':r'/prensa/noticias/[a-zA-Z0-9_-]+-\d+/?',
+        'provider':r'\baguas del norte\b',
+        'days':2,
+        'places':('Salta Capital','San Ramón de la Nueva Orán','Orán','Tartagal',
+                  'General Güemes','Embarcación','Salvador Mazza','Pichanal',
+                  'Aguas Blancas','La Silleta','Campo Quijano','Cerrillos','Rosario de Lerma',
+                  'Rosario de la Frontera','Metán','El Carril','La Merced','Vaqueros',
+                  'La Caldera','San Lorenzo','General Mosconi','Aguaray','Las Lajitas',
+                  'Joaquín V. González','Cafayate','Colonia Santa Rosa','Hipólito Yrigoyen',
+                  'El Bordo','Campo Santo','Chicoana','Apolinario Saravia'),
+    },
+    'santa_rosa_municipal_lp': {
+        'index':'https://aguasdelcolorado.com.ar/category/noticias/',
+        'hosts':('aguasdelcolorado.com.ar','www.aguasdelcolorado.com.ar'),
+        'path':r'/[a-z0-9]+(?:-[a-z0-9]+){2,}/?',
+        'provider':r'\baguas del colorado\b',
+        'days':2,
+        'places':('Santa Rosa','Toay'),
+        'channel':'official_upstream_provider',
+        'company':'Aguas del Colorado SAPEM',
     },
 }
 _PRESS_HEADLINE=re.compile(r'\b(?:cortes?|interrupcion(?:es)?|suspension(?:es)?|'
@@ -5837,6 +5905,8 @@ def _press_allowed_url(key,url,allow_index=False):
         if allow_index:
             i=urlsplit(cfg['index'])
             if u.path.rstrip('/')==i.path.rstrip('/') and u.query==i.query:return True
+        if key=='aguas_del_norte_salta' and u.path.startswith('/prensa/noticias/tema-'):
+            return False
         return not u.query and bool(re.fullmatch(cfg['path'],u.path))
     except (TypeError,ValueError):return False
 
@@ -5855,6 +5925,26 @@ def _press_candidate(label):
             not (_REGIONAL_FINISHED.search(f) or _REGIONAL_NEGATIVE.search(f) or _PRESS_REJECT.search(f)))
 
 
+_UPSTREAM_IMPACT=re.compile(r'\b(?:reduc(?:en|e|ira|iran|cion)|disminu(?:ye|yen|ira|iran|cion)|merm(?:a|ara|aran))'
+    r'\s+(?:temporalmente\s+)?(?:en\s+)?(?:el|la|del|de la)?\s*'
+    r'(?:suministro|provision|abastecimiento) de agua(?: potable)?\b')
+
+
+_NEW_PRESS_MISLEADING=re.compile(r'\b(?:desmiente|desmintio|desmentida|fals[oa]s?|fake news|rumores?|morosidad|deudas?|morosos?|facturas? impagas?)\b')
+
+
+def _press_candidate_for(key,label):
+    f=folded(label)
+    if key in ('aguas_del_norte_salta','santa_rosa_municipal_lp') and _NEW_PRESS_MISLEADING.search(f):
+        return False
+    if key!='santa_rosa_municipal_lp':return _press_candidate(label)
+    # The upstream company supplies many towns: never infer Santa Rosa from its address.
+    return (bool(re.search(r'\bsanta rosa\b',f)) and
+            (_press_candidate(label) or (len(label)>=20 and bool(_UPSTREAM_IMPACT.search(f))
+              and not (_REGIONAL_FINISHED.search(f) or _REGIONAL_NEGATIVE.search(f)
+                       or _PRESS_REJECT.search(f)))))
+
+
 def _press_index(key,html):
     cfg=_PRESS_FALLBACKS[key]
     dom,visible=page(html)
@@ -5864,14 +5954,18 @@ def _press_index(key,html):
         except (TypeError,ValueError):continue
         if not _press_allowed_url(key,url):continue
         links.setdefault(url,'')
-        if _press_candidate(label):links[url]=label
+        if _press_candidate_for(key,label):links[url]=label
     return len(links),[(u,t) for u,t in links.items() if t]
 
 
 class _PressArticlePage(VisiblePage):
     """Keep the matched heading and subsequent paragraphs in document order."""
     def __init__(self):
-        super().__init__();self.press_headings=[];self.press_paragraphs=[]
+        super().__init__();self.press_headings=[];self.press_paragraphs=[];self.press_paragraph_starts=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=='p' and not self.ignored:
+            self.press_paragraph_starts.append(len(self.bits))
+        super().handle_starttag(tag,attrs)
     def handle_endtag(self,tag):
         if not self.ignored:
             if tag in ('h1','h2','h3') and self._heading is not None:
@@ -5887,11 +5981,12 @@ def _press_places(key,text):
            if re.search(r'(?<![a-z])'+re.escape(folded(p))+r'(?![a-z])',f)]
     # The full name San Carlos de Bariloche contains the shorter alias.
     if 'San Carlos de Bariloche' in found and 'Bariloche' in found:found.remove('Bariloche')
+    if 'San Ramón de la Nueva Orán' in found and 'Orán' in found:found.remove('Orán')
     return found
 
 
 def _press_article(key,html,url,label,now):
-    if not _press_allowed_url(key,url) or not _press_candidate(label):
+    if not _press_allowed_url(key,url) or not _press_candidate_for(key,label):
         return None,None,'invalid_article_candidate'
     if not isinstance(html,str) or not html.strip() or len(html.encode('utf-8'))>MAX_PAGE_BYTES:
         return None,None,'invalid_html'
@@ -5907,6 +6002,19 @@ def _press_article(key,html,url,label,now):
     if key=='aguas_rionegrinas_arsa':
         raw=re.findall(r'\bfecha\s*:\s*(\d{1,2}\s+de\s+[a-z]+\s+de\s+20\d{2})\b',folded(section[:950]))
         days=[_parse_official_day(x) for x in raw]
+    elif key=='aguas_del_norte_salta':
+        # Actual provincial byline: topic Aguas del Norte followed by dd/mm/yyyy HH:MM.
+        # Only metadata before the first article paragraph may supply this date.
+        first_p=min((pos for pos in parser.press_paragraph_starts if start<=pos<end),default=end)
+        header=clean(' '.join(parser.bits[start:first_p]),600)
+        raw=re.findall(r'\baguas del norte\s+(\d{2}/\d{2}/20\d{2})\s+\d{1,2}:\d{2}\b',folded(header))
+        days=[_regional_index_date(x) for x in raw]
+    elif key=='santa_rosa_municipal_lp':
+        # WordPress visible date immediately after the heading: "enero 31, 2026".
+        first_p=min((pos for pos in parser.press_paragraph_starts if start<=pos<end),default=end)
+        header=clean(' '.join(parser.bits[start:first_p]),600)
+        m=re.match(r'^\s*([a-z]+)\s+(\d{1,2}),\s*(20\d{2})\b',folded(header))
+        days=[_parse_official_day(f'{m.group(2)} {m.group(1)} {m.group(3)}')] if m else []
     else:
         m=re.match(r'^\s*(\d{1,2}\s+[a-z]{3}\.?\s+20\d{2})\s+\d{1,2}:\d{2}\b',folded(section))
         days=[_regional_index_date(m.group(1))] if m else []
@@ -5926,28 +6034,46 @@ def _press_article(key,html,url,label,now):
     for p in paragraphs:
         for sentence in re.split(r'(?<=[.!?])\s+',p):
             f=folded(sentence)
+            if key in ('aguas_del_norte_salta','santa_rosa_municipal_lp') and _NEW_PRESS_MISLEADING.search(f):
+                continue
             if (_REGIONAL_NEGATIVE.search(f) or _REGIONAL_FINISHED.search(f) or _PRESS_REJECT.search(f)
                     or re.search(r'\bno\b|\b(?:finalizo|concluyo|normalidad|normalizacion|restablecimiento)\b',f)):
                 continue
-            if not (_PRESS_WATER.search(f) and _PRESS_IMPACT.search(f)):
+            if not (_PRESS_WATER.search(f) and (_PRESS_IMPACT.search(f) or
+                    (key=='santa_rosa_municipal_lp' and _UPSTREAM_IMPACT.search(f)))):
                 continue
             found=_press_places(key,sentence)
+            if key=='santa_rosa_municipal_lp':
+                # Require direct grammatical link to Santa Rosa; a failure near
+                # the city or a Toay-only cut must not become a local notice.
+                if not re.search(r'(?:'+_UPSTREAM_IMPACT.pattern+r'|'+_PRESS_IMPACT.pattern+r')'
+                                 r'(?:\s+de agua(?: potable)?)?\s+(?:a|en|para|de)\s+'
+                                 r'(?:(?:la ciudad|sectores|barrios) de\s+)?santa rosa\b',f):
+                    continue
+                found=['Santa Rosa']
             if len(found)>1:return None,published,'ambiguous_locality'
             if len(found)==1:
                 relevant.append(sentence);locations.update(found)
     if len(locations)!=1 or not relevant:return None,published,'no_unambiguous_local_water_impact'
     locality=next(iter(locations))
     title_places=_press_places(key,title)
-    if title_places and title_places!=[locality]:return None,published,'headline_locality_conflict'
+    if key=='santa_rosa_municipal_lp':
+        if locality!='Santa Rosa' or 'Santa Rosa' not in title_places:
+            return None,published,'headline_locality_conflict'
+    elif title_places and title_places!=[locality]:return None,published,'headline_locality_conflict'
     # Do not report any restoration or active state; use only the exact
     # impact sentences to avoid attaching unrelated locations or dates.
     company,province,_=SOURCES[key]
-    note=mk_notice(company,province,locality,url,'water_service_bulletin',
+    cfg=_PRESS_FALLBACKS[key]
+    upstream=cfg.get('channel')=='official_upstream_provider'
+    note=mk_notice(cfg.get('company',company),province,locality,url,'water_service_bulletin',
         'publication_only_not_live',' '.join(relevant),published_on=published.isoformat(),
         scheduled_start=None,scheduled_end=None,
         area_precision='zonas_segun_comunicado_no_toda_la_localidad',
-        coverage_kind='official_provincial_press_not_live',
-        publication_channel='official_provincial_press')
+        coverage_kind='official_upstream_public_bulletins_not_live' if upstream else 'official_provincial_press_not_live',
+        publication_channel=cfg.get('channel','official_provincial_press'))
+    if upstream:
+        note['message']='Comunicado del proveedor mayorista; no acredita un corte domiciliario ni el estado del suministro en tiempo real.'
     return note,published,'parsed'
 
 
@@ -5960,9 +6086,10 @@ def _with_public_press_fallback(key,result,now,fetch):
     if any(a.get('http_status')==429 or a.get('error_type')=='SourceFetchBudgetExceeded' for a in attempts):
         return result
     cfg=_PRESS_FALLBACKS[key]
-    diag={'revision':'OFFICIAL-PUBLIC-PRESS-v5.91','url':cfg['index'],
+    diag={'revision':'OFFICIAL-PUBLIC-PRESS-v5.92','url':cfg['index'],
           'result':'unverified','article_links_seen':0,'articles_checked':0,
-          'accepted_bulletins':0,'article_attempts':[]}
+          'accepted_bulletins':0,'article_attempts':[],
+          'channel':cfg.get('channel','official_provincial_press')}
     result['public_press_fallback']=diag
     try:
         n,candidates=_press_index(key,fetch(cfg['index']))
@@ -5994,9 +6121,9 @@ def _with_public_press_fallback(key,result,now,fetch):
     diag['accepted_bulletins']=len(result['notices'])
     if result['notices']:
         result['status']='ok'
-        result['message']+=' Respaldo de prensa provincial: comunicado oficial fechado, no estado actual.'
+        result['message']+=' Respaldo oficial: comunicado fechado, no estado actual.'
     elif n:
-        result['message']+=' Respaldo de prensa provincial consultado sin aviso reciente validado; suministro desconocido.'
+        result['message']+=' Respaldo oficial consultado sin aviso reciente validado; suministro desconocido.'
     return result
 
 
@@ -6086,6 +6213,8 @@ def source_health_summary(results):
                 if isinstance(entry,dict):attempts.append(entry)
         index_attempts=[entry for name in ('index_attempts','fallback_index_attempts')
             for entry in (r.get(name,[]) or []) if isinstance(entry,dict)]
+        if not index_attempts and key=='aysam_mendoza':
+            index_attempts=[a for a in attempts if a.get('url') in (SOURCES[key][2],'https://www.aysam.com.ar/cortes/index.html')]
         failed_403=(bool(index_attempts) and all(
             a.get('result')=='fetch_or_parse_error' and a.get('http_status')==403
             for a in index_attempts))
@@ -6183,6 +6312,7 @@ def collect_water(checked_at,fetcher=None):
         notices.extend(out[key]['notices'])
     notices.sort(key=lambda x:(x.get('scheduled_date') or x.get('published_on') or '',x['id']))
     return {'schema_version':1,'generated_at':checked_at,
+            'collector_revision':WATER_COLLECTOR_REVISION,
             'status':'pilot_read_only_in_android',
             'category':'agua','country':'Argentina',
             'coverage_kind':'public_official_notices_not_live_state',

@@ -10,7 +10,8 @@ from pathlib import Path
 
 from water_notices import SOURCES
 
-REVISION='WATER-SUMMARY-v5.91'
+REVISION='WATER-SUMMARY-v5.92'
+VERSION='v5.92'
 
 
 def summary_lines(report):
@@ -48,18 +49,27 @@ def summary_lines(report):
         for field,alias in (('article_links_seen','enlaces'),('articles_checked','articulos'),
                             ('records_checked','registros'),('latest_published_date','ultima_publicacion'),
                             ('latest_scheduled_date','ultima_fecha_programada'),
-                            ('notices_rejected_by_contract','rechazos_contrato')):
+                            ('notices_rejected_by_contract','rechazos_contrato'),
+                            ('parser_revision','revision_fuente')):
             if field in src:row[alias]=src[field]
         marks=[label for field,label in flags.items() if key in (health.get(field) or [])]
+        # Compact structured access errors, without response bodies or query strings.
+        errors=sorted({str(a.get('error_type')) for name in ('index_attempts','fallback_index_attempts','source_attempts')
+                       for a in (src.get(name) or []) if isinstance(a,dict) and a.get('error_type')})
+        http=sorted({a['http_status'] for name in ('index_attempts','fallback_index_attempts','source_attempts')
+                     for a in (src.get(name) or []) if isinstance(a,dict) and type(a.get('http_status')) is int})
+        if errors:row['errores_fuente']=errors
+        if http:row['http_fuente']=http
         if src.get('account_lookup_required_for_address'):
             row['consulta_domicilio_por_cuenta']=True
         backup=src.get('public_press_fallback')
         if isinstance(backup,dict):
-            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type') if k in backup}
+            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type','latest_published_date','channel') if k in backup}
         if marks:row['diagnostico']=marks
         if src['notices']:
             row['localidades']=[{'lugar':n.get('locality_hint'), 'publicado':n.get('published_on'),
                                 'programado':n.get('scheduled_date'), 'estado':n.get('status'),
+                                **({'canal':n['publication_channel']} if n.get('publication_channel') else {}),
                                 **({'calendario_inconsistente':True} if n.get('reported_calendar_conflict') is True else {})}
                                for n in src['notices']]
         if any(n.get('notification_allowed') is not False for n in src['notices']):
@@ -69,13 +79,13 @@ def summary_lines(report):
         raise ValueError('Aviso agregado con notificaciones habilitadas')
     if sum(row['avisos'] for row in rows)!=len(notices):
         raise ValueError('Cantidad de avisos agregados inconsistente')
-    header={'revision':REVISION,'generado':report.get('generated_at'),
+    header={'revision':REVISION,'revision_recolector':report.get('collector_revision','no_identificada'),'generado':report.get('generated_at'),
             'fuentes':len(rows),'estados':counts,'avisos':len(notices),
             'notificaciones_agua':False,'solo_comunicados_no_estado_en_vivo':True}
-    return ['HMA AGUA v5.91 - INICIO RESUMEN',
+    return [f'HMA AGUA {VERSION} - INICIO RESUMEN',
             json.dumps(header,ensure_ascii=False,separators=(',',':')),
             *[json.dumps(row,ensure_ascii=False,separators=(',',':')) for row in rows],
-            'HMA AGUA v5.91 - FIN RESUMEN']
+            f'HMA AGUA {VERSION} - FIN RESUMEN']
 
 
 def main(argv=None):
