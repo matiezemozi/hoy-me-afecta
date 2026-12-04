@@ -48,5 +48,5 @@ jobs:
             git commit -m "data: actualizar avisos de agua [skip ci]"
             git push origin HEAD:main
           fi
-      - name: Mostrar resumen corto de las 30 fuentes v5.91
+      - name: Mostrar resumen corto de las 30 fuentes v5.92
         run: python backend/resumir_agua_v590.py --feed docs/water_feed.json
