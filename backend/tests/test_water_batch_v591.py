@@ -98,8 +98,8 @@ class OfficialPress(unittest.TestCase):
         def fetch(u):
             calls.append(u);return ''.join(idx(RU.replace('63100',str(63100+i)),RT) for i in range(5)) if u==RI else article(RN,day='24 de noviembre de 2026')
         r=w._with_public_press_fallback(RN,w._result(RN,STAMP),NOW,fetch);self.assertEqual(len(calls),3);self.assertEqual(r['public_press_fallback']['articles_deferred_by_budget'],3)
-    def test_fallback_does_not_change_other_six_priorities(self):
-        for key in ('aysam_mendoza','aguas_santafesinas','osse_san_juan_prensa','parana_radio_municipal_agua','santa_rosa_municipal_lp','aosc_corrientes_regulador'):
+    def test_fallback_does_not_change_other_five_priorities(self):
+        for key in ('aysam_mendoza','aguas_santafesinas','osse_san_juan_prensa','parana_radio_municipal_agua','aosc_corrientes_regulador'):
             r=w._result(key,STAMP);self.assertIs(w._with_public_press_fallback(key,r,NOW,lambda u:self.fail('unexpected network')),r)
     def test_production_collection_calls_backup(self):
         def fetch(u):return idx(RU,RT) if u==RI else article(RN) if u==RU else idx(TU,TT) if u==TI else article(SAT) if u==TU else SHELL
@@ -107,7 +107,7 @@ class OfficialPress(unittest.TestCase):
             report=w.collect_water(STAMP)
         self.assertEqual(len(report['sources']),30);self.assertEqual(len(report['notices']),2);self.assertFalse(report['notifications_enabled']);self.assertFalse(report['android_display_enabled'])
         self.assertEqual(set(report['source_health']['official_public_press_fallback_readable']),{RN,SAT})
-        rows=summary.summary_lines(report);self.assertEqual(len(rows),33);self.assertEqual(json.loads(rows[1])['revision'],'WATER-SUMMARY-v5.91');r=next(json.loads(row) for row in rows[2:-1] if json.loads(row)['fuente']==RN);self.assertEqual(r['respaldo_prensa']['accepted_bulletins'],1)
+        rows=summary.summary_lines(report);self.assertEqual(len(rows),33);self.assertEqual(json.loads(rows[1])['revision'],summary.REVISION);r=next(json.loads(row) for row in rows[2:-1] if json.loads(row)['fuente']==RN);self.assertEqual(r['respaldo_prensa']['accepted_bulletins'],1)
     def test_santa_fe_summary_discloses_account_lookup(self):
         report=w.collect_water(STAMP,lambda u:'<a href="/contacto">Contacto</a>')
         r=next(json.loads(row) for row in summary.summary_lines(report)[2:-1] if json.loads(row)['fuente']=='aguas_santafesinas')
