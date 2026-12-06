@@ -165,7 +165,7 @@ class Diagnostics592(unittest.TestCase):
             merged=json.loads(path.read_text(encoding='utf-8'));water=json.loads(out.read_text(encoding='utf-8'))
             checks=verify_water_merge.verify(before,merged,water);self.assertEqual(checks['water_sources'],30);self.assertEqual(checks['water_notices'],2)
             self.assertEqual(checks['electric_alerts_unchanged'],len(before['alerts']))
-        lines=summary.summary_lines(report);self.assertEqual(len(lines),33);self.assertIn('v5.92',lines[0]);header=json.loads(lines[1]);self.assertEqual(header['revision_recolector'],'WATER-COLLECTOR-v5.92');self.assertEqual(header['revision'],'WATER-SUMMARY-v5.92')
+        lines=summary.summary_lines(report);self.assertEqual(len(lines),33);self.assertIn(summary.VERSION,lines[0]);header=json.loads(lines[1]);self.assertEqual(header['revision_recolector'],w.WATER_COLLECTOR_REVISION);self.assertEqual(header['revision'],summary.REVISION)
         rows={j['fuente']:j for j in map(json.loads,lines[2:-1])};self.assertEqual(rows[SALTA]['errores_fuente'],['URLError']);self.assertEqual(rows[ROSA]['http_fuente'],[403]);self.assertEqual(rows[ROSA]['localidades'][0]['canal'],'official_upstream_provider');self.assertEqual(rows[SALTA]['respaldo_prensa']['accepted_bulletins'],1)
 
 if __name__=='__main__':unittest.main()
