@@ -1,4 +1,4 @@
-"""Conservative public water-service bulletin collectors for Argentina (v5.93).
+"""Conservative public water-service bulletin collectors for Argentina (v5.94).
 
 No report is a live outage confirmation. No credentials, service identifiers or
 unofficial APIs are used. Completely independent of provincial_electricity.
@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 import calendar
 import re
 
-WATER_COLLECTOR_REVISION = "WATER-COLLECTOR-v5.93"
+WATER_COLLECTOR_REVISION = "WATER-COLLECTOR-v5.94"
 
 ART = timezone(timedelta(hours=-3))
 HORIZON_DAYS = 14
@@ -6152,15 +6152,21 @@ def _press_article(key,html,url,label,now):
 
 
 def _with_public_press_fallback(key,result,now,fetch):
-    if (key not in _PRESS_FALLBACKS or result.get('status')!='unverified'
-            or result.get('notices') or result.get('article_links_seen',0)
+    # An outdated ARSA index need not imply that the independent provincial
+    # newsroom is outdated too. Only broaden this one known public channel.
+    stale_arsa=(key=='aguas_rionegrinas_arsa' and result.get('status')=='stale')
+    missing_primary=(result.get('status')=='unverified' and not result.get('article_links_seen',0))
+    if (key not in _PRESS_FALLBACKS or not (missing_primary or stale_arsa)
+            or result.get('notices') or result.get('public_press_fallback')
             or result.get('rate_limited') or getattr(fetch,'rate_limited',False) is True):
         return result
     attempts=result.get('index_attempts',[])+result.get('source_attempts',[])
     if any(a.get('http_status')==429 or a.get('error_type')=='SourceFetchBudgetExceeded' for a in attempts):
         return result
     cfg=_PRESS_FALLBACKS[key]
-    diag={'revision':'OFFICIAL-PUBLIC-PRESS-v5.92','url':cfg['index'],
+    diag={'revision':'OFFICIAL-PUBLIC-PRESS-v5.94','url':cfg['index'],
+          'trigger':'primary_stale' if stale_arsa else 'primary_without_verified_index',
+          'primary_status':result['status'],
           'result':'unverified','article_links_seen':0,'articles_checked':0,
           'accepted_bulletins':0,'article_attempts':[],
           'channel':cfg.get('channel','official_provincial_press')}
@@ -6195,6 +6201,13 @@ def _with_public_press_fallback(key,result,now,fetch):
     diag['accepted_bulletins']=len(result['notices'])
     if result['notices']:
         result['status']='ok'
+        if stale_arsa:
+            if result.get('latest_published_date'):
+                diag['primary_latest_published_date']=result['latest_published_date']
+            accepted_dates=[n['published_on'] for n in result['notices'] if n.get('published_on')]
+            if accepted_dates:
+                result['latest_published_date']=max(accepted_dates+[result.get('latest_published_date') or ''])
+            result['message']='El indice principal contiene publicaciones antiguas.'
         result['message']+=' Respaldo oficial: comunicado fechado, no estado actual.'
     elif n:
         result['message']+=' Respaldo oficial consultado sin aviso reciente validado; suministro desconocido.'

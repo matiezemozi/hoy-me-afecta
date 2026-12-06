@@ -11,8 +11,8 @@ from collections import Counter
 
 from water_notices import SOURCES
 
-REVISION='WATER-SUMMARY-v5.93'
-VERSION='v5.93'
+REVISION='WATER-SUMMARY-v5.94'
+VERSION='v5.94'
 
 
 def summary_lines(report):
@@ -70,7 +70,7 @@ def summary_lines(report):
             row['consulta_domicilio_por_cuenta']=True
         backup=src.get('public_press_fallback')
         if isinstance(backup,dict):
-            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type','latest_published_date','channel','impact_candidates','articles_deferred_by_budget') if k in backup}
+            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type','latest_published_date','channel','impact_candidates','articles_deferred_by_budget','trigger','primary_status','primary_latest_published_date') if k in backup}
             reasons=Counter(a['result'] for a in backup.get('article_attempts',[]) if isinstance(a,dict) and isinstance(a.get('result'),str) and a['result']!='parsed')
             if reasons:row['respaldo_prensa']['motivos_no_aceptados']=dict(sorted(reasons.items()))
         if marks:row['diagnostico']=marks
