@@ -7,11 +7,12 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from collections import Counter
 
 from water_notices import SOURCES
 
-REVISION='WATER-SUMMARY-v5.92'
-VERSION='v5.92'
+REVISION='WATER-SUMMARY-v5.93'
+VERSION='v5.93'
 
 
 def summary_lines(report):
@@ -52,6 +53,11 @@ def summary_lines(report):
                             ('notices_rejected_by_contract','rechazos_contrato'),
                             ('parser_revision','revision_fuente')):
             if field in src:row[alias]=src[field]
+        row['acceso_primario']=(health.get('primary_technical_access') or {}).get(key,'no_identificado')
+        if src.get('municipal_fallback_used'):row['respaldo_municipal']=True
+        if src.get('date_metadata_revision'):row['revision_fechas']=src['date_metadata_revision']
+        reasons=Counter(a['result'] for a in src.get('source_attempts',[]) if isinstance(a,dict) and isinstance(a.get('result'),str) and a['result']!='parsed')
+        if reasons:row['motivos_no_aceptados']=dict(sorted(reasons.items()))
         marks=[label for field,label in flags.items() if key in (health.get(field) or [])]
         # Compact structured access errors, without response bodies or query strings.
         errors=sorted({str(a.get('error_type')) for name in ('index_attempts','fallback_index_attempts','source_attempts')
@@ -64,7 +70,9 @@ def summary_lines(report):
             row['consulta_domicilio_por_cuenta']=True
         backup=src.get('public_press_fallback')
         if isinstance(backup,dict):
-            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type','latest_published_date','channel') if k in backup}
+            row['respaldo_prensa']={k:backup[k] for k in ('result','article_links_seen','articles_checked','accepted_bulletins','http_status','error_type','latest_published_date','channel','impact_candidates','articles_deferred_by_budget') if k in backup}
+            reasons=Counter(a['result'] for a in backup.get('article_attempts',[]) if isinstance(a,dict) and isinstance(a.get('result'),str) and a['result']!='parsed')
+            if reasons:row['respaldo_prensa']['motivos_no_aceptados']=dict(sorted(reasons.items()))
         if marks:row['diagnostico']=marks
         if src['notices']:
             row['localidades']=[{'lugar':n.get('locality_hint'), 'publicado':n.get('published_on'),
@@ -81,7 +89,8 @@ def summary_lines(report):
         raise ValueError('Cantidad de avisos agregados inconsistente')
     header={'revision':REVISION,'revision_recolector':report.get('collector_revision','no_identificada'),'generado':report.get('generated_at'),
             'fuentes':len(rows),'estados':counts,'avisos':len(notices),
-            'notificaciones_agua':False,'solo_comunicados_no_estado_en_vivo':True}
+            'notificaciones_agua':False,'solo_comunicados_no_estado_en_vivo':True,
+            'accesos_primarios':dict(sorted(Counter(row['acceso_primario'] for row in rows).items()))}
     return [f'HMA AGUA {VERSION} - INICIO RESUMEN',
             json.dumps(header,ensure_ascii=False,separators=(',',':')),
             *[json.dumps(row,ensure_ascii=False,separators=(',',':')) for row in rows],

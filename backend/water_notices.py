@@ -1,4 +1,4 @@
-"""Conservative public water-service bulletin collectors for Argentina (v5.92).
+"""Conservative public water-service bulletin collectors for Argentina (v5.93).
 
 No report is a live outage confirmation. No credentials, service identifiers or
 unofficial APIs are used. Completely independent of provincial_electricity.
@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 import calendar
 import re
 
-WATER_COLLECTOR_REVISION = "WATER-COLLECTOR-v5.92"
+WATER_COLLECTOR_REVISION = "WATER-COLLECTOR-v5.93"
 
 ART = timezone(timedelta(hours=-3))
 HORIZON_DAYS = 14
@@ -129,7 +129,17 @@ def fetch_html(url):
     # authentication or browser-challenge bypass.
     press_key = next((key for key, cfg in _PRESS_FALLBACKS.items()
                       if urlsplit(url).hostname in cfg['hosts']), None)
-    if press_key:
+    edos_route = urlsplit(url).hostname in _EDOS_HOSTS
+    if edos_route:
+        if not _edos_allowed_url(url, allow_index=True):
+            raise ValueError('Ruta EDOS no autorizada')
+        class EdosRedirect(HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                if not _edos_same_resource(url,newurl):
+                    raise HTTPError(req.full_url,code,'Redireccion EDOS no autorizada',headers,fp)
+                return super().redirect_request(req,fp,code,msg,headers,newurl)
+        opened=build_opener(EdosRedirect()).open(req,timeout=13)
+    elif press_key:
         if not _press_allowed_url(press_key,url,allow_index=True):
             raise ValueError('Ruta de prensa no autorizada')
         class PressRedirect(HTTPRedirectHandler):
@@ -141,6 +151,8 @@ def fetch_html(url):
     else:
         opened=urlopen(req,timeout=13)
     with opened as response:
+        if edos_route and not _edos_same_resource(url,response.geturl()):
+            raise ValueError('Redireccion EDOS no autorizada')
         if press_key and not _press_same_resource(press_key,url,response.geturl()):
             raise ValueError('Redireccion de prensa no autorizada')
         if urlsplit(response.geturl()).scheme != 'https':
@@ -812,8 +824,13 @@ def _collect_salta(checked_at,now,fetch):
 
 def _collect_diagnostic(key,checked_at,now,fetch):
     result=_result(key,checked_at)
+    result['index_attempts']=[]
     try:
-        dom,text=page(fetch(result['source_url']))
+        html=fetch(result['source_url'])
+        dom,text=page(html)
+        minimal=not dom.anchors and len(text)<=150
+        result['index_attempts'].append({'url':result['source_url'],'result':'no_recognizable_links' if minimal else 'index_read','html_anchors_seen':len(dom.anchors),'visible_text_characters':len(text)})
+        if minimal and re.search(r'<script\b',html,re.I):result['access_mode']='client_rendered_shell_suspected'
         # No false positives from a generic archive, navigation, or account lookup.
         dates=[]
         for match in re.finditer(r'\b(\d{2})[-/](\d{2})[-/](20\d{2})\b',text):
@@ -821,13 +838,18 @@ def _collect_diagnostic(key,checked_at,now,fetch):
                 dates.append(date(int(match.group(3)),int(match.group(2)),int(match.group(1))))
             except ValueError:
                 continue
-        result.update(date_markers_checked=len(dates), page_read=True,
+        result.update(date_markers_checked=len(dates), page_read=not minimal,
                       html_anchors_seen=len(dom.anchors),html_visible_characters=len(text))
         result['message']='Portal accesible, sin aviso futuro completo con localidad y horario verificables. Las fechas aisladas no prueban la antigüedad de los comunicados.'
         # Some sites require a supply ID; never try to guess or enumerate them.
         if key in ('aguas_cordobesas','aguas_santafesinas'):
             result['account_lookup_required_for_address']=True
     except Exception as exc:
+        failure={'url':result['source_url'],'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+        if isinstance(exc,HTTPError):
+            failure['http_status']=exc.code
+            if exc.code==429:result['rate_limited']=True
+        result['index_attempts'].append(failure)
         result['message']='No se pudo verificar fuente: '+type(exc).__name__
     return result
 
@@ -2041,8 +2063,29 @@ def _collect_sameep(checked_at,now,fetch):
 # water interruption stories. Only the municipal site is accepted. Headlines
 # about completed works are never treated as new interruptions.
 _EDOS_HOST='www.concordia.gob.ar'
+_EDOS_HOSTS=(_EDOS_HOST,'concordia.gob.ar','web.concordia.gob.ar')
+_EDOS_NEW_INDEX='https://web.concordia.gob.ar/es/obras-sanitarias'
+
+
+def _edos_allowed_url(url,allow_index=False):
+    try:
+        u=urlsplit(url)
+        if u.scheme!='https' or u.hostname not in _EDOS_HOSTS or u.username or u.password or u.port is not None or u.fragment:return False
+        path=re.sub(r'^/es(?=/)', '', u.path).rstrip('/')
+        if allow_index and path=='/noticias' and u.query=='area=obras-sanitarias':return True
+        if allow_index and path=='/obras-sanitarias' and not u.query:return True
+        return not u.query and bool(re.fullmatch(r'/noticias/[a-zA-Z0-9_%-]+',path))
+    except (TypeError,ValueError):return False
+
+
+def _edos_same_resource(a,b):
+    if not _edos_allowed_url(a,True) or not _edos_allowed_url(b,True):return False
+    def identity(url):
+        u=urlsplit(url);return re.sub(r'^/es(?=/)','',u.path).rstrip('/'),u.query
+    return identity(a)==identity(b)
+
 _EDOS_IMPACT = re.compile(
-    r'(?:corte\s+(?:programado\s+)?(?:de\s+)?agua|'
+    r'(?:cortes?\s+(?:programados?\s+)?(?:de\s+)?agua|'
     r'interrupci[oó]n\s+(?:temporal\s+)?del\s+(?:servicio|suministro)|'
     r'se\s+interrumpir[aá]\s+el\s+(?:servicio|suministro)|'
     r'parada\s+programada\s+de\s+la\s+planta\s+potabilizadora|'
@@ -2066,91 +2109,119 @@ def _edos_date(text):
         return None
 
 
-def _edos_article(html,url,now):
-    dom,visible=page(html)
-    # Dates shown under other/related articles cannot date the main story.
-    intro=visible.split('Noticias relacionadas')[0].split('Te puede interesar')[0]
-    published=_edos_date(intro[:1200])
-    if not published or published>now.date():
+class _EdosPage(VisiblePage):
+    def __init__(self):
+        super().__init__();self.h1=[];self.paras=[];self.boundaries=[];self.start_h1=None;self.start_p=None
+    def handle_starttag(self,tag,attrs):
+        if not self.ignored:
+            if tag=='h1':self.start_h1=len(self.bits)
+            if tag=='p':self.start_p=len(self.bits)
+            if tag in ('h1','h2','h3','footer','aside'):self.boundaries.append(len(self.bits))
+        super().handle_starttag(tag,attrs)
+    def handle_endtag(self,tag):
+        if not self.ignored:
+            if tag=='h1' and self.start_h1 is not None and self._heading is not None:
+                self.h1.append((clean(' '.join(self._heading),250),self.start_h1,len(self.bits)));self.start_h1=None
+            if tag=='p' and self.start_p is not None and self._p is not None:
+                self.paras.append((clean(' '.join(self._p),1600),self.start_p,len(self.bits)));self.start_p=None
+        super().handle_endtag(tag)
+
+
+def _edos_article(html,url,now,listing_title=None):
+    if not _edos_allowed_url(url) or not isinstance(html,str) or not html.strip() or len(html.encode('utf-8'))>MAX_PAGE_BYTES:
+        return None,None
+    dom=_EdosPage();dom.feed(html)
+    candidates=[(t,a,b) for t,a,b in dom.h1 if len(t)>14 and folded(t) not in ('noticias','obras sanitarias','municipalidad de concordia')]
+    if listing_title is not None:candidates=[(t,a,b) for t,a,b in candidates if folded(t)==folded(listing_title)]
+    if len(candidates)!=1:return None,None
+    title,start,end=candidates[0]
+    # The explicit Noticia / Publicado label must adjoin the main H1, not
+    # appear in the navigation, event body, or related articles.
+    first_p=min((a for _,a,_ in dom.paras if a>=end),default=len(dom.bits))
+    before=clean(' '.join(dom.bits[:start]),MAX_PAGE_BYTES)[-240:]
+    after=clean(' '.join(dom.bits[end:first_p]),MAX_PAGE_BYTES)[:240]
+    date_pattern=r'(?:noticia|publicad[oa]\s*(?:el)?\s*:?)\s*(\d{1,2}\s+de\s+[a-z]+\s+de\s+20\d{2})'
+    raw=re.findall(date_pattern+r'\s*$',folded(before))+re.findall(r'^\s*'+date_pattern,folded(after))
+    days=[_edos_date(x) for x in raw]
+    if not days or None in days or len(set(days))!=1:return None,None
+    published=days[0]
+    if published>now.date() or published<now.date()-timedelta(days=4):return None,published
+    if _EDOS_FINISHED.search(folded(title)) or _NEW_PRESS_MISLEADING.search(folded(title)) or _REGIONAL_NEGATIVE.search(folded(title)):return None,published
+    # Restrict content to the article, not paragraphs above the title or below a
+    # new section. A headline alone cannot establish water-service impact.
+    stop=min((x for x in dom.boundaries if x>end),default=len(dom.bits)+1)
+    content=' '.join(t for t,a,b in dom.paras if end<=a<stop and len(t)>30)
+    f=folded(content)
+    if (not content or not _EDOS_IMPACT.search(f) or not re.search(r'\bagua\b|\bpotabilizadora\b',f)
+        or not re.search(r'\b(?:edos|ente descentralizado de obras sanitarias|municipalidad de concordia)\b',f)):
         return None,published
-    if published<now.date()-timedelta(days=4):
+    if (re.search(r'(?:sin\s+afectar\s+el\s+servicio|sin\s+cortes|no\s+(?:se\s+)?interrumpira\s+el\s+(?:servicio|suministro))',f)
+        or _NEW_PRESS_MISLEADING.search(f) or _PRESS_REJECT.search(f)):
         return None,published
-    title=next((h for h in dom.headings if len(h)>14 and folded(h) not in
-                ('noticias','obras sanitarias','municipalidad de concordia')), '')
-    if not title or _EDOS_FINISHED.search(folded(title)):
-        return None,published
-    paragraphs=[]
-    for para in dom.paragraphs:
-        f=folded(para)
-        if 'noticias relacionadas' in f or 'te puede interesar' in f:
-            break
-        if len(para)>45:
-            paragraphs.append(para)
-    content=' '.join(paragraphs)
-    if not content or not _EDOS_IMPACT.search(folded(title+' '+content)):
-        return None,published
-    # Explicit negation cannot become a positive outage bulletin.
-    if re.search(r'(?:sin\s+afectar\s+el\s+servicio|sin\s+cortes|'
-                 r'no\s+(?:se\s+)?interrumpir[aá]\s+el\s+(?:servicio|suministro))',folded(content)):
-        return None,published
-    notice=mk_notice('EDOS Concordia','Entre Ríos','Concordia',url,
-                     'water_service_bulletin','publication_only_not_live',
-                     content,published_on=published.isoformat(),
-                     area_precision='zonas_segun_comunicado_no_toda_la_ciudad',
-                     scheduled_start=None,scheduled_end=None)
+    notice=mk_notice('EDOS Concordia','Entre Ríos','Concordia',url,'water_service_bulletin','publication_only_not_live',content,
+                     published_on=published.isoformat(),area_precision='zonas_segun_comunicado_no_toda_la_ciudad',scheduled_start=None,scheduled_end=None)
     return notice,published
 
 
-def _collect_edos(checked_at,now,fetch):
-    result=_result('edos_concordia',checked_at)
-    result['parser_revision']='EDOS-MUNICIPIO-v5.43'
-    result['coverage_kind']='dated_municipal_water_bulletins_only'
-    result['article_links_seen']=0
-    result['articles_checked']=0
-    result['source_attempts']=[]
-    last=None
+def _edos_index(html,url):
+    dom,_=page(html);links={}
+    for href,label in dom.anchors:
+        try:link=urljoin(url,href)
+        except (TypeError,ValueError):continue
+        if _edos_allowed_url(link) and len(label)>=12:links.setdefault(link,label)
+    return list(links.items())
+
+
+def _edos_read_index(result,url,now,fetch,limit,*,strict_title=False):
+    dates=[];notices=[]
     try:
-        dom,_=page(fetch(result['source_url']))
-        links=[]
-        for href,label in dom.anchors:
-            link=urljoin(result['source_url'],href)
-            parsed=urlsplit(link)
-            if parsed.scheme!='https' or parsed.hostname!=_EDOS_HOST:
-                continue
-            if not re.fullmatch(r'/noticias/[a-zA-Z0-9_%-]+/?',parsed.path):
-                continue
-            if len(label)<12 or link in links:
-                continue
-            links.append(link)
-        result['article_links_seen']=len(links)
-        for link in links[:8]:
+        links=_edos_index(fetch(url),url)
+        result['index_attempts'].append({'url':url,'result':'article_links_found' if links else 'no_recognizable_links','valid_article_links_seen':len(links)})
+        result['article_links_seen']+=len(links)
+        if strict_title:
+            links=[(u,t) for u,t in links if _EDOS_IMPACT.search(folded(t)) and not _EDOS_FINISHED.search(folded(t))]
+        for link,label in links[:limit]:
             try:
-                notice,published=_edos_article(fetch(link),link,now)
-                result['articles_checked']+=1
-                if published is not None and (last is None or published>last):
-                    last=published
-                if notice is not None:
-                    result['notices'].append(notice)
-                    result['source_attempts'].append({'url':link,'result':'parsed'})
-                else:
-                    result['source_attempts'].append({'url':link,'result':'no_recent_service_notice'})
+                html=fetch(link);result['articles_checked']+=1
+                notice,published=_edos_article(html,link,now,label if strict_title else None)
+                if published:dates.append(published)
+                if notice:notices.append(notice)
+                reason='parsed' if notice else ('publication_date_not_verified' if published is None else ('outside_publication_window' if published<now.date()-timedelta(days=4) or published>now.date() else 'no_recent_service_notice'))
+                result['source_attempts'].append({'url':link,'result':reason})
             except Exception as exc:
-                result['source_attempts'].append({'url':link,'result':'fetch_or_parse_error',
-                                                  'error_type':type(exc).__name__})
-        if last:
-            result['latest_published_date']=last.isoformat()
-        if result['notices']:
-            result['status']='ok'
-            result['message']='Comunicados municipales fechados; no confirman un corte actual ni un domicilio afectado.'
-        elif last and last<now.date()-timedelta(days=4):
-            result['status']='stale'
-            result['message']='Solo publicaciones antiguas; no permite determinar el estado actual del agua.'
-        else:
-            result['message']='No hay comunicados recientes suficientemente precisos. No acredita suministro normal.'
-        if any(x['result']=='fetch_or_parse_error' for x in result['source_attempts']):
-            result['message']+=' Algunos articulos no pudieron consultarse.'
+                failure={'url':link,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+                if isinstance(exc,HTTPError):failure['http_status']=exc.code
+                result['source_attempts'].append(failure)
+                if isinstance(exc,HTTPError) and exc.code in (403,429):
+                    if exc.code==429:result['rate_limited']=True
+                    break
+                if isinstance(exc,SourceFetchBudgetExceeded):break
     except Exception as exc:
-        result['message']='No se pudo consultar el portal municipal EDOS: '+type(exc).__name__
+        failure={'url':url,'result':'fetch_or_parse_error','error_type':type(exc).__name__}
+        if isinstance(exc,HTTPError):
+            failure['http_status']=exc.code
+            if exc.code==429:result['rate_limited']=True
+        result['index_attempts'].append(failure)
+    return dates,notices
+
+
+def _collect_edos(checked_at,now,fetch,*,municipal_fallback=False):
+    result=_result('edos_concordia',checked_at)
+    result.update(parser_revision='EDOS-MUNICIPIO-v5.43',date_metadata_revision='EDOS-ARTICLE-HEADER-v5.93',coverage_kind='dated_municipal_water_bulletins_only',article_links_seen=0,articles_checked=0,source_attempts=[],index_attempts=[])
+    dates,notices=_edos_read_index(result,result['source_url'],now,fetch,8)
+    # Keep primary and supplemental access evidence separate.
+    result['primary_index_attempt_count']=len(result['index_attempts'])
+    if (municipal_fallback and not dates and not notices and not result.get('rate_limited') and not any(a.get('http_status') in (403,429) or a.get('error_type')=='SourceFetchBudgetExceeded' for a in result['index_attempts']+result['source_attempts'])):
+        result['municipal_fallback_used']=True
+        d,n=_edos_read_index(result,_EDOS_NEW_INDEX,now,fetch,3,strict_title=True)
+        dates.extend(d);notices.extend(n)
+    result['notices']=notices
+    if dates:result['latest_published_date']=max(dates).isoformat()
+    if notices:
+        result.update(status='ok',message='Comunicados municipales fechados; no confirman un corte actual ni un domicilio afectado.')
+    elif dates and max(dates)<now.date()-timedelta(days=4):
+        result.update(status='stale',message='Solo publicaciones antiguas; no permite determinar el estado actual del agua.')
+    else:result['message']='No hay comunicados recientes suficientemente precisos. No acredita suministro normal.'
     return result
 
 # OSSE (Mar del Plata / Batán): official WordPress news index and optional RSS.
@@ -4255,6 +4326,7 @@ def _collect_public_news(key,checked_at,now,fetch):
                  'html_anchors_seen':anchors,
                  'visible_text_characters':len(visible),
                  'valid_article_links_seen':stats['valid_article_links_seen'],
+                 'scripts_present':bool(re.search(r'<script\b',html,re.I)),
                  'relevant_titles_seen':stats['relevant_titles_seen'],
                  'older_headlines_skipped':stats['older_headlines_skipped']})
             items=candidates
@@ -4281,6 +4353,8 @@ def _collect_public_news(key,checked_at,now,fetch):
                 return r
             continue
     r['index_status']='recent_water_links_found' if items else 'no_recent_water_headlines'
+    if not items and r['index_attempts'] and all(a.get('result')=='no_recent_water_headlines' and a.get('html_anchors_seen')==0 and a.get('visible_text_characters',99999)<=150 and a.get('scripts_present') for a in r['index_attempts']):
+        r['access_mode']='client_rendered_shell_suspected'
     r['article_links_seen']=len(items)
     limit=3 if key=='aosc_corrientes_regulador' else 2
     chosen=items[:limit]
@@ -6128,11 +6202,13 @@ def _with_public_press_fallback(key,result,now,fetch):
 
 
 def collect_one(key,checked_at,fetcher=None,*,public_press_fallback=None):
-    result=_collect_primary(key,checked_at,fetcher)
     # Preserve deterministic existing mock/test contracts unless explicitly
     # opted in. Normal production and the ordinary direct network collector
     # both use the same bounded fallback.
     enable=(fetcher is None or getattr(fetcher,'_production_network_fetch',False) is True) if public_press_fallback is None else public_press_fallback
+    if key=='edos_concordia':
+        return _collect_edos(checked_at,checked_instant(checked_at),fetcher or fetch_html,municipal_fallback=enable)
+    result=_collect_primary(key,checked_at,fetcher)
     if enable:
         result=_with_public_press_fallback(key,result,checked_instant(checked_at),fetcher or fetch_html)
     return result
@@ -6197,6 +6273,7 @@ def source_health_summary(results):
     unresolved=[]
     possible_shell=[]
     press_readable=[]
+    technical_access={}
     rate_limited_sources=[]
     budget_exhausted=[]
     contract_rejections={}
@@ -6255,6 +6332,32 @@ def source_health_summary(results):
         if (readable or backup_readable) and not news:readable_no_notices.append(key)
         if status=='unverified' and not readable and not backup_readable and not private_lookup and not news:
             unresolved.append(key)
+        primary_override=None
+        if backup and news:
+            # An accepted supplemental bulletin does not prove the primary site was readable.
+            if failed_403:primary_override='access_denied'
+            elif failed_url:primary_override='connection_failed'
+            elif (r.get('access_mode')=='client_rendered_shell_suspected' or r.get('index_mode')=='client_rendered_shell_suspected' or
+                  (index_attempts and all(a.get('html_anchors_seen')==0 and a.get('visible_text_characters',99999)<=150 and a.get('result') in ('no_recognizable_links','no_recent_water_headlines') for a in index_attempts))):
+                primary_override='possible_dynamic_or_interstitial'
+            elif any(readable_attempt(a) for a in index_attempts) or r.get('page_read') is True:primary_override='readable'
+            elif index_attempts and all(a.get('result')=='fetch_or_parse_error' for a in index_attempts):primary_override='fetch_or_parse_failed'
+            else:primary_override='not_verified'
+        if r.get('municipal_fallback_used') and type(r.get('primary_index_attempt_count')) is int:
+            primary=index_attempts[:r['primary_index_attempt_count']]
+            if any(readable_attempt(a) for a in primary):primary_override='readable'
+            elif primary and all(a.get('error_type')=='URLError' for a in primary):primary_override='connection_failed'
+            elif primary and all(a.get('result')=='fetch_or_parse_error' for a in primary):primary_override='fetch_or_parse_failed'
+            else:primary_override='not_verified'
+        if private_lookup: state='account_required'
+        elif primary_override: state=primary_override
+        elif failed_403: state='access_denied'
+        elif failed_url: state='connection_failed'
+        elif shell: state='possible_dynamic_or_interstitial'
+        elif readable: state='readable'
+        elif index_attempts and all(a.get('result')=='fetch_or_parse_error' for a in index_attempts):state='fetch_or_parse_failed'
+        else:state='not_verified'
+        technical_access[key]=state
     accepted=sum(len(r.get('notices') or []) for r in results.values())
     return {
         'configured_sources':len(results),
@@ -6268,6 +6371,7 @@ def source_health_summary(results):
         'source_query_budget_exhausted':budget_exhausted,
         'possible_client_rendered_or_interstitial_sources':possible_shell,
         'official_public_press_fallback_readable':press_readable,
+        'primary_technical_access':technical_access,
         'rate_limited_sources':rate_limited_sources,
         'source_notice_contract_rejections':contract_rejections,
         'unverified_without_readable_index':unresolved,
