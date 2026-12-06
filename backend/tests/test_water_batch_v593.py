@@ -119,7 +119,7 @@ class Access593(unittest.TestCase):
             return EMPTY
         with patch.object(w,'fetch_html',side_effect=fetch),patch.object(w,'sleep',return_value=None):report=w.collect_water(STAMP)
         self.assertEqual(len(report['sources']),30);self.assertEqual(len(report['notices']),1);self.assertFalse(report['notifications_enabled']);self.assertFalse(report['android_display_enabled']);self.assertFalse(report['notices'][0]['notification_allowed'])
-        lines=summary.summary_lines(report);self.assertEqual(len(lines),33);h=json.loads(lines[1]);self.assertEqual(h['revision_recolector'],'WATER-COLLECTOR-v5.93');self.assertEqual(sum(h['accesos_primarios'].values()),30)
+        lines=summary.summary_lines(report);self.assertEqual(len(lines),33);h=json.loads(lines[1]);self.assertEqual(h['revision_recolector'],w.WATER_COLLECTOR_REVISION);self.assertEqual(sum(h['accesos_primarios'].values()),30)
         rows={r['fuente']:r for r in map(json.loads,lines[2:-1])};self.assertTrue(rows[KEY]['respaldo_municipal']);self.assertEqual(rows[KEY]['revision_fechas'],'EDOS-ARTICLE-HEADER-v5.93')
         before=json.loads((Path(__file__).resolve().parents[2]/'docs'/'feed.json').read_text());after=dict(before,water_services=report);self.assertEqual(verify_water_merge.verify(before,after,report)['water_sources'],30)
 
