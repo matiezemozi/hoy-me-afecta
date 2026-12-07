@@ -108,6 +108,11 @@ def compare_feeds(previous, current):
         if current_source.get('status') != 'ok' or previous_source.get('status') != 'ok':
             output['providers_skipped'].append(provider)
             continue
+        # A different data endpoint forms a new baseline, not a new outage.
+        if (previous_source.get('url') and current_source.get('url') and
+                previous_source['url'] != current_source['url']):
+            output['providers_skipped'].append(provider)
+            continue
         output['providers_compared'].append(provider)
         old_counts = Counter(_key(a) for a in _events(previous, provider))
         new_counts = Counter(_key(a) for a in _events(current, provider))

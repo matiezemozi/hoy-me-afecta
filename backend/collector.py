@@ -6,13 +6,17 @@ availability can change; the program records errors instead of guessing.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 from pathlib import Path
 import re
 import unicodedata
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 import json5
 
@@ -32,6 +36,10 @@ from buenos_aires_work import collect_buenos_aires, SOURCES as BUENOS_AIRES_WORK
 BASE = 'https://www.enre.gov.ar/paginacorte/js/'
 FEEDS = {'edenor': BASE + 'data_EDN.js', 'edesur': BASE + 'data_EDS.js'}
 MAX_BYTES = 4_000_000
+ENRE_ALTERNATE = 'https://cortes.enre.gov.ar/paginacorte/js/'
+ENRE_MAX_FALLBACK_AGE = timedelta(minutes=45)
+ENRE_LOCAL_TIME = ZoneInfo('America/Argentina/Buenos_Aires')
+ENRE_ROUTE_REVISION = 'ENRE-HTTPS-ROUTES-v5.95'
 
 
 def now_utc():
@@ -51,13 +59,164 @@ def unpack_js(js):
     return parsed
 
 
+class EnreDocument(dict):
+    """Keep routing diagnostics out of the original JSON schema."""
+    def __init__(self, document, url, attempts, updated_at=None):
+        super().__init__(document)
+        self.actual_url = url
+        self.attempts = attempts
+        self.updated_at = updated_at
+
+
+class EnreRoutesUnavailable(ValueError):
+    def __init__(self, attempts):
+        self.attempts = attempts
+        super().__init__('; '.join(f"{urlsplit(a['url']).hostname}: {a.get('error', a['result'])}"
+                                   for a in attempts))
+
+
+def _enre_count(value):
+    if isinstance(value, bool):
+        raise ValueError('Cantidad ENRE invalida')
+    text = str(value).strip()
+    if re.fullmatch(r'[0-9]{1,3}(?:\.[0-9]{3})+', text):
+        text = text.replace('.', '')
+    if not re.fullmatch(r'[0-9]+', text):
+        raise ValueError('Cantidad ENRE no numerica')
+    return int(text)
+
+
+def _enre_fresh_timestamp(document, headers, now):
+    """Never date a backup snapshot from its download time or restoration estimates.
+
+    A time-only label needs a fresh Last-Modified date and agreement with it.
+    Full publication timestamps may instead establish the date directly.
+    """
+    fields = {re.sub(r'[^a-z0-9]', '', normal(k)): v for k, v in document.items()}
+    raw = fields.get('ultimaactualizacion') or fields.get('fechaactualizacion')
+    if not isinstance(raw, str):
+        raise ValueError('Respaldo sin fecha/hora de actualizacion explicita')
+    raw = re.sub(r'\s*(?:hs\.?|h)\s*$', '', raw.strip(), flags=re.I)
+    date_field = fields.get('fechaactualizacion')
+    time_only = re.fullmatch(r'\d{1,2}:\d{2}(?::\d{2})?', raw)
+    if time_only and isinstance(date_field, str) and re.fullmatch(r'\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}/\d{1,2}/\d{4}', date_field.strip()):
+        raw = date_field.strip() + ' ' + raw
+        time_only = None
+    stamp = None
+    if time_only:
+        modified = headers.get('Last-Modified')
+        if not modified:
+            raise ValueError('Respaldo con hora sin fecha verificable (Last-Modified ausente)')
+        modified = parsedate_to_datetime(modified)
+        if modified.tzinfo is None:
+            raise ValueError('Last-Modified sin zona horaria')
+        modified = modified.astimezone(timezone.utc)
+        if not -timedelta(minutes=2) <= now - modified <= ENRE_MAX_FALLBACK_AGE:
+            raise ValueError('Last-Modified antiguo o futuro')
+        local_date = modified.astimezone(ENRE_LOCAL_TIME).date()
+        clock = datetime.strptime(raw, '%H:%M:%S' if raw.count(':') == 2 else '%H:%M').time()
+        candidates = [datetime.combine(local_date + timedelta(days=d), clock, ENRE_LOCAL_TIME).astimezone(timezone.utc)
+                      for d in (-1, 0, 1)]
+        stamp = min(candidates, key=lambda value: abs(value - modified))
+        if abs(stamp - modified) > timedelta(minutes=15):
+            raise ValueError('Hora publicada no coincide con Last-Modified')
+    else:
+        try:
+            stamp = datetime.fromisoformat(raw.replace('Z', '+00:00')) if re.search(r'\d:\d{2}', raw) else None
+        except ValueError:
+            stamp = None
+        if stamp is None:
+            for fmt in ('%Y/%m/%d %H:%M', '%Y/%m/%d %H:%M:%S', '%d/%m/%Y %H:%M', '%d/%m/%Y %H:%M:%S'):
+                try:
+                    stamp = datetime.strptime(raw, fmt)
+                    break
+                except ValueError:
+                    continue
+        if stamp is None:
+            raise ValueError('Fecha de actualizacion del respaldo no reconocida')
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=ENRE_LOCAL_TIME)
+        stamp = stamp.astimezone(timezone.utc)
+    if not -timedelta(minutes=2) <= now - stamp <= ENRE_MAX_FALLBACK_AGE:
+        raise ValueError('Publicacion del respaldo antigua o futura')
+    return stamp.isoformat(timespec='seconds').replace('+00:00', 'Z')
+
+
+def _validate_enre_backup(document, company, headers, now):
+    """New host is a candidate, not an assumed equivalent live API."""
+    fields = {re.sub(r'[^a-z0-9]', '', normal(k)): v for k, v in document.items()}
+    name = fields.get('empresa')
+    if name is not None and not re.match(r'^' + company + r'(?:\b|$)', normal(name).strip()):
+        raise ValueError('Empresa del respaldo no coincide')
+    lists = [(path, rows) for path, rows in incident_lists(document)
+             if any(word in normal(path.split()[-1]) for word in ('corte', 'interrup', 'preventiv'))]
+    if not (any('media' in normal(path) for path, _ in lists) and
+            any('baja' in normal(path) for path, _ in lists)):
+        raise ValueError('Respaldo sin listas de media y baja tension verificables')
+    for _, rows in lists:
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError('Registro ENRE invalido en respaldo')
+            record = {normal(k): v for k, v in row.items()}
+            if not (str(record.get('partido') or '').strip() or
+                    str(record.get('localidad') or record.get('barrio') or '').strip()):
+                raise ValueError('Registro ENRE sin localidad en respaldo')
+            _enre_count(record.get('usuarios', record.get('usuariosafectados')))
+    if not any(rows for _, rows in lists):
+        if _enre_count(fields.get('totalusuariossinsuministro')) != 0:
+            raise ValueError('Respaldo vacio sin total cero confirmado')
+    return _enre_fresh_timestamp(document, headers, now)
+
+
 def fetch_js(url):
-    request = Request(url, headers={'User-Agent': 'HoyMeAfecta/0.1 (pilot; source citation)'})
-    with urlopen(request, timeout=18) as response:
-        raw = response.read(MAX_BYTES + 1)
-    if len(raw) > MAX_BYTES:
-        raise ValueError('Fuente demasiado grande')
-    return unpack_js(raw.decode('utf-8-sig', errors='replace'))
+    """Try the known ENRE route then the candidate official cuts host.
+
+    A refusal, missing file or invalid schema can trigger the backup. Respect
+    401/403/429; never disable TLS, execute JS, or use unofficial mirrors.
+    """
+    company = next((key for key, known in FEEDS.items() if known == url), None)
+    if company is None:
+        raise ValueError('Ruta ENRE desconocida')
+    backup = ENRE_ALTERNATE + url.rsplit('/', 1)[-1]
+    allowed = (url, backup)
+    attempts = []
+    for candidate in allowed:
+        info = {'url': candidate, 'result': 'error'}
+        try:
+            request = Request(candidate, headers={'User-Agent': 'HoyMeAfecta/0.1 (pilot; source citation)',
+                                                  'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
+            with urlopen(request, timeout=18) as response:
+                actual = response.geturl()
+                info['http_status'] = response.status
+                if actual not in allowed:
+                    raise ValueError('Redireccion ENRE fuera de rutas oficiales previstas')
+                if actual != candidate:
+                    info['resolved_url'] = actual
+                if response.status != 200:
+                    raise ValueError('Respuesta ENRE no es HTTP 200')
+                raw = response.read(MAX_BYTES + 1)
+                headers = response.headers
+            if len(raw) > MAX_BYTES:
+                raise ValueError('Fuente demasiado grande')
+            doc = unpack_js(raw.decode('utf-8-sig', errors='strict'))
+            if not incident_lists(doc):
+                raise ValueError('No se reconocieron listas de cortes; revisar formato ENRE')
+            info['schema_keys'] = [str(key)[:60] for key in list(doc)[:20]]
+            updated_at = None
+            if candidate == backup or actual == backup:
+                updated_at = _validate_enre_backup(doc, company, headers, checked_datetime(now_utc()))
+                info['publication_updated_at'] = updated_at
+            info['result'] = 'accepted'
+            attempts.append(info)
+            return EnreDocument(doc, actual, attempts, updated_at)
+        except Exception as exc:
+            info['error'] = f'{type(exc).__name__}: {str(exc)[:180]}'
+            if isinstance(exc, HTTPError):
+                info['http_status'] = exc.code
+            attempts.append(info)
+            if isinstance(exc, HTTPError) and exc.code in (401, 403, 429):
+                break
+    raise EnreRoutesUnavailable(attempts)
 
 
 def normal(value):
@@ -185,6 +344,35 @@ def load_bus_alerts(path, generated_at):
     return output
 
 
+def _previous_water_snapshot(previous, dest, timestamp):
+    """A general feed refresh must not erase a separately published water pilot."""
+    candidates = []
+    if isinstance(previous, dict):
+        candidates.append(previous.get('water_services'))
+    try:
+        candidates.append(json.loads(dest.with_name('water_feed.json').read_text(encoding='utf-8')))
+    except (OSError, ValueError, UnicodeError):
+        pass
+    valid = []
+    now = checked_datetime(timestamp)
+    for water in candidates:
+        if not (isinstance(water, dict) and water.get('schema_version') == 1 and
+                water.get('category') == 'agua' and water.get('country') == 'Argentina' and
+                water.get('coverage_kind') == 'public_official_notices_not_live_state' and
+                water.get('notifications_enabled') is False and
+                isinstance(water.get('sources'), dict) and isinstance(water.get('notices'), list) and
+                all(isinstance(n, dict) and n.get('category') == 'agua' and
+                    n.get('notification_allowed') is False for n in water['notices'])):
+            continue
+        try:
+            stamp = checked_datetime(water.get('generated_at'))
+        except (TypeError, ValueError):
+            continue
+        if stamp <= now:
+            valid.append((stamp, water))
+    return max(valid, key=lambda pair: pair[0])[1] if valid else None
+
+
 def collect(dest, manual, public_manual=None, *, fetch_subte=None, fetch_banking=None, fetch_rail=None, fetch_salta=None, fetch_provincial=None, fetch_epen=None, fetch_dpec=None, fetch_enersa=None, fetch_buenos_aires_work=None):
     previous = None
     if dest.exists():
@@ -212,6 +400,9 @@ def collect(dest, manual, public_manual=None, *, fetch_subte=None, fetch_banking
             'checked_at': timestamp,
         }},
     }
+    water_snapshot = _previous_water_snapshot(previous, dest, timestamp)
+    if water_snapshot is not None:
+        output['water_services'] = water_snapshot
     # Salta: EDESA publishes scheduled maintenance, NOT live/unscheduled outages.
     # Kept separate from ENRE alerts so notifications cannot present plans as cuts.
     if fetch_salta is not None:
@@ -348,13 +539,25 @@ def collect(dest, manual, public_manual=None, *, fetch_subte=None, fetch_banking
         try:
             doc = fetch_js(url)
             items = parse_enre(doc, company, timestamp)
+            actual_url = getattr(doc, 'actual_url', url)
+            if actual_url != url:
+                for item in items:
+                    item['source_url'] = actual_url
             output['alerts'].extend(items)
-            output['sources'][company] = {'status': 'ok', 'url': url,
-                                          'checked_at': timestamp, 'event_count': len(items)}
+            source = {'status': 'ok', 'url': actual_url, 'checked_at': timestamp, 'event_count': len(items)}
+            if isinstance(doc, EnreDocument):
+                source['route_revision'] = ENRE_ROUTE_REVISION
+                source['attempts'] = doc.attempts
+                if doc.updated_at:
+                    source['publication_updated_at'] = doc.updated_at
+            output['sources'][company] = source
         except Exception as exc:
-            output['sources'][company] = {'status': 'error', 'url': url,
-                                          'checked_at': timestamp,
-                                          'message': f'{type(exc).__name__}: {str(exc)[:180]}'}
+            source = {'status': 'error', 'url': url, 'checked_at': timestamp,
+                      'message': f'{type(exc).__name__}: {str(exc)[:350]}'}
+            if isinstance(exc, EnreRoutesUnavailable):
+                source['route_revision'] = ENRE_ROUTE_REVISION
+                source['attempts'] = exc.attempts
+            output['sources'][company] = source
     try:
         manual_alerts = load_bus_alerts(manual, timestamp)
         output['alerts'].extend(manual_alerts)
@@ -385,8 +588,10 @@ def collect(dest, manual, public_manual=None, *, fetch_subte=None, fetch_banking
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Feed written to {dest}: {len(output["alerts"])} alerts')
+    print('HMA ENRE v5.95 - INICIO RESUMEN')
     for company, source in output['sources'].items():
-        print(f'{company}: {source["status"]}, {source.get("event_count", source.get("message"))}')
+        print(json.dumps({'fuente': company, **source}, ensure_ascii=False))
+    print('HMA ENRE v5.95 - FIN RESUMEN')
     edesa = output['edesa_salta']
     print(f'EDESA Salta (solo programados): {edesa["status"]}; futuros: {len(edesa.get("notices", []))}; examinados: {edesa.get("records_checked", "no verificado")}')
     for key, item in output['provincial_electricity'].items():
