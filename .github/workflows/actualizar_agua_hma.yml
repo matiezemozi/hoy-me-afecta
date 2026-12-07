@@ -5,9 +5,11 @@ on:
   workflow_run:
     workflows: ["Actualizar datos HOY ME AFECTA"]
     types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: hoy-me-afecta-publicacion-feed
@@ -16,10 +18,38 @@ concurrency:
 
 jobs:
   water:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
+      # A red ENRE health check must remain red, but must not stop water
+      # after a successful general collection and publication. Fail closed
+      # for failed tests, failed publishing, cancelled runs or unknown jobs.
+      - name: Verificar publicacion general si ENRE termino en rojo
+        if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HMA_RUN_ID: ${{ github.event.workflow_run.id }}
+          HMA_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/$HMA_RUN_ID/attempts/$HMA_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hma-general-jobs.json"
+          if jq -e '
+            [.jobs[] | select(.name == "update" and .conclusion == "failure") |
+              .steps as $s |
+              (["Comprobar el codigo", "Obtener fuentes y generar informe", "Publicar JSON de prueba"] |
+                all(. as $n | any($s[]; .name == $n and .conclusion == "success"))) and
+              any($s[]; .name == "Comprobar si las fuentes respondieron" and .conclusion == "failure") and
+              all($s[]; .conclusion != "failure" or .name == "Comprobar si las fuentes respondieron")
+            ] | length == 1 and .[0] == true
+          ' "$RUNNER_TEMP/hma-general-jobs.json" > /dev/null; then
+            echo 'Publicacion general verificada. Solo fallo el control de ENRE; agua continua sin ocultar el error electrico.'
+          else
+            echo '::error::No se comprobo una publicacion general correcta seguida solamente del fallo de ENRE. No se publica agua automaticamente.'
+            exit 1
+          fi
       - name: Checkout latest main
         uses: actions/checkout@v4
         with:
