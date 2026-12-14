@@ -1,238 +1,28 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T00:55:02Z",
+  "generated_at": "2026-12-14T15:39:33Z",
   "alerts": [
     {
       "category": "electricidad",
-      "title": "Interrupción de media tensión",
-      "company": "Edenor",
-      "partido": "ESCOBAR",
-      "localidad": "ESCOBAR",
-      "users_affected": "23",
-      "expected_restoration": "2026/12/13 23:00",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "05adafed4161b9da"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de media tensión",
-      "company": "Edenor",
-      "partido": "TIGRE",
-      "localidad": "TRONCOS DEL TALAR",
-      "users_affected": "106",
-      "expected_restoration": "2026/12/14 01:00",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "a613456e5e5c75be"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edenor",
-      "partido": "PILAR",
-      "localidad": "PTE DERQUI",
-      "users_affected": "14",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "c00c1655a3fa0c91"
-    },
-    {
-      "category": "electricidad",
       "title": "Corte programado",
-      "company": "Edesur",
-      "partido": "ESTEBAN ECHEVERRIA",
-      "localidad": "9 DE ABRIL",
-      "users_affected": "1.151",
-      "expected_restoration": "2026-12-14 00:40",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "bf993918446e96f8"
-    },
-    {
-      "category": "electricidad",
-      "title": "Corte programado",
-      "company": "Edesur",
-      "partido": "LOMAS DE ZAMORA",
-      "localidad": "ZONA RURAL",
-      "users_affected": "1.761",
-      "expected_restoration": "2026-12-14 01:15",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "a2b04c885f39758c"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de media tensión",
-      "company": "Edesur",
-      "partido": "CAPITAL RP",
-      "localidad": "LA BOCA",
-      "users_affected": "683",
-      "expected_restoration": "2026-12-14 05:38",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "d3e92c2175fcf658"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "BERAZATEGUI",
-      "localidad": "PLATANOS",
-      "users_affected": "35",
+      "company": "Edenor",
+      "partido": "JOSE C PAZ",
+      "localidad": "JOSE C PAZ",
+      "users_affected": "345",
       "expected_restoration": null,
       "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+      "observed_at": "2026-12-14T15:39:33Z",
       "confirmation": "Publicado por ENRE",
-      "id": "97eed76bef84431f"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "CAPITAL",
-      "localidad": "RECOLETA",
-      "users_affected": "5",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "5ab3a4101d6c6c93"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "ESTEBAN ECHEVERRIA",
-      "localidad": "MONTE GRANDE",
-      "users_affected": "4",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "9045489530476c03"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "FLORENCIO VARELA",
-      "localidad": "FLORENCIO VARELA",
-      "users_affected": "39",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "80fc4c07756d9937"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "FLORENCIO VARELA",
-      "localidad": "ING. ALLAN",
-      "users_affected": "2",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "2bbc60f282c13761"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "LANUS",
-      "localidad": "LANUS",
-      "users_affected": "36",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "d30839301bfd979b"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "LOMAS DE ZAMORA",
-      "localidad": "INGENIERO BUDGE",
-      "users_affected": "37",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "a174560b4c3251a4"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "LOMAS DE ZAMORA",
-      "localidad": "LOMAS DE ZAMORA",
-      "users_affected": "1",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "56dacb5e72877d46"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "QUILMES",
-      "localidad": "BERNAL",
-      "users_affected": "28",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "39596b92620f1de8"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "QUILMES",
-      "localidad": "EZPELETA",
-      "users_affected": "4",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-14T00:55:02Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "e2dc8750deccb1ec"
+      "id": "b02b0348848dfff6"
     }
   ],
   "sources": {
     "edenor": {
       "status": "ok",
       "url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "checked_at": "2026-12-14T00:55:02Z",
-      "event_count": 3,
+      "checked_at": "2026-12-14T15:39:33Z",
+      "event_count": 1,
       "route_revision": "ENRE-HTTPS-ROUTES-v5.95",
       "attempts": [
         {
@@ -257,16 +47,16 @@
             "cortesComunicados",
             "cortesServicioBaja"
           ],
-          "publication_updated_at": "2026-12-14T00:55:00Z"
+          "publication_updated_at": "2026-12-14T15:40:00Z"
         }
       ],
-      "publication_updated_at": "2026-12-14T00:55:00Z"
+      "publication_updated_at": "2026-12-14T15:40:00Z"
     },
     "edesur": {
-      "status": "ok",
-      "url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "checked_at": "2026-12-14T00:55:02Z",
-      "event_count": 13,
+      "status": "error",
+      "url": "https://www.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "checked_at": "2026-12-14T15:39:33Z",
+      "message": "EnreRoutesUnavailable: www.enre.gov.ar: URLError: <urlopen error timed out>; cortes.enre.gov.ar: ValueError: Registro ENRE sin localidad en respaldo",
       "route_revision": "ENRE-HTTPS-ROUTES-v5.95",
       "attempts": [
         {
@@ -276,7 +66,7 @@
         },
         {
           "url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-          "result": "accepted",
+          "result": "error",
           "http_status": 200,
           "schema_keys": [
             "fuente",
@@ -291,10 +81,9 @@
             "cortesComunicados",
             "cortesServicioBaja"
           ],
-          "publication_updated_at": "2026-12-14T00:55:00Z"
+          "error": "ValueError: Registro ENRE sin localidad en respaldo"
         }
-      ],
-      "publication_updated_at": "2026-12-14T00:55:00Z"
+      ]
     }
   },
   "banking": {
@@ -302,7 +91,7 @@
     "year": 2026,
     "country": "Argentina",
     "source_url": "https://www.bcra.gob.ar/consulta-feriados-bancarios-2026/",
-    "source_reviewed_at": "2026-12-13",
+    "source_reviewed_at": "2026-12-14",
     "message": "Calendario del BCRA consultado y verificado automáticamente; no indica el estado en vivo de sucursales.",
     "upcoming": [
       {
@@ -311,7 +100,7 @@
       }
     ],
     "source_retrieval": "ok",
-    "checked_at": "2026-12-14T00:55:02Z"
+    "checked_at": "2026-12-14T15:39:33Z"
   },
   "coverage": {
     "trains": "manual_notices_only",
@@ -327,7 +116,7 @@
       "status": "not_connected",
       "message": "No hay conexión verificada con una fuente automática de estado de la línea 57.",
       "reference_url": "https://www.argentina.gob.ar/sube/cuandosubo",
-      "checked_at": "2026-12-14T00:55:02Z"
+      "checked_at": "2026-12-14T15:39:33Z"
     }
   },
   "water_services": {
@@ -1615,22 +1404,9 @@
     "country": "Argentina",
     "company": "EDESA",
     "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
-    "checked_at": "2026-12-14T00:55:02Z",
+    "checked_at": "2026-12-14T15:39:33Z",
     "coverage_kind": "planned_outages_only",
     "notices": [
-      {
-        "id": "edesa-346fcc7462d49c4c46",
-        "province": "Salta",
-        "company": "EDESA",
-        "kind": "planned_electricity_work",
-        "status": "scheduled_not_confirmed",
-        "scheduled_start": "2026-12-14T08:00-03:00",
-        "scheduled_end": "2026-12-14T12:00-03:00",
-        "zone_detail": "En la localidad de Coronel Moldes, sobre RN68 KM 127 al 130, zona rural y zonas aledañas",
-        "locality_hint": null,
-        "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
-        "message": "Trabajo programado publicado; no confirma que exista un corte en este momento."
-      },
       {
         "id": "edesa-cfc12ecf491ac0405d",
         "province": "Salta",
@@ -1786,10 +1562,62 @@
         "locality_hint": null,
         "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
         "message": "Trabajo programado publicado; no confirma que exista un corte en este momento."
+      },
+      {
+        "id": "edesa-48477ec1f2469ebce8",
+        "province": "Salta",
+        "company": "EDESA",
+        "kind": "planned_electricity_work",
+        "status": "scheduled_not_confirmed",
+        "scheduled_start": "2026-12-18T07:00-03:00",
+        "scheduled_end": "2026-12-18T12:00-03:00",
+        "zone_detail": "En Galpon: Por cercanias Ruta Nacional 16. Estaciones de servicio Texaco , YPF, Fincas Talavera , Paraje lo de Cachila y zonas rurales aledañas e intermedias.",
+        "locality_hint": null,
+        "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
+        "message": "Trabajo programado publicado; no confirma que exista un corte en este momento."
+      },
+      {
+        "id": "edesa-1878bb5f75696b9df3",
+        "province": "Salta",
+        "company": "EDESA",
+        "kind": "planned_electricity_work",
+        "status": "scheduled_not_confirmed",
+        "scheduled_start": "2026-12-18T07:00-03:00",
+        "scheduled_end": "2026-12-18T12:00-03:00",
+        "zone_detail": "En Galpon: Barrios Centro (parcial hasta calle Belgrano), Barrio Victoria, Loteo Paposa Romero, B° San Isidro , Arrocera Clerico y zonas rurales aledañas e intermedias.",
+        "locality_hint": null,
+        "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
+        "message": "Trabajo programado publicado; no confirma que exista un corte en este momento."
+      },
+      {
+        "id": "edesa-6e3cc8597356134a88",
+        "province": "Salta",
+        "company": "EDESA",
+        "kind": "planned_electricity_work",
+        "status": "scheduled_not_confirmed",
+        "scheduled_start": "2026-12-18T07:30-03:00",
+        "scheduled_end": "2026-12-18T12:30-03:00",
+        "zone_detail": "PUEBLO SARAVIA EN POLIGONO FORMADO POR CALLES POR RUTA PROVINCIAL N°5, ACCESO NORTE, 6 DE ENERO Y FFCC BELGRANO Y ZONAS ALEDAÑAS",
+        "locality_hint": null,
+        "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
+        "message": "Trabajo programado publicado; no confirma que exista un corte en este momento."
+      },
+      {
+        "id": "edesa-4f209c5daad85bbc4a",
+        "province": "Salta",
+        "company": "EDESA",
+        "kind": "planned_electricity_work",
+        "status": "scheduled_not_confirmed",
+        "scheduled_start": "2026-12-18T07:30-03:00",
+        "scheduled_end": "2026-12-18T11:30-03:00",
+        "zone_detail": "Sobre RN34 desde Campo Durán hacia Salvador Mazza: Campo Blanco, Tobantirenda, Caraparí, Derivación Dique Itiyuro, B° El Arenal, GNA, Monte Sinai, B° El Brete, B° Kirchner, B° Ferroviario y Localidad de Salvador Mazza en su totalidad y zonas aledañas.",
+        "locality_hint": null,
+        "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
+        "message": "Trabajo programado publicado; no confirma que exista un corte en este momento."
       }
     ],
     "message": "Cortes programados, no estado eléctrico en tiempo real.",
-    "records_checked": 28
+    "records_checked": 32
   },
   "provincial_electricity": {
     "epec_cordoba": {
@@ -1798,7 +1626,7 @@
       "country": "Argentina",
       "company": "EPEC",
       "source_url": "https://www.epec.com.ar/actualidad/trabajos-mejoras",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records, no_complete_records",
@@ -1843,10 +1671,10 @@
       "country": "Argentina",
       "company": "EPE",
       "source_url": "https://www.epe.santafe.gov.ar/institucional/trabajos-programados",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
-      "message": "No se pudo verificar la fuente: dynamic_shell, HTTPError, URLError",
+      "message": "No se pudo verificar la fuente: dynamic_shell, HTTPError, RemoteDisconnected",
       "source_attempts": [
         {
           "url": "https://www.epe.santafe.gov.ar/institucional/trabajos-programados",
@@ -1871,7 +1699,7 @@
         {
           "url": "https://epe.santafe.gov.ar/reclamosweb/cortes.php/cortes.php",
           "result": "fetch_or_parse_error",
-          "error_type": "URLError"
+          "error_type": "RemoteDisconnected"
         }
       ]
     },
@@ -1881,21 +1709,36 @@
       "country": "Argentina",
       "company": "EDERSA",
       "source_url": "https://www.edersa.com.ar/cortes-programados/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [
         {
-          "id": "plan-828013c2cfa580ac20",
+          "id": "plan-37b7b8e2a21b4d577a",
           "province": "Río Negro",
           "company": "EDERSA",
           "country": "Argentina",
           "kind": "planned_electricity_work",
           "status": "scheduled_not_confirmed",
-          "locality_hint": "General Roca",
-          "scheduled_start": "2026-12-14T08:00-03:00",
-          "scheduled_end": "2026-12-14T12:00-03:00",
-          "zone_detail": "Cuadrante comprendido por las calles Gelonch; Colon; Misiones y Maipú. Barrio Quinta 25 en su totalidad Penal Numero 2 Tanque de aguas Rionegrinas C.E.T 33",
-          "task": "Montaje de nuevos equipos y mantenimiento preventivo",
+          "locality_hint": "Viedma",
+          "scheduled_start": "2026-12-14T14:00-03:00",
+          "scheduled_end": "2026-12-14T15:30-03:00",
+          "zone_detail": "Zona delimitada por las calles Nebiolo, Laprida, Moreno y Pueyrredón. Zona delimitada por las calles Laprida, Alvear, Garrone y Moreno.",
+          "task": "Mantenimiento de redes de media tensión",
+          "source_url": "https://www.edersa.com.ar/cortes-programados/",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-079c190155cf3d66ef",
+          "province": "Río Negro",
+          "company": "EDERSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "Viedma",
+          "scheduled_start": "2026-12-15T13:00-03:00",
+          "scheduled_end": "2026-12-15T15:30-03:00",
+          "zone_detail": "La zona delimitada por las calles: Moreno, Guatemala, Belgrano y Avda. Perón. Honduras, Moreno, Avda. Perón y Dorrego. Avda. Perón, Sanchez, Las Violetas y Los Tulipanes Tapiete, Guaraní, Chané y Diaguitas Bº Castello en su totalidad.",
+          "task": "Obras de electrificación B° El Progreso",
           "source_url": "https://www.edersa.com.ar/cortes-programados/",
           "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
         }
@@ -1904,7 +1747,7 @@
       "source_attempts": [
         {
           "url": "https://www.edersa.com.ar/cortes-programados/",
-          "html_bytes": 392034,
+          "html_bytes": 393493,
           "date_markers": 0,
           "has_locality": true,
           "has_zone": true,
@@ -1919,15 +1762,15 @@
             "/wp-content/plugins/contact-form-7/includes/js/index.js",
             "/wp-content/themes/altovalley/js/jquery.js"
           ],
-          "records_checked": 487,
+          "records_checked": 489,
           "source_zone_conflict_count": 0,
-          "latest_published_date": "2026-12-14",
+          "latest_published_date": "2026-12-15",
           "result": "verified"
         }
       ],
       "parser_revision": "EDERSA-v5.18.1",
-      "records_checked": 487,
-      "latest_published_date": "2026-12-14",
+      "records_checked": 489,
+      "latest_published_date": "2026-12-15",
       "source_zone_conflict_count": 0
     },
     "edese_santiago_del_estero": {
@@ -1936,24 +1779,9 @@
       "country": "Argentina",
       "company": "EDESE",
       "source_url": "https://www.enrese.com.ar/CortesProgramados.html",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [
-        {
-          "id": "plan-51819ef2b9459c09fb",
-          "province": "Santiago del Estero",
-          "company": "EDESE",
-          "country": "Argentina",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "Sauce Bajada",
-          "scheduled_start": "2026-12-14T08:00-03:00",
-          "scheduled_end": "2026-12-14T11:00-03:00",
-          "zone_detail": "Parte de Sauce Bajada.",
-          "task": "Izado de columna.",
-          "source_url": "https://www.enrese.com.ar/CortesProgramados.html",
-          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
-        },
         {
           "id": "plan-60b223b86e369c0f52",
           "province": "Santiago del Estero",
@@ -2071,7 +1899,7 @@
       "country": "Argentina",
       "company": "EPEN",
       "source_url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "EPEN-RSS-ARCHIVE-v5.22.2",
@@ -2087,8 +1915,8 @@
           "candidate_posts": 5,
           "result": "no_complete_records",
           "posts_verified": 0,
-          "posts_rejected": 5,
-          "extra_article_fetches": 5
+          "posts_rejected": 4,
+          "extra_article_fetches": 4
         }
       ]
     },
@@ -2098,39 +1926,9 @@
       "country": "Argentina",
       "company": "EJESA",
       "source_url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [
-        {
-          "id": "plan-1ccc9bef76e6255db2",
-          "province": "Jujuy",
-          "company": "EJESA",
-          "country": "Argentina",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "S.S. DE JUJUY",
-          "scheduled_start": "2026-12-14T08:00-03:00",
-          "scheduled_end": "2026-12-14T14:00-03:00",
-          "zone_detail": "Interrupcion Programada en zona de B° Coronel Arias (entre Juan de Garay, M. Moreno, Villafañe, Galan, S. Ovejero, J. M. de Rosas, Keller) y aledaños",
-          "task": "141226 08:00 a 14:00 - Dist. Luján",
-          "source_url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
-        },
-        {
-          "id": "plan-88a8c9f22fa129e092",
-          "province": "Jujuy",
-          "company": "EJESA",
-          "country": "Argentina",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "LA QUIACA",
-          "scheduled_start": "2026-12-14T09:00-03:00",
-          "scheduled_end": "2026-12-14T13:00-03:00",
-          "zone_detail": "Interrupcion Programada en zona de B° 20 de Junio, B° 6 de Junio, B° 1 de Agosto, B° Jerusalen, B° Las Praderas y aledaños",
-          "task": "141226 09:00 a 13:00 - Dist. La Quiaca Oeste",
-          "source_url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
-        },
         {
           "id": "plan-bbcd67e7de2015425c",
           "province": "Jujuy",
@@ -2211,8 +2009,8 @@
       "source_attempts": [
         {
           "url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-          "html_bytes": 443640,
-          "date_markers": 51,
+          "html_bytes": 398785,
+          "date_markers": 44,
           "has_locality": true,
           "has_zone": true,
           "dynamic_shell": false,
@@ -2226,13 +2024,13 @@
             "/gestion/pwa/Scripts/LayoutScript",
             "/gestion/pwa/Scripts/amp-analytics-0.1.js"
           ],
-          "records_checked": 51,
+          "records_checked": 43,
           "latest_published_date": "2026-12-21",
           "result": "verified"
         }
       ],
       "parser_revision": "EJESA-WEB-v5.23",
-      "records_checked": 51,
+      "records_checked": 43,
       "latest_published_date": "2026-12-21"
     },
     "edet_tucuman": {
@@ -2241,7 +2039,7 @@
       "country": "Argentina",
       "company": "EDET",
       "source_url": "https://www.edetsa.com/gestion/pwa/tareasprogramadas/cortes-de-luz",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2274,28 +2072,74 @@
       "country": "Argentina",
       "company": "EDEMSA",
       "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
-      "notices": [],
-      "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
+      "notices": [
+        {
+          "id": "plan-47bb1275d3382e395c",
+          "province": "Mendoza",
+          "company": "EDEMSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "EL PERAL",
+          "scheduled_start": "2026-12-14T14:30-03:00",
+          "scheduled_end": "2026-12-14T18:30-03:00",
+          "zone_detail": "Distrito TP-EL PERAL; departamento TUPUNGATO; Mendoza",
+          "task": "Mantenimiento Preventivo; Trabajos en Lineas Aereas. Trabajos en Soportes/Estructuras. Usuarios publicados como afectados: 9",
+          "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-9d86635edb3d8d39cc",
+          "province": "Mendoza",
+          "company": "EDEMSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "EL PERAL",
+          "scheduled_start": "2026-12-14T14:30-03:00",
+          "scheduled_end": "2026-12-14T18:30-03:00",
+          "zone_detail": "Distrito TP-EL PERAL; departamento TUPUNGATO; Mendoza",
+          "task": "Mantenimiento Preventivo; Trabajos en Lineas Aereas. Trabajos en Soportes/Estructuras. Usuarios publicados como afectados: 87",
+          "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-a08203c7ebf4557644",
+          "province": "Mendoza",
+          "company": "EDEMSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "SAN RAFAEL",
+          "scheduled_start": "2026-12-14T15:00-03:00",
+          "scheduled_end": "2026-12-14T19:00-03:00",
+          "zone_detail": "Distrito SR-SAN RAFAEL; departamento SAN RAFAEL; Mendoza",
+          "task": "Mantenimiento Preventivo; Trabajos en Lineas Aereas. Usuarios publicados como afectados: 488",
+          "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        }
+      ],
+      "message": "Trabajos programados, NO confirmación de corte en curso.",
       "source_attempts": [
         {
           "url": "https://www.epremendoza.gob.ar/mantenimientos.php",
-          "html_bytes": 16109,
-          "date_markers": 3,
+          "html_bytes": 122403,
+          "date_markers": 22,
           "has_locality": false,
           "has_zone": false,
           "dynamic_shell": false,
           "same_origin_script_paths": [],
-          "records_checked": 3,
-          "latest_published_date": "2026-12-13",
+          "records_checked": 16,
+          "latest_published_date": "2026-12-14",
           "result": "verified"
         }
       ],
       "parser_revision": "EDEMSA-EPRE-v5.25",
       "published_by": "EPRE Mendoza (regulador provincial)",
-      "records_checked": 3,
-      "latest_published_date": "2026-12-13"
+      "records_checked": 16,
+      "latest_published_date": "2026-12-14"
     },
     "copelco_neuquen": {
       "status": "unverified",
@@ -2303,7 +2147,7 @@
       "country": "Argentina",
       "company": "COPELCO",
       "source_url": "https://www.copelnet.com.ar/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2334,14 +2178,14 @@
       "country": "Argentina",
       "company": "CPE",
       "source_url": "https://cpe.coop.ar/estado-servicios",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
       "source_attempts": [
         {
           "url": "https://cpe.coop.ar/estado-servicios",
-          "html_bytes": 35110,
+          "html_bytes": 35115,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": true,
@@ -2357,14 +2201,14 @@
             "/js/busqueda-interop.fssltsst3m.js"
           ],
           "records_checked": 1,
-          "latest_published_date": "2026-12-13",
+          "latest_published_date": "2026-12-14",
           "result": "verified"
         }
       ],
       "parser_revision": "CPE-WEB-v5.26.1",
       "coverage_area": "Zona atendida por CPE, Santa Rosa",
       "records_checked": 1,
-      "latest_published_date": "2026-12-13"
+      "latest_published_date": "2026-12-14"
     },
     "edelap_la_plata": {
       "status": "ok",
@@ -2372,26 +2216,10 @@
       "country": "Argentina",
       "company": "EDELAP",
       "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
-      "notices": [
-        {
-          "id": "plan-d3f66d4dedd960e80d",
-          "province": "Buenos Aires",
-          "company": "EDELAP",
-          "country": "Argentina",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "Ensenada",
-          "scheduled_start": "2026-12-14T08:30-03:00",
-          "scheduled_end": "2026-12-14T15:00-03:00",
-          "zone_detail": "122 a 131 y de 532 a 33, Ensenada",
-          "task": "Obra de mejora programada; puede requerir una interrupción del suministro",
-          "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
-        }
-      ],
-      "message": "Obras de red previstas que PUEDEN requerir interrupciones; NO confirman cortes actualmente en curso.",
+      "notices": [],
+      "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
       "source_attempts": [
         {
           "url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
@@ -2426,7 +2254,7 @@
       "country": "Argentina",
       "company": "COOPELEC",
       "source_url": "https://www.coopelec.com.ar/cortes-programados/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Solo se reconocieron publicaciones antiguas; no hay datos futuros verificables.",
@@ -2464,14 +2292,14 @@
       "country": "Argentina",
       "company": "CORPICO",
       "source_url": "https://www.corpico.com.ar/cortesprogramados",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
       "source_attempts": [
         {
           "url": "https://www.corpico.com.ar/cortesprogramados",
-          "html_bytes": 64468,
+          "html_bytes": 64891,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": true,
@@ -2495,14 +2323,14 @@
       "country": "Argentina",
       "company": "CALF",
       "source_url": "https://www.cooperativacalf.com.ar/category/cortes-programados/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "ARTICLES-SAFE-v5.29",
       "source_attempts": [
         {
           "url": "https://www.cooperativacalf.com.ar/category/cortes-programados/",
-          "html_bytes": 110261,
+          "html_bytes": 110380,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
@@ -2519,6 +2347,10 @@
           ]
         },
         {
+          "url": "https://www.cooperativacalf.com.ar/corte-programado-15-12-2/",
+          "result": "no_complete_records"
+        },
+        {
           "url": "https://www.cooperativacalf.com.ar/corte-programado-13-12/",
           "result": "no_complete_records"
         },
@@ -2532,8 +2364,8 @@
         }
       ],
       "message": "Comunicados revisados sin fecha, horario y zona verificables (pueden ser imágenes).",
-      "article_links_seen": 3,
-      "articles_checked": 3,
+      "article_links_seen": 4,
+      "articles_checked": 4,
       "records_checked": 0
     },
     "energia_misiones": {
@@ -2542,7 +2374,7 @@
       "country": "Argentina",
       "company": "Energía de Misiones",
       "source_url": "https://www.energiademisiones.com.ar/fuera-de-servicio/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2577,7 +2409,7 @@
       "country": "Argentina",
       "company": "EDELAR",
       "source_url": "https://www.edelar.com.ar/cortes-programados",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2612,7 +2444,7 @@
       "country": "Argentina",
       "company": "SCPL",
       "source_url": "https://scpl.coop/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "SCPL-ARTICLES-v5.31",
@@ -2659,7 +2491,7 @@
       "country": "Argentina",
       "company": "CEB",
       "source_url": "https://www.ceb.coop/category/cortes-programados/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "CEB-ARTICLES-v5.30",
@@ -2722,12 +2554,12 @@
       "latest_published_date": "2026-12-12"
     },
     "cepa_punta_alta": {
-      "status": "unverified",
+      "status": "ok",
       "province": "Buenos Aires",
       "country": "Argentina",
       "company": "CEPA",
       "source_url": "https://www.cepa.com.ar/cortes/Cortes.aspx",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "OFFICIAL-STATUS-v5.30",
@@ -2735,11 +2567,12 @@
       "source_attempts": [
         {
           "url": "https://www.cepa.com.ar/cortes/Cortes.aspx",
-          "html_bytes": 27695,
-          "result": "page_read"
+          "html_bytes": 25765,
+          "result": "explicit_no_planned_work"
         }
       ],
-      "message": "No se ha verificado un cronograma público completo."
+      "message": "La fuente no publica trabajos programados HOY; no confirma suministro normal ni ausencia de trabajos futuros.",
+      "records_checked": 0
     },
     "spse_santa_cruz": {
       "status": "unverified",
@@ -2747,7 +2580,7 @@
       "country": "Argentina",
       "company": "SPSE",
       "source_url": "https://spse.ar/suspension-servicios",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "OFFICIAL-STATUS-v5.30",
@@ -2767,7 +2600,7 @@
       "country": "Argentina",
       "company": "Servicoop",
       "source_url": "https://web.servicoop.com/category/cortes-programados/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "SERVICOOP-ARTICLES-v5.30",
@@ -2817,12 +2650,12 @@
       "latest_published_date": "2026-11-07"
     },
     "usina_tandil": {
-      "status": "stale",
+      "status": "unverified",
       "province": "Buenos Aires",
       "country": "Argentina",
       "company": "Usina de Tandil",
       "source_url": "https://www.usinatandil.com.ar/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "USINA-PUBLIC-v5.30",
@@ -2832,15 +2665,14 @@
           "result": "page_read"
         },
         {
-          "url": "https://www.usinatandil.com.ar/2026/08/18/corte-programado/",
-          "result": "parsed"
+          "url": "https://www.usinatandil.com.ar/2026/12/14/la-usina-realizara-un-corte-programado-este-martes-para-conectar-el-nuevo-tendido-subterraneo-de-media-tension/",
+          "result": "no_complete_records"
         }
       ],
       "coverage_area": "Tandil (solamente noticias públicas)",
-      "message": "Solo comunicados antiguos; no implica suministro normal.",
+      "message": "No se verificaron comunicados recientes con horario y zona.",
       "article_links_seen": 1,
-      "records_checked": 1,
-      "latest_published_date": "2026-08-20"
+      "records_checked": 0
     },
     "oceba_eden_outages": {
       "status": "unverified",
@@ -2848,14 +2680,14 @@
       "country": "Argentina",
       "company": "EDEN",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=3&i=123",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=3&i=123",
-          "html_bytes": 40954,
+          "html_bytes": 56403,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -2870,14 +2702,14 @@
       "country": "Argentina",
       "company": "EDEA",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=2&i=123",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=2&i=123",
-          "html_bytes": 28292,
+          "html_bytes": 35622,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -2892,14 +2724,14 @@
       "country": "Argentina",
       "company": "EDES",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=4&i=123",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=4&i=123",
-          "html_bytes": 24046,
+          "html_bytes": 27430,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -2914,14 +2746,14 @@
       "country": "Argentina",
       "company": "EDELAP",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=1&i=123",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=1&i=123",
-          "html_bytes": 42296,
+          "html_bytes": 53275,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -2936,7 +2768,7 @@
       "country": "Argentina",
       "company": "UPC Necochea",
       "source_url": "https://www.upcnecochea.com.ar/cortes-y-avisos/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "UPC-NECOCHEA-v5.31.1",
@@ -2959,22 +2791,9 @@
     "province": "Neuquén",
     "company": "EPEN",
     "source_url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-    "checked_at": "2026-12-14T00:55:02Z",
+    "checked_at": "2026-12-14T15:39:33Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [
-      {
-        "id": "epen-87cd76c31a04915e3c",
-        "country": "Argentina",
-        "province": "Neuquén",
-        "company": "EPEN",
-        "kind": "dated_official_planned_work_bulletin",
-        "status": "publication_only_not_current_outage",
-        "title": "Cortes Programados en sectores de Centenario el 13/12/2026",
-        "published_on": "2026-12-11",
-        "scheduled_last_day": "2026-12-13",
-        "source_url": "https://www.epen.gov.ar/index.php/2026/12/11/cortes-programados-en-sectores-de-centenario-el-13-12-2026/",
-        "message": "Comunicado oficial fechado; el estado y las zonas afectadas deben comprobarse en la fuente. No confirma un corte actual."
-      },
       {
         "id": "epen-1ff9a19b5f46700a7f",
         "country": "Argentina",
@@ -3000,6 +2819,19 @@
         "scheduled_last_day": "2026-12-15",
         "source_url": "https://www.epen.gov.ar/index.php/2026/12/10/cortes-programados-en-sectores-de-la-region-alto-neuquen-el-14-y-15-2026/",
         "message": "Comunicado oficial fechado; el estado y las zonas afectadas deben comprobarse en la fuente. No confirma un corte actual."
+      },
+      {
+        "id": "epen-ed8178e75cf2b5e125",
+        "country": "Argentina",
+        "province": "Neuquén",
+        "company": "EPEN",
+        "kind": "dated_official_planned_work_bulletin",
+        "status": "publication_only_not_current_outage",
+        "title": "Corte Programado en sectores de Villa La Angostura los días 15 y 16/12/2026",
+        "published_on": "2026-12-14",
+        "scheduled_last_day": "2026-12-16",
+        "source_url": "https://www.epen.gov.ar/index.php/2026/12/14/corte-programado-en-sectores-de-villa-la-angostura-los-dias-15-y-16-12-2026/",
+        "message": "Comunicado oficial fechado; el estado y las zonas afectadas deben comprobarse en la fuente. No confirma un corte actual."
       }
     ],
     "message": "Comunicados oficiales fechados de trabajos previstos; NO son cortes en tiempo real ni alertas automáticas.",
@@ -3013,7 +2845,7 @@
     "province": "Corrientes",
     "company": "DPEC",
     "source_url": "https://www.dpec.com.ar/comercial/cortes-programados/",
-    "checked_at": "2026-12-14T00:55:02Z",
+    "checked_at": "2026-12-14T15:39:33Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [],
     "message": "La pagina consultada no proporciono comunicados completos con enlace, fecha y horario.",
@@ -3026,7 +2858,7 @@
     "province": "Entre Rios",
     "company": "ENERSA",
     "source_url": "https://www.enersa.com.ar/tag/cortes/",
-    "checked_at": "2026-12-14T00:55:02Z",
+    "checked_at": "2026-12-14T15:39:33Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [],
     "message": "Sin comunicados futuros verificables. No significa servicio normal.",
@@ -3051,7 +2883,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edensa.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -3067,7 +2899,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [
         {
@@ -3095,20 +2927,6 @@
           "scheduled_start": "2026-12-14T07:00-03:00",
           "scheduled_end": "2026-12-14T14:00-03:00",
           "zone_detail": "de Garay a Rivadavia y de Ciudad de Bragado a Laborante (ex 252)",
-          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
-          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
-        },
-        {
-          "id": "ba-work-ac350586aa8bdba17b",
-          "country": "Argentina",
-          "province": "Buenos Aires",
-          "company": "EDEA",
-          "kind": "planned_electricity_work",
-          "status": "scheduled_not_confirmed",
-          "locality_hint": "BATAN",
-          "scheduled_start": "2026-12-14T08:00-03:00",
-          "scheduled_end": "2026-12-14T09:30-03:00",
-          "zone_detail": "de Ruta 88 a Van Heden (ex 168) y de Camino a Los Ortiz (ex 167) a Del Campo (ex 181)",
           "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
           "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
         },
@@ -3145,7 +2963,7 @@
       "date_sections_recognized": 1,
       "localities_recognized": 4,
       "complete_work_entries": 5,
-      "already_finished_entries": 0,
+      "already_finished_entries": 1,
       "message": "Obras programadas con fecha y zona; no prueban interrupciones actuales."
     },
     "edes_buenos_aires": {
@@ -3154,7 +2972,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.infoedes.com/obras-en-tu-barrio/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -3170,7 +2988,7 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-14T00:55:02Z",
+      "checked_at": "2026-12-14T15:39:33Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
@@ -3355,7 +3173,7 @@
         "provider": "CEPA",
         "area": "Provincia de Buenos Aires",
         "kind": "scheduled_only_if_verified",
-        "source_status": "unverified"
+        "source_status": "ok"
       },
       {
         "provider": "SPSE",
@@ -3373,7 +3191,7 @@
         "provider": "Usina de Tandil",
         "area": "Provincia de Buenos Aires",
         "kind": "scheduled_only_if_verified",
-        "source_status": "stale"
+        "source_status": "unverified"
       },
       {
         "provider": "EDEN",
@@ -3410,7 +3228,7 @@
   },
   "rail_official": {
     "status": "ok",
-    "checked_at": "2026-12-14T00:55:02Z",
+    "checked_at": "2026-12-14T15:39:33Z",
     "source_url": "https://www.argentina.gob.ar/transporte/trenes-argentinos",
     "message": "Comunicados fechados, NO estado en tiempo real. Confirmá antes de viajar.",
     "notices": [
@@ -3437,7 +3255,7 @@
   "subte": {
     "status": "unverified",
     "message": "La página no publica una fecha de actualización verificable.",
-    "checked_at": "2026-12-14T00:55:02Z",
+    "checked_at": "2026-12-14T15:39:33Z",
     "url": "https://buenosaires.gob.ar/inicio/mis-documentos",
     "lines": []
   },
