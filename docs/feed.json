@@ -1,104 +1,160 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T16:46:38Z",
+  "generated_at": "2026-12-22T21:58:00Z",
   "alerts": [
     {
       "category": "electricidad",
-      "title": "Interrupción de media tensión",
+      "title": "Corte programado",
       "company": "Edenor",
-      "partido": "GRAL RODRIGUEZ",
-      "localidad": "GRAL RODRIGUEZ",
-      "users_affected": "11",
-      "expected_restoration": "2026/12/22 14:00",
+      "partido": "ESCOBAR",
+      "localidad": "INGENIERO MASCHWITZ",
+      "users_affected": "230",
+      "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "5d91e54866f0f8f3"
+      "id": "20d1066bead1c6cc"
+    },
+    {
+      "category": "electricidad",
+      "title": "Corte programado",
+      "company": "Edenor",
+      "partido": "TIGRE",
+      "localidad": "BENAVIDEZ",
+      "users_affected": "356",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "a3fb7dd037d99aa9"
+    },
+    {
+      "category": "electricidad",
+      "title": "Corte programado",
+      "company": "Edenor",
+      "partido": "TIGRE",
+      "localidad": "BENAVIDEZ",
+      "users_affected": "528",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "a54f4d21c222a90e"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edenor",
-      "partido": "GRAL SAN MARTIN",
-      "localidad": "JUAN M DE PUEYRREDON",
-      "users_affected": "715",
-      "expected_restoration": "2026/12/22 12:41",
+      "partido": "GRAL LAS HERAS",
+      "localidad": "GRAL LAS HERAS",
+      "users_affected": "2",
+      "expected_restoration": "2026/12/22 20:00",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "553fd92c3e048739"
+      "id": "f8a36c9c952394e1"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edenor",
-      "partido": "GRAL SAN MARTIN",
-      "localidad": "JUAN M DE PUEYRREDON",
-      "users_affected": "255",
-      "expected_restoration": "2026/12/22 15:00",
+      "partido": "GRAL LAS HERAS",
+      "localidad": "GRAL LAS HERAS",
+      "users_affected": "43",
+      "expected_restoration": "2026/12/22 21:00",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "513cac40b71a5f98"
+      "id": "a2cf3b5c2268f2ed"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edenor",
-      "partido": "MERLO",
-      "localidad": "MERLO",
-      "users_affected": "3.112",
-      "expected_restoration": "2026/12/22 17:00",
+      "partido": "VICENTE LOPEZ",
+      "localidad": "FLORIDA (OESTE)",
+      "users_affected": "10",
+      "expected_restoration": "2026/12/22 22:00",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "7baf6d0c496aa7f8"
+      "id": "117d09289883999e"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edenor",
-      "partido": "MERLO",
-      "localidad": "PONTEVEDRA",
-      "users_affected": "268",
-      "expected_restoration": "2026/12/22 17:00",
+      "partido": "VICENTE LOPEZ",
+      "localidad": "VILLA MARTELLI",
+      "users_affected": "341",
+      "expected_restoration": "2026/12/22 22:00",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "b7826086dc6e617d"
+      "id": "c9a0428f85385f7f"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edenor",
-      "partido": "VICENTE LOPEZ",
-      "localidad": "FLORIDA (OESTE)",
-      "users_affected": "32",
+      "partido": "HURLINGHAM",
+      "localidad": "HURLINGHAM",
+      "users_affected": "10",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "6454619ea76b947e"
+      "id": "e1d5a03ac93f582e"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edenor",
+      "partido": "LA MATANZA",
+      "localidad": "VILLA MADERO",
+      "users_affected": "96",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "18ea80e6104abb9d"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edenor",
+      "partido": "PILAR",
+      "localidad": "MANUEL ALBERTI",
+      "users_affected": "4",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "e3a4605bd26c2a61"
     },
     {
       "category": "electricidad",
       "title": "Corte programado",
       "company": "Edesur",
-      "partido": "ALMIRANTE BROWN",
-      "localidad": "MINISTRO RIVADAVIA",
-      "users_affected": "343",
-      "expected_restoration": "2026-12-22 16:04",
+      "partido": "CAPITAL GP",
+      "localidad": "FLORESTA",
+      "users_affected": "1.209",
+      "expected_restoration": "2026-12-22 22:42",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "b443afc3acc44c95"
+      "id": "8ab2f70313c323f3"
     },
     {
       "category": "electricidad",
@@ -110,9 +166,37 @@
       "expected_restoration": "2026-12-22 21:40",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
       "id": "2066a6e9801403c2"
+    },
+    {
+      "category": "electricidad",
+      "title": "Corte programado",
+      "company": "Edesur",
+      "partido": "CAPITAL GP",
+      "localidad": "LINIERS",
+      "users_affected": "1.088",
+      "expected_restoration": "2026-12-22 17:51",
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "6e12ea4f7e5ae4a7"
+    },
+    {
+      "category": "electricidad",
+      "title": "Corte programado",
+      "company": "Edesur",
+      "partido": "CAPITAL GP",
+      "localidad": "VELEZ SARFIELD",
+      "users_affected": "436",
+      "expected_restoration": "2026-12-22 22:42",
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "6b63d3a7ab7b4ad5"
     },
     {
       "category": "electricidad",
@@ -124,7 +208,7 @@
       "expected_restoration": "2026-12-22 21:40",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
       "id": "4ffd7402b1992f0d"
     },
@@ -133,42 +217,14 @@
       "title": "Corte programado",
       "company": "Edesur",
       "partido": "ESTEBAN ECHEVERRIA",
-      "localidad": "CANNING EE",
-      "users_affected": "269",
-      "expected_restoration": "2026-12-22 16:00",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "20929efd4adca0d1"
-    },
-    {
-      "category": "electricidad",
-      "title": "Corte programado",
-      "company": "Edesur",
-      "partido": "ESTEBAN ECHEVERRIA",
       "localidad": "ZONA RURAL 1 EE",
-      "users_affected": "357",
+      "users_affected": "11",
       "expected_restoration": "2026-12-22 16:00",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "5802bcdb9b7f3d35"
-    },
-    {
-      "category": "electricidad",
-      "title": "Corte programado",
-      "company": "Edesur",
-      "partido": "FLORENCIO VARELA",
-      "localidad": "FLORENCIO VARELA",
-      "users_affected": "14",
-      "expected_restoration": "2026-12-21 22:10",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "147c03f2ae190dc8"
+      "id": "47d7784ae27227f3"
     },
     {
       "category": "electricidad",
@@ -180,9 +236,37 @@
       "expected_restoration": "2026-12-22 16:00",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
       "id": "8a043eb628f0fe94"
+    },
+    {
+      "category": "electricidad",
+      "title": "Corte programado",
+      "company": "Edesur",
+      "partido": "QUILMES",
+      "localidad": "QUILMES ESTE",
+      "users_affected": "578",
+      "expected_restoration": "2026-12-22 20:47",
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "768c63d189f8628b"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de media tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL GP",
+      "localidad": "ALMAGRO",
+      "users_affected": "2.558",
+      "expected_restoration": "2026-12-23 02:25",
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "77d6c1fb8654da99"
     },
     {
       "category": "electricidad",
@@ -190,13 +274,13 @@
       "company": "Edesur",
       "partido": "CAPITAL GP",
       "localidad": "FLORESTA",
-      "users_affected": "167",
-      "expected_restoration": "2026-12-22 17:38",
+      "users_affected": "931",
+      "expected_restoration": "2026-12-22 22:25",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "bab2d7ac18926f92"
+      "id": "1759263a9a397d4a"
     },
     {
       "category": "electricidad",
@@ -204,83 +288,69 @@
       "company": "Edesur",
       "partido": "CAPITAL GP",
       "localidad": "LINIERS",
-      "users_affected": "370",
-      "expected_restoration": "2026-12-22 17:09",
+      "users_affected": "4.074",
+      "expected_restoration": "2026-12-22 22:20",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "43cc0edf271f6919"
+      "id": "ec68000a7803d586"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edesur",
       "partido": "CAPITAL GP",
-      "localidad": "VELEZ SARFIELD",
-      "users_affected": "1.392",
-      "expected_restoration": "2026-12-22 16:00",
+      "localidad": "LINIERS",
+      "users_affected": "2.708",
+      "expected_restoration": "2026-12-22 23:09",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "5316c4c430c8737c"
+      "id": "bd21fe7a0385c073"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edesur",
       "partido": "CAPITAL GP",
-      "localidad": "VILLA LURO",
-      "users_affected": "1.574",
-      "expected_restoration": "2026-12-22 16:00",
+      "localidad": "MATADEROS",
+      "users_affected": "916",
+      "expected_restoration": "2026-12-22 22:20",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "6381c74cd8ca86db"
+      "id": "3fa39004c07370ac"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edesur",
-      "partido": "CAPITAL RP",
-      "localidad": "RETIRO",
-      "users_affected": "676",
-      "expected_restoration": "2026-12-22 20:57",
+      "partido": "CAPITAL GP",
+      "localidad": "MATADEROS",
+      "users_affected": "390",
+      "expected_restoration": "2026-12-22 20:41",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "6b8f7d108f2feb2c"
+      "id": "fbfe27f7453201b1"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edesur",
-      "partido": "ESTEBAN ECHEVERRIA",
-      "localidad": "LUIS GUILLON",
-      "users_affected": "737",
-      "expected_restoration": "2026-12-22 18:27",
+      "partido": "CAPITAL GP",
+      "localidad": "MATADEROS",
+      "users_affected": "2.017",
+      "expected_restoration": "2026-12-22 19:24",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "8cfff547fa5b3342"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de media tensión",
-      "company": "Edesur",
-      "partido": "ESTEBAN ECHEVERRIA",
-      "localidad": "MONTE GRANDE",
-      "users_affected": "4.590",
-      "expected_restoration": "2026-12-22 18:27",
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "55a9b0ceef9aafe7"
+      "id": "8bfc4b472ca66719"
     },
     {
       "category": "electricidad",
@@ -289,12 +359,26 @@
       "partido": "ESTEBAN ECHEVERRIA",
       "localidad": "MONTE GRANDE",
       "users_affected": "1.382",
-      "expected_restoration": "2026-12-22 13:43",
+      "expected_restoration": "2026-12-22 19:43",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "3dc3ce80d5a9ee33"
+      "id": "06689c6589f8da09"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de media tensión",
+      "company": "Edesur",
+      "partido": "ESTEBAN ECHEVERRIA",
+      "localidad": "ZONA RURAL 1 EE",
+      "users_affected": "413",
+      "expected_restoration": "2026-12-23 03:41",
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "1c5cabe1adf26631"
     },
     {
       "category": "electricidad",
@@ -303,68 +387,68 @@
       "partido": "FLORENCIO VARELA",
       "localidad": "FLORENCIO VARELA",
       "users_affected": "15",
-      "expected_restoration": "2026-12-22 15:23",
+      "expected_restoration": "2026-12-22 21:23",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "be054106ba4c5868"
+      "id": "130d63c5c2ec8791"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edesur",
-      "partido": "FLORENCIO VARELA",
-      "localidad": "ING. ALLAN",
-      "users_affected": "5",
-      "expected_restoration": "2026-12-22 15:23",
+      "partido": "PTE PERON",
+      "localidad": "ZONA RURAL I PP",
+      "users_affected": "1.090",
+      "expected_restoration": "2026-12-23 03:41",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "df3f8ba47546851b"
+      "id": "ef34f37269156598"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de media tensión",
       "company": "Edesur",
-      "partido": "LOMAS DE ZAMORA",
-      "localidad": "LAVALLOL",
-      "users_affected": "2.075",
-      "expected_restoration": "2026-12-22 18:18",
+      "partido": "SAN VICENTE",
+      "localidad": "SAN VICENTE",
+      "users_affected": "3.911",
+      "expected_restoration": "2026-12-23 03:41",
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "355d705464b92ebe"
+      "id": "9a562f20bafa8a55"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
       "partido": "ALMIRANTE BROWN",
-      "localidad": "BURZACO",
-      "users_affected": "17",
+      "localidad": "GLEW",
+      "users_affected": "4",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "d87eb54ebb5fbb81"
+      "id": "37bdc97f3d8c1c1c"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
       "partido": "ALMIRANTE BROWN",
-      "localidad": "RAFAEL CALZADA",
+      "localidad": "SAN JOSE",
       "users_affected": "10",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "f7143cba72940462"
+      "id": "3baa3b188f50fc83"
     },
     {
       "category": "electricidad",
@@ -372,13 +456,13 @@
       "company": "Edesur",
       "partido": "AVELLANEDA",
       "localidad": "VILLA DOMINICO",
-      "users_affected": "10",
+      "users_affected": "49",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "1bf3fa1890c8ff42"
+      "id": "035fffe2ab9ac789"
     },
     {
       "category": "electricidad",
@@ -386,13 +470,13 @@
       "company": "Edesur",
       "partido": "AVELLANEDA",
       "localidad": "WILDE",
-      "users_affected": "20",
+      "users_affected": "35",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "80a4cc1f9137baa1"
+      "id": "c7622904eb98464a"
     },
     {
       "category": "electricidad",
@@ -400,13 +484,13 @@
       "company": "Edesur",
       "partido": "BERAZATEGUI",
       "localidad": "BERAZATEGUI",
-      "users_affected": "111",
+      "users_affected": "168",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "0778bcf69167466a"
+      "id": "5235f24bd2fee826"
     },
     {
       "category": "electricidad",
@@ -418,7 +502,7 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
       "id": "37da4b81b2a7ba55"
     },
@@ -426,15 +510,29 @@
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
-      "partido": "CAPITAL",
-      "localidad": "ALMAGRO",
-      "users_affected": "125",
+      "partido": "BERAZATEGUI",
+      "localidad": "SOURIGUES",
+      "users_affected": "6",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "3e71953175d22c97"
+      "id": "0e66bdc1230ea775"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL",
+      "localidad": "ALMAGRO",
+      "users_affected": "207",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "c169ea8c81f55624"
     },
     {
       "category": "electricidad",
@@ -442,13 +540,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "BALVANERA",
-      "users_affected": "50",
+      "users_affected": "73",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "8f61aad0be6dd62c"
+      "id": "4475c8c89f00e60b"
     },
     {
       "category": "electricidad",
@@ -456,13 +554,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "BOEDO",
-      "users_affected": "74",
+      "users_affected": "20",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "17bb6338087b9bbe"
+      "id": "5c47a28e31a18345"
     },
     {
       "category": "electricidad",
@@ -470,13 +568,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "CABALLITO",
-      "users_affected": "68",
+      "users_affected": "25",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "e8506619b820012b"
+      "id": "57fb00e0b95f9eba"
     },
     {
       "category": "electricidad",
@@ -484,13 +582,27 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "CAPITAL",
-      "users_affected": "12",
+      "users_affected": "53",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "ef75ced33da6a9d7"
+      "id": "c67ea2a0d91ab172"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL",
+      "localidad": "CONSTITUCION",
+      "users_affected": "33",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "e67decee4d0af722"
     },
     {
       "category": "electricidad",
@@ -502,7 +614,7 @@
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
       "id": "f426b0fc00b6904d"
     },
@@ -512,13 +624,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "FLORESTA",
-      "users_affected": "60",
+      "users_affected": "10",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "d050bf3c9510ce6e"
+      "id": "ce97ad60af90ffc8"
     },
     {
       "category": "electricidad",
@@ -526,13 +638,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "LA PATERNAL",
-      "users_affected": "49",
+      "users_affected": "45",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "910e5f59dee3b38a"
+      "id": "7e9c5cf26975b6f9"
     },
     {
       "category": "electricidad",
@@ -540,27 +652,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "MATADEROS",
-      "users_affected": "127",
+      "users_affected": "145",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "d60c14ff3a39477c"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "CAPITAL",
-      "localidad": "NUEVA POMPEYA",
-      "users_affected": "18",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "53bdd553269ecc58"
+      "id": "8f2988fc94847ec7"
     },
     {
       "category": "electricidad",
@@ -568,13 +666,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "PARQUE CHACABUCO",
-      "users_affected": "177",
+      "users_affected": "116",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "e5be4b510bb5c226"
+      "id": "82eb8773395ffe72"
     },
     {
       "category": "electricidad",
@@ -582,13 +680,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "PARQUE PATRICIOS",
-      "users_affected": "3",
+      "users_affected": "49",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "c8417376ef572605"
+      "id": "30ca736fdb263a19"
     },
     {
       "category": "electricidad",
@@ -596,27 +694,27 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "RECOLETA",
-      "users_affected": "24",
+      "users_affected": "63",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "1ce8531151a2c2b8"
+      "id": "f955691b528e852e"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
       "partido": "CAPITAL",
-      "localidad": "SAN CRISTOBAL",
-      "users_affected": "3",
+      "localidad": "RETIRO",
+      "users_affected": "64",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "8c55408366d468d8"
+      "id": "f7ad1c8d79d2371e"
     },
     {
       "category": "electricidad",
@@ -624,13 +722,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "VERSALLES",
-      "users_affected": "1",
+      "users_affected": "72",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "108a531419a8b972"
+      "id": "dd76f9e5b35368f9"
     },
     {
       "category": "electricidad",
@@ -638,13 +736,13 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "VILLA CRESPO",
-      "users_affected": "16",
+      "users_affected": "133",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "4bad47dca09e82f6"
+      "id": "bff4b31c462fdd37"
     },
     {
       "category": "electricidad",
@@ -652,13 +750,27 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "VILLA DEL PARQUE",
-      "users_affected": "193",
+      "users_affected": "103",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "eac54f154227f0a8"
+      "id": "530429a2af786651"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL",
+      "localidad": "VILLA GENERAL MITRE",
+      "users_affected": "17",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "0141d7d211d81478"
     },
     {
       "category": "electricidad",
@@ -666,13 +778,27 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "VILLA LURO",
-      "users_affected": "13",
+      "users_affected": "28",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "2eb3a70c1248f4cc"
+      "id": "18c06851c01b96f5"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "CAPITAL",
+      "localidad": "VILLA RIACHUELO",
+      "users_affected": "28",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "6c3239bfe05099a9"
     },
     {
       "category": "electricidad",
@@ -680,27 +806,41 @@
       "company": "Edesur",
       "partido": "CAPITAL",
       "localidad": "VILLA SOLDATI",
-      "users_affected": "1",
+      "users_affected": "110",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "08f9300636a7f357"
+      "id": "abb2497fd465088d"
     },
     {
       "category": "electricidad",
       "title": "Interrupción de baja tensión",
       "company": "Edesur",
       "partido": "ESTEBAN ECHEVERRIA",
-      "localidad": "LUIS GUILLON",
-      "users_affected": "5",
+      "localidad": "9 DE ABRIL",
+      "users_affected": "53",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "43c302f4701d1fd5"
+      "id": "ae3bab57328632b2"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "ESTEBAN ECHEVERRIA",
+      "localidad": "EL JAGUEL",
+      "users_affected": "35",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "68047fef323a76d9"
     },
     {
       "category": "electricidad",
@@ -708,13 +848,13 @@
       "company": "Edesur",
       "partido": "ESTEBAN ECHEVERRIA",
       "localidad": "MONTE GRANDE",
-      "users_affected": "40",
+      "users_affected": "31",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "5f045da5773d5cc1"
+      "id": "00b6c0b2a940adae"
     },
     {
       "category": "electricidad",
@@ -722,27 +862,13 @@
       "company": "Edesur",
       "partido": "FLORENCIO VARELA",
       "localidad": "BOSQUES",
-      "users_affected": "80",
+      "users_affected": "99",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "d0a8d87744448942"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "FLORENCIO VARELA",
-      "localidad": "FLORENCIO VARELA",
-      "users_affected": "20",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "518975bf08d2b665"
+      "id": "0d7337431786f3ac"
     },
     {
       "category": "electricidad",
@@ -750,13 +876,13 @@
       "company": "Edesur",
       "partido": "LANUS",
       "localidad": "GERLI",
-      "users_affected": "50",
+      "users_affected": "67",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "36ec393333a6431b"
+      "id": "1895355408103926"
     },
     {
       "category": "electricidad",
@@ -764,13 +890,13 @@
       "company": "Edesur",
       "partido": "LANUS",
       "localidad": "LANUS",
-      "users_affected": "116",
+      "users_affected": "55",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "f555c3260879de37"
+      "id": "7f3242a444a59c0b"
     },
     {
       "category": "electricidad",
@@ -778,13 +904,41 @@
       "company": "Edesur",
       "partido": "LANUS",
       "localidad": "REMEDIOS DE ESCALADA",
-      "users_affected": "60",
+      "users_affected": "75",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "cc26e961a993e1bd"
+      "id": "ca52024fd4028def"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "LANUS",
+      "localidad": "VALENTIN ALSINA",
+      "users_affected": "28",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "b8aebe3894b3a56a"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "LOMAS DE ZAMORA",
+      "localidad": "BANFIELD",
+      "users_affected": "24",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "8a2d7a2c74b9d845"
     },
     {
       "category": "electricidad",
@@ -792,27 +946,13 @@
       "company": "Edesur",
       "partido": "LOMAS DE ZAMORA",
       "localidad": "INGENIERO BUDGE",
-      "users_affected": "105",
+      "users_affected": "56",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "b10a727c4c6fc38b"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "LOMAS DE ZAMORA",
-      "localidad": "LAVALLOL",
-      "users_affected": "15",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "a28eedc241ad5792"
+      "id": "cacc2fc452b0230e"
     },
     {
       "category": "electricidad",
@@ -820,13 +960,13 @@
       "company": "Edesur",
       "partido": "LOMAS DE ZAMORA",
       "localidad": "LOMAS DE ZAMORA",
-      "users_affected": "28",
+      "users_affected": "45",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "e3e0d7b8e5aa956b"
+      "id": "1a6d3e956a3cc683"
     },
     {
       "category": "electricidad",
@@ -834,13 +974,41 @@
       "company": "Edesur",
       "partido": "LOMAS DE ZAMORA",
       "localidad": "TEMPERLEY",
-      "users_affected": "46",
+      "users_affected": "27",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "4e4c398e26e249e6"
+      "id": "ba05ab111c5bccb1"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "LOMAS DE ZAMORA",
+      "localidad": "TURDERA",
+      "users_affected": "25",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "49ab409542708886"
+    },
+    {
+      "category": "electricidad",
+      "title": "Interrupción de baja tensión",
+      "company": "Edesur",
+      "partido": "LOMAS DE ZAMORA",
+      "localidad": "VILLA CENTENARIO",
+      "users_affected": "98",
+      "expected_restoration": null,
+      "zone_detail": null,
+      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+      "observed_at": "2026-12-22T21:58:00Z",
+      "confirmation": "Publicado por ENRE",
+      "id": "1d76fff65542af36"
     },
     {
       "category": "electricidad",
@@ -848,27 +1016,13 @@
       "company": "Edesur",
       "partido": "QUILMES",
       "localidad": "BERNAL",
-      "users_affected": "95",
+      "users_affected": "97",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "aeddf83af5646f23"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "QUILMES",
-      "localidad": "EZPELETA",
-      "users_affected": "54",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "0787856910898669"
+      "id": "759b9b490134254f"
     },
     {
       "category": "electricidad",
@@ -876,13 +1030,13 @@
       "company": "Edesur",
       "partido": "QUILMES",
       "localidad": "QUILMES",
-      "users_affected": "130",
+      "users_affected": "86",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "06b12979109d8546"
+      "id": "8fb8c4462eff252c"
     },
     {
       "category": "electricidad",
@@ -890,49 +1044,21 @@
       "company": "Edesur",
       "partido": "QUILMES",
       "localidad": "SAN FRANCISCO SOLANO (Q)",
-      "users_affected": "32",
+      "users_affected": "15",
       "expected_restoration": null,
       "zone_detail": null,
       "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
+      "observed_at": "2026-12-22T21:58:00Z",
       "confirmation": "Publicado por ENRE",
-      "id": "492f078b5e897069"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "SAN VICENTE",
-      "localidad": "ALEJANDRO KORN",
-      "users_affected": "25",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "f5d777be051f2eb4"
-    },
-    {
-      "category": "electricidad",
-      "title": "Interrupción de baja tensión",
-      "company": "Edesur",
-      "partido": "SAN VICENTE",
-      "localidad": "DOMSELAAR",
-      "users_affected": "7",
-      "expected_restoration": null,
-      "zone_detail": null,
-      "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "observed_at": "2026-12-22T16:46:38Z",
-      "confirmation": "Publicado por ENRE",
-      "id": "d1ada0f79ebaa8bf"
+      "id": "4a56e66551dac68d"
     }
   ],
   "sources": {
     "edenor": {
       "status": "ok",
       "url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
-      "checked_at": "2026-12-22T16:46:38Z",
-      "event_count": 6,
+      "checked_at": "2026-12-22T21:58:00Z",
+      "event_count": 10,
       "route_revision": "ENRE-HTTPS-ROUTES-v5.95",
       "attempts": [
         {
@@ -957,16 +1083,16 @@
             "cortesComunicados",
             "cortesServicioBaja"
           ],
-          "publication_updated_at": "2026-12-22T16:45:00Z"
+          "publication_updated_at": "2026-12-22T21:55:00Z"
         }
       ],
-      "publication_updated_at": "2026-12-22T16:45:00Z"
+      "publication_updated_at": "2026-12-22T21:55:00Z"
     },
     "edesur": {
       "status": "ok",
       "url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
-      "checked_at": "2026-12-22T16:46:38Z",
-      "event_count": 60,
+      "checked_at": "2026-12-22T21:58:00Z",
+      "event_count": 65,
       "route_revision": "ENRE-HTTPS-ROUTES-v5.95",
       "attempts": [
         {
@@ -991,10 +1117,10 @@
             "cortesComunicados",
             "cortesServicioBaja"
           ],
-          "publication_updated_at": "2026-12-22T16:45:00Z"
+          "publication_updated_at": "2026-12-22T21:55:00Z"
         }
       ],
-      "publication_updated_at": "2026-12-22T16:45:00Z"
+      "publication_updated_at": "2026-12-22T21:55:00Z"
     }
   },
   "banking": {
@@ -1011,7 +1137,7 @@
       }
     ],
     "source_retrieval": "ok",
-    "checked_at": "2026-12-22T16:46:38Z"
+    "checked_at": "2026-12-22T21:58:00Z"
   },
   "coverage": {
     "trains": "manual_notices_only",
@@ -1027,7 +1153,7 @@
       "status": "not_connected",
       "message": "No hay conexión verificada con una fuente automática de estado de la línea 57.",
       "reference_url": "https://www.argentina.gob.ar/sube/cuandosubo",
-      "checked_at": "2026-12-22T16:46:38Z"
+      "checked_at": "2026-12-22T21:58:00Z"
     }
   },
   "water_services": {
@@ -2346,15 +2472,16 @@
     }
   },
   "edesa_salta": {
-    "status": "unverified",
+    "status": "ok",
     "province": "Salta",
     "country": "Argentina",
     "company": "EDESA",
     "source_url": "https://www.edesa.com.ar/widgets/cortes.php",
-    "checked_at": "2026-12-22T16:46:38Z",
+    "checked_at": "2026-12-22T21:58:00Z",
     "coverage_kind": "planned_outages_only",
     "notices": [],
-    "message": "No se pudieron verificar cortes programados de EDESA: ValueError"
+    "message": "Sin trabajos FUTUROS verificados en la página. No implica servicio normal.",
+    "records_checked": 19
   },
   "provincial_electricity": {
     "epec_cordoba": {
@@ -2363,7 +2490,7 @@
       "country": "Argentina",
       "company": "EPEC",
       "source_url": "https://www.epec.com.ar/actualidad/trabajos-mejoras",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records, no_complete_records",
@@ -2408,7 +2535,7 @@
       "country": "Argentina",
       "company": "EPE",
       "source_url": "https://www.epe.santafe.gov.ar/institucional/trabajos-programados",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: dynamic_shell, HTTPError, URLError",
@@ -2441,67 +2568,145 @@
       ]
     },
     "edersa_rio_negro": {
-      "status": "unverified",
+      "status": "ok",
       "province": "Río Negro",
       "country": "Argentina",
       "company": "EDERSA",
       "source_url": "https://www.edersa.com.ar/cortes-programados/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
-      "notices": [],
-      "message": "No se pudo verificar la fuente: no_complete_records",
+      "notices": [
+        {
+          "id": "plan-2c726d32194d408ec2",
+          "province": "Río Negro",
+          "company": "EDERSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "Viedma",
+          "scheduled_start": "2026-12-23T07:30-03:00",
+          "scheduled_end": "2026-12-23T09:00-03:00",
+          "zone_detail": "Sector delimitado por las calles Alem, Alberdi, San Luis y Tucumán",
+          "task": "Mantenimiento preventivo en redes de baja ensión",
+          "source_url": "https://www.edersa.com.ar/cortes-programados/",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-b8a1fd384bf32a94b6",
+          "province": "Río Negro",
+          "company": "EDERSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "Allen",
+          "scheduled_start": "2026-12-23T09:00-03:00",
+          "scheduled_end": "2026-12-23T17:00-03:00",
+          "zone_detail": "Frio Roberto Cifuentes De Provis. De Serv. Telef. Y Otros. Chacras 59 y 60 (Sobre Calle Rural 4)",
+          "task": "Colocación de nueva estructura sobre Calle Rural 4",
+          "source_url": "https://www.edersa.com.ar/cortes-programados/",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-8968bac8674cfaf3a1",
+          "province": "Río Negro",
+          "company": "EDERSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "El Bolsón",
+          "scheduled_start": "2026-12-23T09:00-03:00",
+          "scheduled_end": "2026-12-23T11:00-03:00",
+          "zone_detail": "Suministros en la Subida del Paralelo",
+          "task": "Poda y mantenimiento preventivo en redes de media tensión",
+          "source_url": "https://www.edersa.com.ar/cortes-programados/",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        },
+        {
+          "id": "plan-14d76f206f14c6471a",
+          "province": "Río Negro",
+          "company": "EDERSA",
+          "country": "Argentina",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "Zona Andina",
+          "scheduled_start": "2026-12-23T12:00-03:00",
+          "scheduled_end": "2026-12-23T14:00-03:00",
+          "zone_detail": "Ñorquinco, Rio Chico, Mamuel Choique",
+          "task": "Poda preventiva en redes de media tensión",
+          "source_url": "https://www.edersa.com.ar/cortes-programados/",
+          "message": "Trabajo programado; no confirma interrupción actual ni afectación de domicilio."
+        }
+      ],
+      "message": "Trabajos programados, NO confirmación de corte en curso.",
       "source_attempts": [
         {
           "url": "https://www.edersa.com.ar/cortes-programados/",
-          "html_bytes": 12104,
+          "html_bytes": 409351,
           "date_markers": 0,
-          "has_locality": false,
-          "has_zone": false,
+          "has_locality": true,
+          "has_zone": true,
           "dynamic_shell": false,
-          "same_origin_script_paths": [],
-          "records_checked": 0,
+          "same_origin_script_paths": [
+            "/wp-includes/js/jquery/jquery.min.js",
+            "/wp-includes/js/jquery/jquery-migrate.min.js",
+            "/wp-content/themes/altovalley/js/my-ajax-script.js",
+            "/wp-includes/js/dist/hooks.min.js",
+            "/wp-includes/js/dist/i18n.min.js",
+            "/wp-content/plugins/contact-form-7/includes/swv/js/index.js",
+            "/wp-content/plugins/contact-form-7/includes/js/index.js",
+            "/wp-content/themes/altovalley/js/jquery.js"
+          ],
+          "records_checked": 513,
           "source_zone_conflict_count": 0,
-          "result": "no_complete_records"
+          "latest_published_date": "2026-12-23",
+          "result": "verified"
         }
       ],
-      "parser_revision": "EDERSA-v5.18.1"
+      "parser_revision": "EDERSA-v5.18.1",
+      "records_checked": 513,
+      "latest_published_date": "2026-12-23",
+      "source_zone_conflict_count": 0
     },
     "edese_santiago_del_estero": {
-      "status": "unverified",
+      "status": "stale",
       "province": "Santiago del Estero",
       "country": "Argentina",
       "company": "EDESE",
-      "source_url": "https://www.enrese.com.ar/CortesProgramados.html",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "source_url": "https://enrese.com.ar/CortesProgramados.html",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
-      "message": "No se pudo verificar la fuente: no_complete_records, no_complete_records",
+      "message": "Solo se reconocieron publicaciones antiguas; no hay datos futuros verificables.",
       "source_attempts": [
         {
           "url": "https://www.enrese.com.ar/CortesProgramados.html",
-          "html_bytes": 12069,
-          "date_markers": 0,
+          "html_bytes": 345567,
+          "date_markers": 337,
           "has_locality": false,
-          "has_zone": false,
+          "has_zone": true,
           "dynamic_shell": false,
           "same_origin_script_paths": [],
-          "records_checked": 0,
-          "result": "no_complete_records"
+          "records_checked": 337,
+          "latest_published_date": "2026-12-18",
+          "result": "stale"
         },
         {
           "url": "https://enrese.com.ar/CortesProgramados.html",
-          "html_bytes": 12065,
-          "date_markers": 0,
+          "html_bytes": 345567,
+          "date_markers": 337,
           "has_locality": false,
-          "has_zone": false,
+          "has_zone": true,
           "dynamic_shell": false,
           "same_origin_script_paths": [],
-          "records_checked": 0,
-          "result": "no_complete_records"
+          "records_checked": 337,
+          "latest_published_date": "2026-12-18",
+          "result": "stale"
         }
       ],
       "parser_revision": "EDESE-ENRESE-v5.21",
-      "published_by": "ENRESE (ente regulador provincial)"
+      "published_by": "ENRESE (ente regulador provincial)",
+      "records_checked": 337,
+      "latest_published_date": "2026-12-18"
     },
     "epen_neuquen": {
       "status": "unverified",
@@ -2509,7 +2714,7 @@
       "country": "Argentina",
       "company": "EPEN",
       "source_url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "EPEN-RSS-ARCHIVE-v5.22.2",
@@ -2522,11 +2727,11 @@
         },
         {
           "url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-          "candidate_posts": 8,
+          "candidate_posts": 7,
           "result": "no_complete_records",
           "posts_verified": 0,
-          "posts_rejected": 7,
-          "extra_article_fetches": 7
+          "posts_rejected": 6,
+          "extra_article_fetches": 6
         }
       ]
     },
@@ -2536,7 +2741,7 @@
       "country": "Argentina",
       "company": "EJESA",
       "source_url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [
         {
@@ -2574,8 +2779,8 @@
       "source_attempts": [
         {
           "url": "https://www.ejesa.com.ar/gestion/pwa/tareasprogramadas/mejora-y-mantenimiento",
-          "html_bytes": 314650,
-          "date_markers": 31,
+          "html_bytes": 321082,
+          "date_markers": 32,
           "has_locality": true,
           "has_zone": true,
           "dynamic_shell": false,
@@ -2589,13 +2794,13 @@
             "/gestion/pwa/Scripts/LayoutScript",
             "/gestion/pwa/Scripts/amp-analytics-0.1.js"
           ],
-          "records_checked": 28,
+          "records_checked": 32,
           "latest_published_date": "2026-12-30",
           "result": "verified"
         }
       ],
       "parser_revision": "EJESA-WEB-v5.23",
-      "records_checked": 28,
+      "records_checked": 32,
       "latest_published_date": "2026-12-30"
     },
     "edet_tucuman": {
@@ -2604,7 +2809,7 @@
       "country": "Argentina",
       "company": "EDET",
       "source_url": "https://www.edetsa.com/gestion/pwa/tareasprogramadas/cortes-de-luz",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2637,7 +2842,7 @@
       "country": "Argentina",
       "company": "EDEMSA",
       "source_url": "https://www.epremendoza.gob.ar/mantenimientos.php",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
@@ -2666,7 +2871,7 @@
       "country": "Argentina",
       "company": "COPELCO",
       "source_url": "https://www.copelnet.com.ar/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2698,14 +2903,14 @@
       "country": "Argentina",
       "company": "CPE",
       "source_url": "https://cpe.coop.ar/estado-servicios",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Sin trabajos futuros reconocidos en la consulta; NO confirma servicio normal.",
       "source_attempts": [
         {
           "url": "https://cpe.coop.ar/estado-servicios",
-          "html_bytes": 36108,
+          "html_bytes": 36098,
           "date_markers": 1,
           "has_locality": false,
           "has_zone": true,
@@ -2736,19 +2941,28 @@
       "country": "Argentina",
       "company": "EDELAP",
       "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
       "source_attempts": [
         {
           "url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-          "html_bytes": 12218,
+          "html_bytes": 178195,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
           "dynamic_shell": false,
-          "same_origin_script_paths": [],
+          "same_origin_script_paths": [
+            "/wp-content/plugins/breeze/assets/js/js-front-end/breeze-prefetch-links.min.js",
+            "/wp-content/plugins/revslider/public/js/libs/tptools.js",
+            "/wp-content/plugins/revslider/public/js/sr7.js",
+            "/wp-includes/js/jquery/jquery.min.js",
+            "/wp-includes/js/jquery/jquery-migrate.min.js",
+            "/wp-content/plugins/fusion-builder/assets/js/min/library/gsap.js",
+            "/wp-content/plugins/fusion-builder/assets/js/min/library/ScrollTrigger.js",
+            "/wp-content/plugins/fusion-builder/assets/js/min/library/SplitType.js"
+          ],
           "records_checked": 0,
           "result": "no_complete_records"
         }
@@ -2762,14 +2976,14 @@
       "country": "Argentina",
       "company": "COOPELEC",
       "source_url": "https://www.coopelec.com.ar/cortes-programados/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "Solo se reconocieron publicaciones antiguas; no hay datos futuros verificables.",
       "source_attempts": [
         {
           "url": "https://www.coopelec.com.ar/cortes-programados/",
-          "html_bytes": 112805,
+          "html_bytes": 112822,
           "date_markers": 1,
           "has_locality": false,
           "has_zone": true,
@@ -2800,7 +3014,7 @@
       "country": "Argentina",
       "company": "CORPICO",
       "source_url": "https://www.corpico.com.ar/cortesprogramados",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2831,14 +3045,14 @@
       "country": "Argentina",
       "company": "CALF",
       "source_url": "https://www.cooperativacalf.com.ar/category/cortes-programados/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "ARTICLES-SAFE-v5.29",
       "source_attempts": [
         {
           "url": "https://www.cooperativacalf.com.ar/category/cortes-programados/",
-          "html_bytes": 110718,
+          "html_bytes": 110717,
           "date_markers": 0,
           "has_locality": false,
           "has_zone": false,
@@ -2890,7 +3104,7 @@
       "country": "Argentina",
       "company": "Energía de Misiones",
       "source_url": "https://www.energiademisiones.com.ar/fuera-de-servicio/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2925,7 +3139,7 @@
       "country": "Argentina",
       "company": "EDELAR",
       "source_url": "https://www.edelar.com.ar/cortes-programados",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "message": "No se pudo verificar la fuente: no_complete_records",
@@ -2960,7 +3174,7 @@
       "country": "Argentina",
       "company": "SCPL",
       "source_url": "https://scpl.coop/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "SCPL-ARTICLES-v5.31",
@@ -2972,7 +3186,7 @@
         },
         {
           "url": "https://scpl.coop/",
-          "html_bytes": 37170,
+          "html_bytes": 37157,
           "date_markers": 11,
           "has_locality": false,
           "has_zone": true,
@@ -2993,7 +3207,7 @@
         }
       ],
       "message": "Comunicados revisados sin fecha, horario y zona verificables (pueden ser imágenes).",
-      "article_links_seen": 3,
+      "article_links_seen": 4,
       "articles_checked": 1,
       "records_checked": 0
     },
@@ -3003,7 +3217,7 @@
       "country": "Argentina",
       "company": "CEB",
       "source_url": "https://www.ceb.coop/category/cortes-programados/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "CEB-ARTICLES-v5.30",
@@ -3071,7 +3285,7 @@
       "country": "Argentina",
       "company": "CEPA",
       "source_url": "https://www.cepa.com.ar/cortes/Cortes.aspx",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "OFFICIAL-STATUS-v5.30",
@@ -3091,7 +3305,7 @@
       "country": "Argentina",
       "company": "SPSE",
       "source_url": "https://spse.ar/suspension-servicios",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "OFFICIAL-STATUS-v5.30",
@@ -3111,7 +3325,7 @@
       "country": "Argentina",
       "company": "Servicoop",
       "source_url": "https://web.servicoop.com/category/cortes-programados/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "SERVICOOP-ARTICLES-v5.30",
@@ -3166,7 +3380,7 @@
       "country": "Argentina",
       "company": "Usina de Tandil",
       "source_url": "https://www.usinatandil.com.ar/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "USINA-PUBLIC-v5.30",
@@ -3191,14 +3405,14 @@
       "country": "Argentina",
       "company": "EDEN",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=3&i=123",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=3&i=123",
-          "html_bytes": 94711,
+          "html_bytes": 78663,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -3213,14 +3427,14 @@
       "country": "Argentina",
       "company": "EDEA",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=2&i=123",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=2&i=123",
-          "html_bytes": 38985,
+          "html_bytes": 35198,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -3235,14 +3449,14 @@
       "country": "Argentina",
       "company": "EDES",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=4&i=123",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=4&i=123",
-          "html_bytes": 24192,
+          "html_bytes": 24924,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -3257,14 +3471,14 @@
       "country": "Argentina",
       "company": "EDELAP",
       "source_url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=1&i=123",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "reported_outages_only",
       "notices": [],
       "parser_revision": "OCEBA-REPORT-v5.31",
       "source_attempts": [
         {
           "url": "https://oceba.gba.gov.ar/nueva_web/s.php?distribuidora=1&i=123",
-          "html_bytes": 46595,
+          "html_bytes": 53139,
           "records_checked": 0,
           "result": "no_complete_rows"
         }
@@ -3279,7 +3493,7 @@
       "country": "Argentina",
       "company": "UPC Necochea",
       "source_url": "https://www.upcnecochea.com.ar/cortes-y-avisos/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_outages_only",
       "notices": [],
       "parser_revision": "UPC-NECOCHEA-v5.31.1",
@@ -3302,7 +3516,7 @@
     "province": "Neuquén",
     "company": "EPEN",
     "source_url": "https://www.epen.gov.ar/index.php/cortes-programados/",
-    "checked_at": "2026-12-22T16:46:38Z",
+    "checked_at": "2026-12-22T21:58:00Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [
       {
@@ -3343,6 +3557,19 @@
         "scheduled_last_day": "2026-12-22",
         "source_url": "https://www.epen.gov.ar/index.php/2026/12/22/corte-programado-de-emergencia-en-sectores-de-rincon-de-los-sauces-el-22-12-2026/",
         "message": "Comunicado oficial fechado; el estado y las zonas afectadas deben comprobarse en la fuente. No confirma un corte actual."
+      },
+      {
+        "id": "epen-c9c7b7216cc3b0a8a1",
+        "country": "Argentina",
+        "province": "Neuquén",
+        "company": "EPEN",
+        "kind": "dated_official_planned_work_bulletin",
+        "status": "publication_only_not_current_outage",
+        "title": "Corte Programado en sectores de Centenario el 23/12/2026",
+        "published_on": "2026-12-22",
+        "scheduled_last_day": "2026-12-23",
+        "source_url": "https://www.epen.gov.ar/index.php/2026/12/22/216707/",
+        "message": "Comunicado oficial fechado; el estado y las zonas afectadas deben comprobarse en la fuente. No confirma un corte actual."
       }
     ],
     "message": "Comunicados oficiales fechados de trabajos previstos; NO son cortes en tiempo real ni alertas automáticas.",
@@ -3356,7 +3583,7 @@
     "province": "Corrientes",
     "company": "DPEC",
     "source_url": "https://www.dpec.com.ar/comercial/cortes-programados/",
-    "checked_at": "2026-12-22T16:46:38Z",
+    "checked_at": "2026-12-22T21:58:00Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [],
     "message": "La pagina consultada no proporciono comunicados completos con enlace, fecha y horario.",
@@ -3369,7 +3596,7 @@
     "province": "Entre Rios",
     "company": "ENERSA",
     "source_url": "https://www.enersa.com.ar/tag/cortes/",
-    "checked_at": "2026-12-22T16:46:38Z",
+    "checked_at": "2026-12-22T21:58:00Z",
     "coverage_kind": "dated_planned_work_bulletins_only",
     "notices": [],
     "message": "Sin comunicados futuros verificables. No significa servicio normal.",
@@ -3389,32 +3616,122 @@
   },
   "buenos_aires_work": {
     "eden_buenos_aires": {
-      "status": "unverified",
+      "status": "stale",
       "company": "EDEN",
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edensa.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
-      "date_sections_recognized": 0,
-      "localities_recognized": 0,
-      "message": "Página sin calendario completo reconocible. No significa servicio normal."
+      "date_sections_recognized": 1,
+      "localities_recognized": 4,
+      "complete_work_entries": 4,
+      "already_finished_entries": 4,
+      "schedule_state": "all_recognized_work_hours_finished",
+      "message": "El calendario se reconoce, pero todos los horarios identificados ya terminaron. No significa servicio normal."
     },
     "edea_buenos_aires": {
-      "status": "unverified",
+      "status": "ok",
       "company": "EDEA",
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
-      "notices": [],
+      "notices": [
+        {
+          "id": "ba-work-e6c7bb934bf617e74d",
+          "country": "Argentina",
+          "province": "Buenos Aires",
+          "company": "EDEA",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "AYACUCHO",
+          "scheduled_start": "2026-12-23T06:00-03:00",
+          "scheduled_end": "2026-12-23T08:00-03:00",
+          "zone_detail": "Ruta 50 – La Constancia – Solanet",
+          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
+          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
+        },
+        {
+          "id": "ba-work-3cc716031820c49ad2",
+          "country": "Argentina",
+          "province": "Buenos Aires",
+          "company": "EDEA",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "MAR DEL PLATA",
+          "scheduled_start": "2026-12-23T08:00-03:00",
+          "scheduled_end": "2026-12-23T10:00-03:00",
+          "zone_detail": "3 de Febrero Impar e/ H. Yigoyen y Mitre",
+          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
+          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
+        },
+        {
+          "id": "ba-work-51a3df28138011305e",
+          "country": "Argentina",
+          "province": "Buenos Aires",
+          "company": "EDEA",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "MAR DEL PLATA",
+          "scheduled_start": "2026-12-23T08:00-03:00",
+          "scheduled_end": "2026-12-23T10:30-03:00",
+          "zone_detail": "usuarios de La Rioja N° 2526, 2536, 2546, 2552, 2578 y 2584",
+          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
+          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
+        },
+        {
+          "id": "ba-work-8c4d9a2750de55f902",
+          "country": "Argentina",
+          "province": "Buenos Aires",
+          "company": "EDEA",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "MAR DEL PLATA",
+          "scheduled_start": "2026-12-23T08:00-03:00",
+          "scheduled_end": "2026-12-23T12:00-03:00",
+          "zone_detail": "Zona Rural de Ruta 226 (Campo La Cañada, Campo Yatay, Tambo El Abrojo, Estancia El Abrojo, El Frutillar)",
+          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
+          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
+        },
+        {
+          "id": "ba-work-b5a1bd91332bc2d1ca",
+          "country": "Argentina",
+          "province": "Buenos Aires",
+          "company": "EDEA",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "RAUCH",
+          "scheduled_start": "2026-12-23T08:00-03:00",
+          "scheduled_end": "2026-12-23T09:00-03:00",
+          "zone_detail": "Calle Rodriguez, Rodriguez Bis desde Moreno hasta Gral. Paz, Acc. Ruta 60, Colonia Martín Fierro, Camino a Cachari, Camino a Chapaleofú, Camino a Miranda, y zona rural de Edea",
+          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
+          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
+        },
+        {
+          "id": "ba-work-ea3f78de9ee2305464",
+          "country": "Argentina",
+          "province": "Buenos Aires",
+          "company": "EDEA",
+          "kind": "planned_electricity_work",
+          "status": "scheduled_not_confirmed",
+          "locality_hint": "SIERRA DE LOS PADRES",
+          "scheduled_start": "2026-12-23T08:00-03:00",
+          "scheduled_end": "2026-12-23T11:00-03:00",
+          "zone_detail": "de Av. Argentina a Brigida y de Adolfo a Aldo del barrio Sierra de los Padres",
+          "source_url": "https://www.edeaweb.com.ar/obras-en-tu-barrio/",
+          "message": "Trabajo de red programado que puede requerir interrupción del servicio; NO confirma un corte en curso ni afectación del domicilio."
+        }
+      ],
       "parser_revision": "BA-v5.18",
-      "date_sections_recognized": 0,
-      "localities_recognized": 0,
-      "message": "Página sin calendario completo reconocible. No significa servicio normal."
+      "date_sections_recognized": 1,
+      "localities_recognized": 4,
+      "complete_work_entries": 6,
+      "already_finished_entries": 0,
+      "message": "Obras programadas con fecha y zona; no prueban interrupciones actuales."
     },
     "edes_buenos_aires": {
       "status": "unverified",
@@ -3422,12 +3739,14 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.infoedes.com/obras-en-tu-barrio/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
       "date_sections_recognized": 0,
       "localities_recognized": 0,
+      "complete_work_entries": 0,
+      "already_finished_entries": 0,
       "message": "Página sin calendario completo reconocible. No significa servicio normal."
     },
     "edelap_buenos_aires": {
@@ -3436,12 +3755,14 @@
       "province": "Buenos Aires",
       "country": "Argentina",
       "source_url": "https://www.edelap.com.ar/obras-en-tu-barrio/",
-      "checked_at": "2026-12-22T16:46:38Z",
+      "checked_at": "2026-12-22T21:58:00Z",
       "coverage_kind": "planned_network_work_may_interrupt_only",
       "notices": [],
       "parser_revision": "BA-v5.18",
       "date_sections_recognized": 0,
       "localities_recognized": 0,
+      "complete_work_entries": 0,
+      "already_finished_entries": 0,
       "message": "Página sin calendario completo reconocible. No significa servicio normal."
     }
   },
@@ -3468,13 +3789,13 @@
         "provider": "EDEN",
         "area": "Provincia de Buenos Aires",
         "kind": "planned_network_work_may_interrupt_if_verified",
-        "source_status": "unverified"
+        "source_status": "stale"
       },
       {
         "provider": "EDEA",
         "area": "Provincia de Buenos Aires",
         "kind": "planned_network_work_may_interrupt_if_verified",
-        "source_status": "unverified"
+        "source_status": "ok"
       },
       {
         "provider": "EDES",
@@ -3522,13 +3843,13 @@
         "provider": "EDERSA",
         "area": "Provincia de Río Negro",
         "kind": "scheduled_only_if_verified",
-        "source_status": "unverified"
+        "source_status": "ok"
       },
       {
         "provider": "EDESE",
         "area": "Provincia de Santiago del Estero",
         "kind": "scheduled_only_if_verified",
-        "source_status": "unverified"
+        "source_status": "stale"
       },
       {
         "provider": "EPEN",
@@ -3673,7 +3994,7 @@
   },
   "rail_official": {
     "status": "ok",
-    "checked_at": "2026-12-22T16:46:38Z",
+    "checked_at": "2026-12-22T21:58:00Z",
     "source_url": "https://www.argentina.gob.ar/transporte/trenes-argentinos",
     "message": "Comunicados fechados, NO estado en tiempo real. Confirmá antes de viajar.",
     "notices": [
@@ -3693,36 +4014,398 @@
   "subte": {
     "status": "unverified",
     "message": "La página no publica una fecha de actualización verificable.",
-    "checked_at": "2026-12-22T16:46:38Z",
+    "checked_at": "2026-12-22T21:58:00Z",
     "url": "https://buenosaires.gob.ar/inicio/mis-documentos",
     "lines": []
   },
   "public_notice_count": 0,
   "change_tracking": {
-    "status": "no_recent_baseline",
+    "status": "ok",
     "meaning": "Las novedades indican cambios respecto del informe anterior; no prueban cuándo comenzó un corte ni que uno ausente esté resuelto.",
-    "compared_to": null,
-    "new_in_publication_count": 0,
-    "new_in_publication": [],
-    "no_longer_listed_count": 0,
-    "providers_compared": [],
+    "compared_to": "2026-12-22T16:46:38Z",
+    "new_in_publication_count": 35,
+    "new_in_publication": [
+      {
+        "id": "20d1066bead1c6cc",
+        "company": "Edenor",
+        "title": "Corte programado",
+        "partido": "ESCOBAR",
+        "localidad": "INGENIERO MASCHWITZ",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "a3fb7dd037d99aa9",
+        "company": "Edenor",
+        "title": "Corte programado",
+        "partido": "TIGRE",
+        "localidad": "BENAVIDEZ",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "a54f4d21c222a90e",
+        "company": "Edenor",
+        "title": "Corte programado",
+        "partido": "TIGRE",
+        "localidad": "BENAVIDEZ",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "f8a36c9c952394e1",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "GRAL LAS HERAS",
+        "localidad": "GRAL LAS HERAS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "a2cf3b5c2268f2ed",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "GRAL LAS HERAS",
+        "localidad": "GRAL LAS HERAS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "117d09289883999e",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "VICENTE LOPEZ",
+        "localidad": "FLORIDA (OESTE)",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "c9a0428f85385f7f",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "VICENTE LOPEZ",
+        "localidad": "VILLA MARTELLI",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "e1d5a03ac93f582e",
+        "company": "Edenor",
+        "title": "Interrupción de baja tensión",
+        "partido": "HURLINGHAM",
+        "localidad": "HURLINGHAM",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "18ea80e6104abb9d",
+        "company": "Edenor",
+        "title": "Interrupción de baja tensión",
+        "partido": "LA MATANZA",
+        "localidad": "VILLA MADERO",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "e3a4605bd26c2a61",
+        "company": "Edenor",
+        "title": "Interrupción de baja tensión",
+        "partido": "PILAR",
+        "localidad": "MANUEL ALBERTI",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "8ab2f70313c323f3",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "CAPITAL GP",
+        "localidad": "FLORESTA",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "2066a6e9801403c2",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "CAPITAL GP",
+        "localidad": "LINIERS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "6b63d3a7ab7b4ad5",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "CAPITAL GP",
+        "localidad": "VELEZ SARFIELD",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "768c63d189f8628b",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "QUILMES",
+        "localidad": "QUILMES ESTE",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "77d6c1fb8654da99",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "ALMAGRO",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "ec68000a7803d586",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "LINIERS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "3fa39004c07370ac",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "MATADEROS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "fbfe27f7453201b1",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "MATADEROS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "8bfc4b472ca66719",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "MATADEROS",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "1c5cabe1adf26631",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "ESTEBAN ECHEVERRIA",
+        "localidad": "ZONA RURAL 1 EE",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "ef34f37269156598",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "PTE PERON",
+        "localidad": "ZONA RURAL I PP",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "9a562f20bafa8a55",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "SAN VICENTE",
+        "localidad": "SAN VICENTE",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "37bdc97f3d8c1c1c",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ALMIRANTE BROWN",
+        "localidad": "GLEW",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "3baa3b188f50fc83",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ALMIRANTE BROWN",
+        "localidad": "SAN JOSE",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "0e66bdc1230ea775",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "BERAZATEGUI",
+        "localidad": "SOURIGUES",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "e67decee4d0af722",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "CONSTITUCION",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "f7ad1c8d79d2371e",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "RETIRO",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "0141d7d211d81478",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "VILLA GENERAL MITRE",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "6c3239bfe05099a9",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "VILLA RIACHUELO",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "ae3bab57328632b2",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ESTEBAN ECHEVERRIA",
+        "localidad": "9 DE ABRIL",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "68047fef323a76d9",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ESTEBAN ECHEVERRIA",
+        "localidad": "EL JAGUEL",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "b8aebe3894b3a56a",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LANUS",
+        "localidad": "VALENTIN ALSINA",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "8a2d7a2c74b9d845",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LOMAS DE ZAMORA",
+        "localidad": "BANFIELD",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "49ab409542708886",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LOMAS DE ZAMORA",
+        "localidad": "TURDERA",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      },
+      {
+        "id": "1d76fff65542af36",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LOMAS DE ZAMORA",
+        "localidad": "VILLA CENTENARIO",
+        "observed_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js",
+        "meaning": "No figuraba en el informe anterior; inicio real desconocido."
+      }
+    ],
+    "no_longer_listed_count": 26,
+    "providers_compared": [
+      "edenor",
+      "edesur"
+    ],
     "providers_skipped": [],
-    "past_estimated_restoration_count": 2,
+    "past_estimated_restoration_count": 3,
     "past_estimated_restoration": [
       {
-        "id": "147c03f2ae190dc8",
+        "id": "6e12ea4f7e5ae4a7",
         "company": "Edesur",
-        "partido": "FLORENCIO VARELA",
-        "localidad": "FLORENCIO VARELA",
-        "expected_restoration": "2026-12-21 22:10",
+        "partido": "CAPITAL GP",
+        "localidad": "LINIERS",
+        "expected_restoration": "2026-12-22 17:51",
         "message": "La hora estimada ya pasó; la fuente aún publica el aviso."
       },
       {
-        "id": "3dc3ce80d5a9ee33",
+        "id": "47d7784ae27227f3",
         "company": "Edesur",
         "partido": "ESTEBAN ECHEVERRIA",
-        "localidad": "MONTE GRANDE",
-        "expected_restoration": "2026-12-22 13:43",
+        "localidad": "ZONA RURAL 1 EE",
+        "expected_restoration": "2026-12-22 16:00",
+        "message": "La hora estimada ya pasó; la fuente aún publica el aviso."
+      },
+      {
+        "id": "8a043eb628f0fe94",
+        "company": "Edesur",
+        "partido": "PTE PERON",
+        "localidad": "ZONA RURAL I PP",
+        "expected_restoration": "2026-12-22 16:00",
         "message": "La hora estimada ya pasó; la fuente aún publica el aviso."
       }
     ]
@@ -3731,6 +4414,348 @@
     "status": "ready",
     "retention_hours": 3,
     "meaning": "Apareció en una publicación nueva; no prueba inicio del corte.",
-    "events": []
+    "events": [
+      {
+        "event_id": "4ff47cf52d5e54eb90860316",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Corte programado",
+        "partido": "ESCOBAR",
+        "localidad": "INGENIERO MASCHWITZ",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "eae18970be1123995eb6d18c",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Corte programado",
+        "partido": "TIGRE",
+        "localidad": "BENAVIDEZ",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "43502fdf324a01f33e3e81b5",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "GRAL LAS HERAS",
+        "localidad": "GRAL LAS HERAS",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "9ca5d873a631aee2e717aa25",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "VICENTE LOPEZ",
+        "localidad": "FLORIDA (OESTE)",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "d861f5d576ba69ff3456d562",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Interrupción de media tensión",
+        "partido": "VICENTE LOPEZ",
+        "localidad": "VILLA MARTELLI",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "c1946d0a0276149ad4814876",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Interrupción de baja tensión",
+        "partido": "HURLINGHAM",
+        "localidad": "HURLINGHAM",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "1919e883d4821a7ed668a821",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Interrupción de baja tensión",
+        "partido": "LA MATANZA",
+        "localidad": "VILLA MADERO",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "fd81e7e3b0774ec53383eb9f",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edenor",
+        "title": "Interrupción de baja tensión",
+        "partido": "PILAR",
+        "localidad": "MANUEL ALBERTI",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDN.js"
+      },
+      {
+        "event_id": "a36e6c6decc372eb62abd9da",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "CAPITAL GP",
+        "localidad": "FLORESTA",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "02e2f38e828987593f8ff1d7",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "CAPITAL GP",
+        "localidad": "LINIERS",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "79ee7914ee9c7fecb979cd37",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "CAPITAL GP",
+        "localidad": "VELEZ SARFIELD",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "5605cb7218cd3a4f2bab5122",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Corte programado",
+        "partido": "QUILMES",
+        "localidad": "QUILMES ESTE",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "e3a0593943bda83adfda9842",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "ALMAGRO",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "458d7f64c859c3fc1974425f",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "LINIERS",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "1450a81d293108cc22681e69",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "CAPITAL GP",
+        "localidad": "MATADEROS",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "5a407a8c5b8f14161b682929",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "ESTEBAN ECHEVERRIA",
+        "localidad": "ZONA RURAL 1 EE",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "3a9bb85b6961ea8f1f3aca45",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "PTE PERON",
+        "localidad": "ZONA RURAL I PP",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "0b5ce797a31b71deb4f7a610",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de media tensión",
+        "partido": "SAN VICENTE",
+        "localidad": "SAN VICENTE",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "77c84db6db16f7166b239973",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ALMIRANTE BROWN",
+        "localidad": "GLEW",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "9e3727f3860c4eaa4594f8eb",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ALMIRANTE BROWN",
+        "localidad": "SAN JOSE",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "8bd38a43052b487a83f31743",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "BERAZATEGUI",
+        "localidad": "SOURIGUES",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "cc241b59ccde8aa034a84a20",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "CONSTITUCION",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "1ec0c776923b18651d7736a2",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "RETIRO",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "e3fb79084546ba8276d7f61e",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "VILLA GENERAL MITRE",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "b0d6b40b0b3d8ed779c7fb65",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "CAPITAL",
+        "localidad": "VILLA RIACHUELO",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "7911d0d49b4860ade2ef0d4b",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ESTEBAN ECHEVERRIA",
+        "localidad": "9 DE ABRIL",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "f83402cefd8104a2063618e4",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "ESTEBAN ECHEVERRIA",
+        "localidad": "EL JAGUEL",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "e9579b0e82708db6ebbbe910",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LANUS",
+        "localidad": "VALENTIN ALSINA",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "316e03e070df4d4baffd037d",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LOMAS DE ZAMORA",
+        "localidad": "BANFIELD",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "addd0fa4b9b20118e6eab6db",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LOMAS DE ZAMORA",
+        "localidad": "TURDERA",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      },
+      {
+        "event_id": "86300bacb44bb5383322e98f",
+        "kind": "electricity_publication_added",
+        "country": "Argentina",
+        "company": "Edesur",
+        "title": "Interrupción de baja tensión",
+        "partido": "LOMAS DE ZAMORA",
+        "localidad": "VILLA CENTENARIO",
+        "first_seen_at": "2026-12-22T21:58:00Z",
+        "source_url": "https://cortes.enre.gov.ar/paginacorte/js/data_EDS.js"
+      }
+    ]
   }
 }
